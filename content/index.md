@@ -4,7 +4,7 @@ type: overview
 title: "Overview — AI Solutions Mastery"
 tags: [overview, crisp-dm]
 created: 2026-08-14
-updated: 2026-08-14
+updated: 2026-12-07
 status: complete
 ---
 
@@ -75,6 +75,24 @@ flowchart LR
   explainability ([[shap]]) → algorithmic fairness ([[fairlearn]] — finally addressing the
   question raised back in WK1) → deployment packaging (`joblib` + Streamlit scaffold).</span>
 
+## Thực hành & tổng hợp - <span class="en">Practice & Synthesis</span>
+
+- **[[wk1-practice]]** — bài Trực tự làm (UCI Bank Marketing, 92/100), có feedback của Dr. Maryam.
+  <br><span class="en">Trực's own work (UCI Bank Marketing, 92/100), with Dr. Maryam's
+  feedback.</span>
+- **[[wk2-practice]] · [[wk3-practice]] · [[wk4-practice]]** — notebook tự học do Claude viết và
+  chạy thật trên cùng bộ Bank Marketing (không phải bài nộp): xác nhận lại các bài học chính của
+  bài giảng trên 1 bộ dữ liệu mất cân bằng nặng hơn (11.7% `yes`), vd XGBoost+SMOTE thắng CV
+  (0.9670) nhưng thua bản gốc trên test set thật (0.3402 vs 0.3501).
+  <br><span class="en">Self-study notebooks written and actually run by Claude on the same Bank
+  Marketing dataset (not graded submissions): they re-confirm the lectures' key lessons on a more
+  heavily imbalanced dataset (11.7% `yes`), e.g. XGBoost+SMOTE wins under CV (0.9670) but loses to
+  the original data on the real test set (0.3402 vs 0.3501).</span>
+- **[[unified-pipeline]]** — 4 notebook bài giảng gộp thành 1 notebook CRISP-DM 12 phần (chưa
+  chạy, số liệu trích từ notebook gốc).
+  <br><span class="en">The 4 lecture notebooks merged into one 12-part CRISP-DM notebook (not yet
+  executed; figures quoted from the original notebooks).</span>
+
 ## Chủ đề xuyên suốt - <span class="en">Threads Running Through the Course</span>
 
 Xem [[cumulative-quiz]] để đọc đầy đủ 6 so sánh xuyên tuần (tiến hóa thước đo, Random Forest vs
@@ -106,4 +124,4 @@ người dùng tự chọn share).
 [[crisp-dm]] · [[wk1-data-understanding]] · [[wk2-data-preparation-feature-engineering]] ·
 [[wk3-modelling-imbalance-deep-learning]] ·
 [[wk4-model-selection-explainability-fairness-deployment]] · [[cumulative-quiz]] ·
-[[maryam-miradi]]
+[[maryam-miradi]] · [[unified-pipeline]]

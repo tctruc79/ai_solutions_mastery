@@ -5,7 +5,7 @@
 # va muon publish ban moi.
 set -euo pipefail
 
-SRC="/Volumes/DATA/.CloudStorage/Data/OneDrive2-Personal/MARYAM MIRADI/AI Solutions Mastery/wiki"
+SRC="/Volumes/DATA/.CloudStorage/Data/OneDrive-Personal/MARYAM MIRADI/AI Solutions Mastery/wiki"
 DEST="$(cd "$(dirname "$0")" && pwd)/content"
 
 rm -rf "$DEST"

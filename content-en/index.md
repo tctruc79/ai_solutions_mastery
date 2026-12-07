@@ -4,7 +4,7 @@ type: overview
 title: "Overview — AI Solutions Mastery"
 tags: [overview, crisp-dm]
 created: 2026-08-14
-updated: 2026-08-14
+updated: 2026-12-07
 status: complete
 ---
 
@@ -50,6 +50,18 @@ flowchart LR
   fairness ([[fairlearn]] — finally addressing the question raised back in WK1) → deployment
   packaging (`joblib` + Streamlit scaffold).
 
+## Practice & Synthesis
+
+- **[[wk1-practice]]** — Trực's own work (UCI Bank Marketing, 92/100), with Dr. Maryam's
+  feedback.
+- **[[wk2-practice]] · [[wk3-practice]] · [[wk4-practice]]** — self-study notebooks written and
+  actually run by Claude on the same Bank Marketing dataset (not graded submissions): they
+  re-confirm the lectures' key lessons on a more heavily imbalanced dataset (11.7% `yes`), e.g.
+  XGBoost+SMOTE wins under CV (0.9670) but loses to the original data on the real test set
+  (0.3402 vs 0.3501).
+- **[[unified-pipeline]]** — the 4 lecture notebooks merged into one 12-part CRISP-DM notebook
+  (not yet executed; figures quoted from the original notebooks).
+
 ## Threads Running Through the Course
 
 See [[cumulative-quiz]] for all 6 cross-week comparisons in full (metric evolution, Random Forest
@@ -72,4 +84,4 @@ user chooses to share).
 [[crisp-dm]] · [[wk1-data-understanding]] · [[wk2-data-preparation-feature-engineering]] ·
 [[wk3-modelling-imbalance-deep-learning]] ·
 [[wk4-model-selection-explainability-fairness-deployment]] · [[cumulative-quiz]] ·
-[[maryam-miradi]]
+[[maryam-miradi]] · [[unified-pipeline]]

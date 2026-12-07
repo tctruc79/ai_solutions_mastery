@@ -3,9 +3,9 @@ type: assignment
 title: "WK1 Assignment — Data Understanding (Bank Marketing Dataset)"
 tags: [assignment, data-understanding, bank-marketing, wk1]
 created: 2026-08-14
-updated: 2026-08-14
+updated: 2026-12-07
 status: complete
-source_file: "raw/Assignments/honeyg_Assignment_wk1_Data_Understanding.ipynb"
+source_file: "raw/Assignments/wk1.ipynb"
 also_covers:
   - "raw/Assignments/Tran Chanh Truc_wk1_assessment_feedback_Dr_Maryam_Miradi.pdf"
 ---
