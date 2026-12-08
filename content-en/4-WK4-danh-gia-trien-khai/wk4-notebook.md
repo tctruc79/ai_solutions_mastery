@@ -3,7 +3,7 @@ type: source
 title: "WK4 Notebook — Model Selection, AI Explainability, AI Fairness, Deployment"
 tags: [model-selection, pca, tsne, kmeans, dbscan, anomaly-detection, shap, fairlearn, deployment, wk4]
 created: 2026-08-14
-updated: 2026-08-14
+updated: 2026-12-08
 status: complete
 source_file: "raw/Lectures/honeyg_ai-practitioner-wk4-model selection-ai explainability-Deployment-updatedv2.ipynb"
 ---
@@ -35,8 +35,10 @@ with Hyperopt, saves the model via `joblib` for a separate Streamlit app).
 - **Modelling Part II** → "Comparison of 9 Different Models" (2 code versions: "Previous
   Code"/"Updated Code" — the latter adds XGBoost to the table) → "XGBoost" (train/validate +
   `gain` feature importance) → "XGBoost for Imbalanced Data" (SMOTE beats ADASYN/Undersample,
-  Hyperopt tuning) → "Deep Learning with Tensorflow/Keras" (base model already FIXES WK3's `tanh`
-  bug — uses `sigmoid`/`binary_crossentropy` from the start — then compares Base vs CTGAN
+  Hyperopt tuning) → "Deep Learning with Tensorflow/Keras" (the first cell is still WK3's
+  `tanh` + `categorical_crossentropy` model, Code cell 78 — it happened not to go NaN on Colab, and
+  gives `loss: nan` like WK3 when re-run on 2026-12-08; the later models, Code cells 80/84/89, switch
+  to `sigmoid`/`binary_crossentropy` — then compares Base vs CTGAN
   Oversampling vs Undersampling for BOTH Deep Learning AND XGBoost).
 - **Modelling Part III** → "Finding Best Model: 45 Supervised Model + Imbalanced Data Solutions"
   — an EARLIER draft of the comparison grid (only 4 strategies: SMOTE/ADASYN/UNDERSAMPLE/ORIGINAL,

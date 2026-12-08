@@ -32,6 +32,105 @@ Lộ trình này dẫn tới ba việc anh làm được khi xong:
 | **8** | notebook cần đọc hiểu: 4 bài giảng + 4 thực hành<br><span class="en">notebooks to understand: 4 lectures + 4 practices</span> |
 | **1** | dataset mới để tự làm lại ở cuối<br><span class="en">new dataset to redo at the end</span> |
 
+## Bức tranh toàn cảnh một dự án - <span class="en">The big picture of a project</span>
+
+Trước khi học chi tiết từng tuần, hãy nắm cả dự án data science từ A tới Z. Nó gồm 6 giai đoạn của CRISP-DM, và môn của Cô đi đúng thứ tự đó. Mỗi giai đoạn để lại một sản phẩm cụ thể mà giai đoạn sau dùng tiếp. Khi kết quả chưa đạt mục tiêu, quay lại giai đoạn 1 hoặc 3.
+<br><span class="en">Before studying each week in detail, see the whole data science project from A to Z. It has the 6 CRISP-DM phases, and her course follows them in order. Each phase leaves a concrete product the next one builds on. When results miss the goal, loop back to phase 1 or 3.</span>
+
+**→** 1. Hiểu bài toán · Business → 2. Hiểu dữ liệu · Data (WK1) → 3. Chuẩn bị dữ liệu · Prepare (WK2) → 4. Xây model · Model (WK2–3) → 5. Đánh giá, chọn · Evaluate (WK4) → 6. Triển khai · Deploy (WK4)
+
+| Giai đoạn<br><span class="en">Phase</span> | Tuần<br><span class="en">Week</span> | Sản phẩm để lại<br><span class="en">What it leaves behind</span> |
+|---|---|---|
+| 1. Hiểu bài toán<br><span class="en">1. Business understanding</span> | trước WK1<br><span class="en">before WK1</span> | một đoạn mô tả: target, thước đo, mức "đủ tốt"<br><span class="en">a short brief: target, metric, the "good enough" bar</span> |
+| 2. Hiểu dữ liệu<br><span class="en">2. Data understanding</span> | WK1 | danh sách vấn đề của dữ liệu, mỗi vấn đề kèm quyết định xử lý<br><span class="en">a list of data issues, each with a decision</span> |
+| 3. Chuẩn bị dữ liệu<br><span class="en">3. Data preparation</span> | WK2 | một Pipeline biến dữ liệu thô thành ma trận số<br><span class="en">one Pipeline turning raw data into a numeric matrix</span> |
+| 4. Xây model<br><span class="en">4. Modelling</span> | WK2–WK3 | bảng so sánh model × chiến lược, 1–2 model ứng viên<br><span class="en">a model × strategy table, 1–2 candidate models</span> |
+| 5. Đánh giá và chọn<br><span class="en">5. Evaluation</span> | WK4 | model cuối, ngưỡng, báo cáo kèm giải thích và công bằng<br><span class="en">the final model, a threshold, a report with explanations and fairness</span> |
+| 6. Triển khai<br><span class="en">6. Deployment</span> | WK4 | file model và một app chạy được<br><span class="en">a model file and a working app</span> |
+
+### 1. Hiểu bài toán — trước WK1 - <span class="en">1. Business understanding — before WK1</span>
+
+1. Viết bài toán thành một câu: dự đoán cái gì, cho ai, để làm gì. Ví dụ: "dự đoán khách nào sẽ gửi tiền kỳ hạn, để ngân hàng chỉ gọi những người có khả năng cao".
+   <br><span class="en">Write the problem as one sentence: predict what, for whom, to do what. For example: "predict which clients will open a term deposit, so the bank only calls the likely ones".</span>
+2. Xác định target, đơn vị dự đoán (một dòng là một khách hay một cuộc gọi) và thời điểm dự đoán: lúc đó mình đã biết những gì.
+   <br><span class="en">Fix the target, the unit of prediction (is a row a client or a call?) and the moment of prediction: what is known at that point.</span>
+3. Chọn thước đo theo chi phí sai lầm: bỏ sót khách tốn hơn hay gọi nhầm tốn hơn.
+   <br><span class="en">Choose the metric from the cost of mistakes: is missing a client or a wasted call more expensive?</span>
+4. Đặt mức "đủ tốt": tối thiểu phải hơn cách đoán ngây thơ.
+   <br><span class="en">Set the "good enough" bar: at least better than a naive guess.</span>
+
+### 2. Hiểu dữ liệu — WK1 - <span class="en">2. Data understanding — WK1</span>
+
+1. **Collect:** tải dữ liệu, ghi lại nguồn, số dòng, số cột.
+   <br><span class="en">**Collect:** load the data, record its source, rows and columns.</span>
+2. **Describe:** kiểu từng cột, giá trị thiếu, phân bố, tỉ lệ lớp của target. Bank Marketing chỉ có 11.7% khách gửi tiền, tức dữ liệu mất cân bằng.
+   <br><span class="en">**Describe:** each column's type, missing values, distributions, the target's class balance. Bank Marketing has only 11.7% subscribers: imbalanced data.</span>
+3. **Explore:** vẽ quan hệ giữa từng feature và target, và giữa các feature với nhau.
+   <br><span class="en">**Explore:** plot each feature against the target and against each other.</span>
+4. **Verify Data Quality:** tìm giá trị lạ (`pdays = -1`), cột trùng nghĩa và cột rò rỉ (`duration` chỉ biết sau cuộc gọi).
+   <br><span class="en">**Verify Data Quality:** find odd values (`pdays = -1`), redundant columns and leaking columns (`duration` is only known after the call).</span>
+
+### 3. Chuẩn bị dữ liệu — WK2 - <span class="en">3. Data preparation — WK2</span>
+
+1. Chia train/test ngay từ đầu, phân tầng theo target. Từ đây, tập test được khóa lại.
+   <br><span class="en">Split train/test first, stratified on the target. From here the test set is locked away.</span>
+2. Xử lý từng vấn đề trong danh sách: bỏ cột rò rỉ, điền giá trị thiếu, gộp nhóm hiếm.
+   <br><span class="en">Work through the issue list: drop leaking columns, fill missing values, merge rare levels.</span>
+3. Feature engineering: tạo feature mới có ý nghĩa nghiệp vụ.
+   <br><span class="en">Feature engineering: build new features with business meaning.</span>
+4. Gói mọi bước biến đổi vào một Pipeline (`ColumnTransformer`: scale cột số, one-hot cột phân loại); Pipeline chỉ học từ train.
+   <br><span class="en">Wrap every transformation in one Pipeline (`ColumnTransformer`: scale numbers, one-hot categories); it learns from train only.</span>
+
+### 4. Xây model — WK2–WK3 - <span class="en">4. Modelling — WK2–WK3</span>
+
+1. Model nền: luôn đoán lớp đông nhất, rồi Logistic Regression. Đây là mức phải vượt.
+   <br><span class="en">Baselines: always guess the majority class, then Logistic Regression. This is the bar to beat.</span>
+2. So sánh nhiều họ model bằng kiểm định chéo (cross-validation) trên train: Random Forest, XGBoost…
+   <br><span class="en">Compare several model families with cross-validation on train: Random Forest, XGBoost…</span>
+3. Xử lý mất cân bằng (`class_weight`, SMOTE, undersampling), và resample BÊN TRONG từng fold. Resample trước khi chia làm CV đẹp giả: 0.978 so với 0.383 thật ở WK3.
+   <br><span class="en">Handle imbalance (`class_weight`, SMOTE, undersampling) and resample INSIDE each fold. Resampling before the split gives a fake CV score: 0.978 against a true 0.383 in WK3.</span>
+4. Tune hyperparameter cho 1–2 model tốt nhất (Hyperopt).
+   <br><span class="en">Tune the hyperparameters of the best 1–2 models (Hyperopt).</span>
+
+### 5. Đánh giá và chọn — WK4 - <span class="en">5. Evaluation — WK4</span>
+
+1. Chọn model cuối theo CV, rồi đo trên tập test một lần duy nhất.
+   <br><span class="en">Pick the final model on CV, then measure it on the test set exactly once.</span>
+2. Chọn ngưỡng quyết định theo chi phí sai lầm, không mặc định 0.5.
+   <br><span class="en">Choose the decision threshold from the cost of mistakes, not the default 0.5.</span>
+3. Giải thích model bằng SHAP: feature nào quan trọng, có hợp lý về nghiệp vụ không.
+   <br><span class="en">Explain the model with SHAP: which features matter, and do they make business sense?</span>
+4. Kiểm tra công bằng bằng FairLearn: model có lệch theo nhóm tuổi, giới tính không; sửa nếu cần.
+   <br><span class="en">Check fairness with FairLearn: is the model skewed by age group or sex? Fix it if needed.</span>
+5. So với mức "đủ tốt" ở giai đoạn 1; chưa đạt thì quay lại giai đoạn 3.
+   <br><span class="en">Compare with the bar from phase 1; if it falls short, go back to phase 3.</span>
+
+### 6. Triển khai — WK4 - <span class="en">6. Deployment — WK4</span>
+
+1. Ghép Pipeline và model thành một đối tượng đi từ cột thô tới xác suất, lưu bằng `joblib`.
+   <br><span class="en">Join the Pipeline and model into one object from raw columns to probability; save it with `joblib`.</span>
+2. Viết app (Streamlit) hoặc API nhận dữ liệu thô và trả về dự đoán.
+   <br><span class="en">Write an app (Streamlit) or API that takes raw data and returns a prediction.</span>
+3. Theo dõi sau khi chạy thật: dữ liệu mới có lệch so với lúc huấn luyện không, có cần huấn luyện lại không.
+   <br><span class="en">Monitor it in use: does new data drift from the training data, and is retraining needed?</span>
+
+### Ba nguyên tắc xuyên mọi giai đoạn - <span class="en">Three rules across every phase</span>
+
+> [!tip]
+> Đây cũng là ba lỗi hay gặp nhất trong môn.
+> <br><span class="en">These are also the three most common mistakes in the course.</span>
+
+1. **Không để thông tin của test hoặc của tương lai lọt vào lúc huấn luyện:** chia train/test trước; Pipeline và resample chỉ học từ train.
+   <br><span class="en">**No test or future information may leak into training:** split first; the Pipeline and resampling learn from train only.</span>
+2. **Thước đo phải hợp bài toán:** dữ liệu mất cân bằng thì accuracy đánh lừa, dùng AUPRC hoặc F1.
+   <br><span class="en">**The metric must fit the problem:** on imbalanced data accuracy misleads; use AUPRC or F1.</span>
+3. **Luôn so với model nền:** accuracy 88% chẳng có giá trị khi đoán bừa "no" cũng được 88%.
+   <br><span class="en">**Always compare with a baseline:** 88% accuracy is worthless when always guessing "no" also scores 88%.</span>
+
+> [!note]
+> Đi vào chi tiết: các giai đoạn bên dưới cho thứ tự học; tab Làm lại từ đầu cho code từng bước trên dataset mới; tab WK1–4 · Thực hành cho cả 6 giai đoạn chạy thật trên Bank Marketing trong một file.
+> <br><span class="en">Going into detail: the stages below give the study order; the Start-from-scratch tab gives the code for each step on a new dataset; the WK1–4 · Practice tab shows all 6 phases run on Bank Marketing in one file.</span>
+
 ## Giai đoạn 1 — Chuẩn bị - <span class="en">Stage 1 — Set up</span>
 
 Mục tiêu: mở được mọi tài liệu và chạy được notebook trên máy trước khi học.

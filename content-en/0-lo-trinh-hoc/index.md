@@ -27,6 +27,75 @@ This path leads to three things you can do at the end:
 | **8** | notebooks to understand: 4 lectures + 4 practices |
 | **1** | new dataset to redo at the end |
 
+## The big picture of a project
+
+Before studying each week in detail, see the whole data science project from A to Z. It has the 6 CRISP-DM phases, and her course follows them in order. Each phase leaves a concrete product the next one builds on. When results miss the goal, loop back to phase 1 or 3.
+
+**→** 1. Hiểu bài toán · Business → 2. Hiểu dữ liệu · Data (WK1) → 3. Chuẩn bị dữ liệu · Prepare (WK2) → 4. Xây model · Model (WK2–3) → 5. Đánh giá, chọn · Evaluate (WK4) → 6. Triển khai · Deploy (WK4)
+
+| Phase | Week | What it leaves behind |
+|---|---|---|
+| 1. Business understanding | before WK1 | a short brief: target, metric, the "good enough" bar |
+| 2. Data understanding | WK1 | a list of data issues, each with a decision |
+| 3. Data preparation | WK2 | one Pipeline turning raw data into a numeric matrix |
+| 4. Modelling | WK2–WK3 | a model × strategy table, 1–2 candidate models |
+| 5. Evaluation | WK4 | the final model, a threshold, a report with explanations and fairness |
+| 6. Deployment | WK4 | a model file and a working app |
+
+### 1. Business understanding — before WK1
+
+1. Write the problem as one sentence: predict what, for whom, to do what. For example: "predict which clients will open a term deposit, so the bank only calls the likely ones".
+2. Fix the target, the unit of prediction (is a row a client or a call?) and the moment of prediction: what is known at that point.
+3. Choose the metric from the cost of mistakes: is missing a client or a wasted call more expensive?
+4. Set the "good enough" bar: at least better than a naive guess.
+
+### 2. Data understanding — WK1
+
+1. **Collect:** load the data, record its source, rows and columns.
+2. **Describe:** each column's type, missing values, distributions, the target's class balance. Bank Marketing has only 11.7% subscribers: imbalanced data.
+3. **Explore:** plot each feature against the target and against each other.
+4. **Verify Data Quality:** find odd values (`pdays = -1`), redundant columns and leaking columns (`duration` is only known after the call).
+
+### 3. Data preparation — WK2
+
+1. Split train/test first, stratified on the target. From here the test set is locked away.
+2. Work through the issue list: drop leaking columns, fill missing values, merge rare levels.
+3. Feature engineering: build new features with business meaning.
+4. Wrap every transformation in one Pipeline (`ColumnTransformer`: scale numbers, one-hot categories); it learns from train only.
+
+### 4. Modelling — WK2–WK3
+
+1. Baselines: always guess the majority class, then Logistic Regression. This is the bar to beat.
+2. Compare several model families with cross-validation on train: Random Forest, XGBoost…
+3. Handle imbalance (`class_weight`, SMOTE, undersampling) and resample INSIDE each fold. Resampling before the split gives a fake CV score: 0.978 against a true 0.383 in WK3.
+4. Tune the hyperparameters of the best 1–2 models (Hyperopt).
+
+### 5. Evaluation — WK4
+
+1. Pick the final model on CV, then measure it on the test set exactly once.
+2. Choose the decision threshold from the cost of mistakes, not the default 0.5.
+3. Explain the model with SHAP: which features matter, and do they make business sense?
+4. Check fairness with FairLearn: is the model skewed by age group or sex? Fix it if needed.
+5. Compare with the bar from phase 1; if it falls short, go back to phase 3.
+
+### 6. Deployment — WK4
+
+1. Join the Pipeline and model into one object from raw columns to probability; save it with `joblib`.
+2. Write an app (Streamlit) or API that takes raw data and returns a prediction.
+3. Monitor it in use: does new data drift from the training data, and is retraining needed?
+
+### Three rules across every phase
+
+> [!tip]
+> These are also the three most common mistakes in the course.
+
+1. **No test or future information may leak into training:** split first; the Pipeline and resampling learn from train only.
+2. **The metric must fit the problem:** on imbalanced data accuracy misleads; use AUPRC or F1.
+3. **Always compare with a baseline:** 88% accuracy is worthless when always guessing "no" also scores 88%.
+
+> [!note]
+> Going into detail: the stages below give the study order; the Start-from-scratch tab gives the code for each step on a new dataset; the WK1–4 · Practice tab shows all 6 phases run on Bank Marketing in one file.
+
 ## Stage 1 — Set up
 
 Goal: every resource opens and the notebooks run on your machine before you start studying.

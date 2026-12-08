@@ -3,7 +3,7 @@ type: source
 title: "WK4 Notebook — Model Selection, AI Explainability, AI Fairness, Deployment"
 tags: [model-selection, pca, tsne, kmeans, dbscan, anomaly-detection, shap, fairlearn, deployment, wk4]
 created: 2026-08-14
-updated: 2026-08-14
+updated: 2026-12-08
 status: complete
 source_file: "raw/Lectures/honeyg_ai-practitioner-wk4-model selection-ai explainability-Deployment-updatedv2.ipynb"
 ---
@@ -51,14 +51,18 @@ with Hyperopt, saves the model via `joblib` for a separate Streamlit app).</span
 - **Modelling Part II** → "Comparison of 9 Different Models" (2 phiên bản code: "Previous
   Code"/"Updated Code" — bản sau thêm XGBoost vào bảng) → "XGBoost" (train/validate + feature
   importance `gain`) → "XGBoost for Imbalanced Data" (SMOTE thắng ADASYN/Undersample, Hyperopt
-  tuning) → "Deep Learning with Tensorflow/Keras" (model cơ bản đã SỬA lỗi `tanh` của WK3 — dùng
-  `sigmoid`/`binary_crossentropy` ngay từ đầu — rồi so sánh Base vs CTGAN Oversampling vs
+  tuning) → "Deep Learning with Tensorflow/Keras" (ô đầu vẫn là model `tanh` +
+  `categorical_crossentropy` của WK3, Code cell 78 — trên Colab lần này không ra NaN do may, khi chạy
+  lại 2026-12-08 ra `loss: nan` như WK3; các model sau, Code cell 80/84/89, mới chuyển sang
+  `sigmoid`/`binary_crossentropy` — rồi so sánh Base vs CTGAN Oversampling vs
   Undersampling cho cả Deep Learning LẪN XGBoost).
   <br><span class="en">**Modelling Part II** → "Comparison of 9 Different Models" (2 code
   versions: "Previous Code"/"Updated Code" — the latter adds XGBoost to the table) → "XGBoost"
   (train/validate + `gain` feature importance) → "XGBoost for Imbalanced Data" (SMOTE beats
-  ADASYN/Undersample, Hyperopt tuning) → "Deep Learning with Tensorflow/Keras" (base model already
-  FIXES WK3's `tanh` bug — uses `sigmoid`/`binary_crossentropy` from the start — then compares
+  ADASYN/Undersample, Hyperopt tuning) → "Deep Learning with Tensorflow/Keras" (the first cell is still
+  WK3's `tanh` + `categorical_crossentropy` model, Code cell 78 — it happened not to go NaN on Colab,
+  and gives `loss: nan` like WK3 when re-run on 2026-12-08; the later models, Code cells 80/84/89,
+  switch to `sigmoid`/`binary_crossentropy` — then compares
   Base vs CTGAN Oversampling vs Undersampling for BOTH Deep Learning AND XGBoost).</span>
 - **Modelling Part III** → "Finding Best Model: 45 Supervised Model + Imbalanced Data Solutions"
   — một bản nháp SỚM HƠN của lưới so sánh (chỉ 4 chiến lược: SMOTE/ADASYN/UNDERSAMPLE/ORIGINAL,
