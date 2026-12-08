@@ -44,8 +44,9 @@ Besides the 4 separate notebooks on each side, two combined editions read all 4 
 | Source | the 4 originals in `raw/Lectures/` | `practice/wk1.ipynb` … `wk4.ipynb` |
 | Setup WK2–WK4 | only new libraries, constants, functions | only what is new |
 | Repeated parts | cells identical in code and output → ↺ notes | short recaps kept |
+| For a reviewer | — | in English; a clickable contents table, a "Grader's note" opening each week listing exactly which Setup lines were left out, an "End of Week" line closing it; this is the file to submit |
 | Output | her original outputs (Colab); for reading, not re-run end to end | re-run top to bottom in one go (11 min, no errors), matching the 4 separate notebooks |
-| Size | 460 cells (279 code), 6.3 MB | 359 cells (125 code), 2.2 MB |
+| Size | 460 cells (279 code), 6.3 MB | 367 cells (125 code), 2.2 MB |
 
 Reading them side by side: open the week's L tab for the theory and the original code's bugs, then the matching A tab for the corrected version on Bank Marketing; the headings match, so the corresponding section is easy to find. The script that builds both: `practice/src/combine.py`.
 

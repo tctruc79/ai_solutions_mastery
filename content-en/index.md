@@ -14,10 +14,11 @@ status: complete
 
 ## Where to start
 
-Each week has a **week page** (goals, what each step does, lecture vs practice numbers, pitfalls). From the week page read in order: lecture → original notebook → practice → self-test.
+New here: open [[0-lo-trinh-hoc/index|the A–Z study path]] first. Each week has a **week page** (goals, what each step does, lecture vs practice numbers, pitfalls). From the week page read in order: lecture → original notebook → practice → self-test.
 
 | Week | Week page | Lecture (L) | Original notebook | Practice (A) | Self-test |
 |---|---|---|---|---|---|
+| **A–Z** | [[0-lo-trinh-hoc/index\|Study path — start here]] | the order to study the 4 weeks, 5 steps per week, small exercises, companion reading | | | |
 | **WK1** | [[1-WK1-hieu-du-lieu/index\|Data understanding]] | [[wk1-data-understanding\|L1]] | [[wk1-notebook\|notebook]] | [[wk1-practice\|A1]] | [[wk1-quiz\|quiz]] |
 | **WK2** | [[2-WK2-chuan-bi-du-lieu/index\|Data preparation, features, baselines]] | [[wk2-data-preparation-feature-engineering\|L2]] | [[wk2-notebook\|notebook]] | [[wk2-practice\|A2]] | [[wk2-quiz\|quiz]] |
 | **WK3** | [[3-WK3-modelling/index\|Model comparison, XGBoost, imbalance]] | [[wk3-modelling-imbalance-deep-learning\|L3]] | [[wk3-notebook\|notebook]] | [[wk3-practice\|A3]] | [[wk3-quiz\|quiz]] |
@@ -44,7 +45,7 @@ flowchart LR
 
 | Material | Where | Use |
 |---|---|---|
-| "4-week handbook" artifact | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 11 tabs: L1–L4, A1–A4 (line-by-line code walkthrough of every notebook), Synthesis, Self-test, Start from scratch |
+| "4-week handbook" artifact | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tabs: the A–Z study path, L1–L4, A1–A4 (line-by-line code walkthrough of every notebook), All 4 weeks for lectures and practice (walkthroughs of the 2 combined notebooks), Synthesis, Self-test, Start from scratch |
 | Her 4 original notebooks | `raw/Lectures/` | the lectures, never edited |
 | Combined lecture notebook | `lectures/Lectures.ipynb` | read the 4 lecture weeks in one pass |
 | 4 practice notebooks | `practice/wk1.ipynb` … `wk4.ipynb` | each runs on its own and can be submitted alone |
@@ -56,4 +57,4 @@ flowchart LR
 
 ## How the wiki is organised
 
-One folder per week (`1-WK1-…` to `4-WK4-…`) holds the week page, lecture, original notebook, practice, self-test and that week's `concepts/`; `5-tong-hop/` is the cross-week part; `6-lam-lai-tu-dau/` is the skeleton; `people/` is the instructor.
+`0-lo-trinh-hoc/` is the study path; one folder per week (`1-WK1-…` to `4-WK4-…`) holds the week page, lecture, original notebook, practice, self-test and that week's `concepts/`; `5-tong-hop/` is the cross-week part; `6-lam-lai-tu-dau/` is the skeleton; `people/` is the instructor.

@@ -12,7 +12,7 @@ DEST="$(cd "$(dirname "$0")" && pwd)/content"
 rm -rf "$DEST"
 mkdir -p "$DEST"
 
-for d in "$SRC"/[1-9]-* "$SRC"/people; do
+for d in "$SRC"/[0-9]-* "$SRC"/people; do
   [ -d "$d" ] && cp -R "$d" "$DEST/$(basename "$d")"
 done
 

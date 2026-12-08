@@ -15,11 +15,12 @@ status: complete
 
 ## Bắt đầu từ đâu - <span class="en">Where to start</span>
 
-Mỗi tuần có một **trang tuần** (mục tiêu, từng bước làm gì, số liệu bài giảng so với thực hành, lỗi cần nhớ). Từ trang tuần đi tiếp theo thứ tự: bài giảng → notebook gốc → thực hành → tự kiểm tra.
-<br><span class="en">Each week has a **week page** (goals, what each step does, lecture vs practice numbers, pitfalls). From the week page read in order: lecture → original notebook → practice → self-test.</span>
+Mới bắt đầu: mở [[0-lo-trinh-hoc/index|Lộ trình học A–Z]] trước. Mỗi tuần có một **trang tuần** (mục tiêu, từng bước làm gì, số liệu bài giảng so với thực hành, lỗi cần nhớ). Từ trang tuần đi tiếp theo thứ tự: bài giảng → notebook gốc → thực hành → tự kiểm tra.
+<br><span class="en">New here: open [[0-lo-trinh-hoc/index|the A–Z study path]] first. Each week has a **week page** (goals, what each step does, lecture vs practice numbers, pitfalls). From the week page read in order: lecture → original notebook → practice → self-test.</span>
 
 | Tuần | Trang tuần | Bài giảng (L) | Notebook gốc | Thực hành (A) | Tự kiểm tra |
 |---|---|---|---|---|---|
+| **A–Z** | [[0-lo-trinh-hoc/index\|Lộ trình học — bắt đầu ở đây]] | thứ tự học 4 tuần, mỗi tuần 5 bước, bài tập nhỏ, sách đọc kèm | | | |
 | **WK1** | [[1-WK1-hieu-du-lieu/index\|Hiểu dữ liệu]] | [[wk1-data-understanding\|L1]] | [[wk1-notebook\|notebook]] | [[wk1-practice\|A1]] | [[wk1-quiz\|quiz]] |
 | **WK2** | [[2-WK2-chuan-bi-du-lieu/index\|Chuẩn bị dữ liệu, feature, model nền]] | [[wk2-data-preparation-feature-engineering\|L2]] | [[wk2-notebook\|notebook]] | [[wk2-practice\|A2]] | [[wk2-quiz\|quiz]] |
 | **WK3** | [[3-WK3-modelling/index\|So sánh model, XGBoost, mất cân bằng]] | [[wk3-modelling-imbalance-deep-learning\|L3]] | [[wk3-notebook\|notebook]] | [[wk3-practice\|A3]] | [[wk3-quiz\|quiz]] |
@@ -49,7 +50,7 @@ flowchart LR
 
 | Tài liệu | Ở đâu | Dùng để |
 |---|---|---|
-| Artifact "Sổ tay 4 tuần" | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 11 tab: L1–L4, A1–A4 (có giải thích code từng dòng cho toàn bộ notebook), Tổng hợp, Tự kiểm tra, Làm lại từ đầu |
+| Artifact "Sổ tay 4 tuần" | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tab: Lộ trình học A–Z, L1–L4, A1–A4 (có giải thích code từng dòng cho toàn bộ notebook), Cả 4 tuần cho bài giảng và thực hành (giải thích 2 file gộp), Tổng hợp, Tự kiểm tra, Làm lại từ đầu |
 | 4 notebook gốc của Cô | `raw/Lectures/` | bài giảng, không sửa |
 | Notebook gộp bài giảng | `lectures/Lectures.ipynb` | đọc 4 tuần bài giảng một mạch |
 | 4 notebook thực hành | `practice/wk1.ipynb` … `wk4.ipynb` | mỗi file tự chạy, nộp riêng được |
@@ -62,5 +63,5 @@ flowchart LR
 
 ## Cách wiki được sắp xếp - <span class="en">How the wiki is organised</span>
 
-Mỗi tuần một thư mục (`1-WK1-…` tới `4-WK4-…`) chứa trang tuần, bài giảng, notebook gốc, thực hành, tự kiểm tra và thư mục `concepts/` của tuần đó; `5-tong-hop/` là phần xuyên tuần; `6-lam-lai-tu-dau/` là sườn bài; `people/` là giảng viên.
-<br><span class="en">One folder per week (`1-WK1-…` to `4-WK4-…`) holds the week page, lecture, original notebook, practice, self-test and that week's `concepts/`; `5-tong-hop/` is the cross-week part; `6-lam-lai-tu-dau/` is the skeleton; `people/` is the instructor.</span>
+`0-lo-trinh-hoc/` là lộ trình học; mỗi tuần một thư mục (`1-WK1-…` tới `4-WK4-…`) chứa trang tuần, bài giảng, notebook gốc, thực hành, tự kiểm tra và thư mục `concepts/` của tuần đó; `5-tong-hop/` là phần xuyên tuần; `6-lam-lai-tu-dau/` là sườn bài; `people/` là giảng viên.
+<br><span class="en">`0-lo-trinh-hoc/` is the study path; one folder per week (`1-WK1-…` to `4-WK4-…`) holds the week page, lecture, original notebook, practice, self-test and that week's `concepts/`; `5-tong-hop/` is the cross-week part; `6-lam-lai-tu-dau/` is the skeleton; `people/` is the instructor.</span>
