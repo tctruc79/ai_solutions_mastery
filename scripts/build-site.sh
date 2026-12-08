@@ -21,7 +21,7 @@ cat > public/index.html << 'EOF'
 <html lang="vi"><head><meta charset="utf-8"/>
 <meta http-equiv="refresh" content="0; url=./vi/"/>
 <link rel="canonical" href="./vi/"/>
-<title>32_DBC Wiki</title>
+<title>AI Solutions Mastery Wiki</title>
 </head><body>
 <p>Đang chuyển tới <a href="./vi/">bản song ngữ</a>… / Redirecting to the <a href="./vi/">bilingual version</a>…</p>
 <script>location.replace("./vi/");</script>

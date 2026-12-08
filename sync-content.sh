@@ -1,6 +1,7 @@
 #!/bin/bash
-# Dong bo wiki/ (gom ca assignments/, khac essays/ an cua DBC - xem CLAUDE.md quyet dinh
-# 2026-08-14: assignments/ PUBLISH cong khai) tu course root vao content/ cua Quartz.
+# Dong bo wiki/ (xep theo tuan tu 2026-12-08: 1-WK1-... 4-WK4-..., 5-tong-hop, 6-lam-lai-tu-dau,
+# people; trang thuc hanh PUBLISH cong khai - xem CLAUDE.md quyet dinh 2026-08-14) tu course
+# root vao content/ cua Quartz. Ban Anh content-en/ phai theo DUNG cau truc thu muc nay.
 # Chay lai script nay + `git add -A && git commit && git push` moi khi wiki duoc cap nhat
 # va muon publish ban moi.
 set -euo pipefail
@@ -11,10 +12,8 @@ DEST="$(cd "$(dirname "$0")" && pwd)/content"
 rm -rf "$DEST"
 mkdir -p "$DEST"
 
-for d in sources lectures concepts people assignments self-test synthesis; do
-  if [ -d "$SRC/$d" ]; then
-    cp -R "$SRC/$d" "$DEST/$d"
-  fi
+for d in "$SRC"/[1-9]-* "$SRC"/people; do
+  [ -d "$d" ] && cp -R "$d" "$DEST/$(basename "$d")"
 done
 
 # overview.md la trang hub -> lam index.md, giu alias "overview" de wikilink [[overview]] cu van resolve
