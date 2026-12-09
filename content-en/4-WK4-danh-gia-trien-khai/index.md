@@ -3,7 +3,7 @@ type: week
 title: "WK4 — Model Selection, Explainability, Fairness and Deployment"
 tags: [week, wk4]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -48,6 +48,6 @@ The steps follow the notebook headings, identical in the lecture and the practic
 ## This week's files
 - Lecture: `raw/Lectures/honeyg_ai-practitioner-wk4-model selection-ai explainability-Deployment-updatedv2.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK4**.
 - Practice: `practice/wk4.ipynb`, `practice/app.py`, `practice/models/`; in the combined `practice/Practices.ipynb`, heading **WK4**.
-- Line-by-line walkthrough: tabs L4 and A4 of the "4-week handbook" artifact (link on [[overview|the home page]]).
+- Line-by-line walkthrough: tabs L4 and A4 of the "AI Solutions Mastery" artifact (link on [[overview|the home page]]).
 
 [[3-WK3-modelling/index|← WK3]] · [[overview|Home]] · [[5-tong-hop/index|Synthesis →]]

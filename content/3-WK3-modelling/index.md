@@ -3,7 +3,7 @@ type: week
 title: "WK3 — So sánh model, XGBoost và dữ liệu mất cân bằng"
 tags: [week, wk3]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -53,6 +53,6 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 ## File của tuần - <span class="en">This week's files</span>
 - Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai-practitioner-wk3-Modelling-9 Supervised Learning-Deep Learning - SMOTE - ADASync - CTGANs.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK3**.
 - Thực hành · <span class="en">Practice</span>: `practice/wk3.ipynb`; trong notebook gộp `practice/Practices.ipynb`, heading **WK3**.
-- Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L3 và A3 của artifact "Sổ tay 4 tuần" (link ở [[overview]]).
+- Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L3 và A3 của artifact "AI Solutions Mastery" (link ở [[overview]]).
 
 [[2-WK2-chuan-bi-du-lieu/index|← WK2]] · [[overview|Trang chủ]] · [[4-WK4-danh-gia-trien-khai/index|WK4 →]]

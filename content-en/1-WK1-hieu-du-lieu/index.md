@@ -3,7 +3,7 @@ type: week
 title: "WK1 — Data Understanding"
 tags: [week, wk1]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -47,6 +47,6 @@ The steps follow the notebook headings, identical in the lecture and the practic
 ## This week's files
 - Lecture: `raw/Lectures/honeyg_ai_practitioner_wk1_Data_Understanding.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK1**.
 - Practice: `practice/wk1.ipynb` (the improved edition of `raw/Assignments/wk1.ipynb`); in the combined `practice/Practices.ipynb`, heading **WK1**.
-- Line-by-line walkthrough: tabs L1 and A1 of the "4-week handbook" artifact (link on [[overview|the home page]]).
+- Line-by-line walkthrough: tabs L1 and A1 of the "AI Solutions Mastery" artifact (link on [[overview|the home page]]).
 
 [[overview|Home]] · [[2-WK2-chuan-bi-du-lieu/index|WK2 →]]

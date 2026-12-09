@@ -3,7 +3,7 @@ type: week
 title: "WK4 — Chọn model, giải thích, công bằng và triển khai"
 tags: [week, wk4]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -53,6 +53,6 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 ## File của tuần - <span class="en">This week's files</span>
 - Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai-practitioner-wk4-model selection-ai explainability-Deployment-updatedv2.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK4**.
 - Thực hành · <span class="en">Practice</span>: `practice/wk4.ipynb`, `practice/app.py`, `practice/models/`; trong notebook gộp `practice/Practices.ipynb`, heading **WK4**.
-- Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L4 và A4 của artifact "Sổ tay 4 tuần" (link ở [[overview]]).
+- Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L4 và A4 của artifact "AI Solutions Mastery" (link ở [[overview]]).
 
 [[3-WK3-modelling/index|← WK3]] · [[overview|Trang chủ]] · [[5-tong-hop/index|Tổng hợp →]]

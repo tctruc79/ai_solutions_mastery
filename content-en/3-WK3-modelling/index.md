@@ -3,7 +3,7 @@ type: week
 title: "WK3 — Model Comparison, XGBoost and Imbalanced Data"
 tags: [week, wk3]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -48,6 +48,6 @@ The steps follow the notebook headings, identical in the lecture and the practic
 ## This week's files
 - Lecture: `raw/Lectures/honeyg_ai-practitioner-wk3-Modelling-9 Supervised Learning-Deep Learning - SMOTE - ADASync - CTGANs.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK3**.
 - Practice: `practice/wk3.ipynb`; in the combined `practice/Practices.ipynb`, heading **WK3**.
-- Line-by-line walkthrough: tabs L3 and A3 of the "4-week handbook" artifact (link on [[overview|the home page]]).
+- Line-by-line walkthrough: tabs L3 and A3 of the "AI Solutions Mastery" artifact (link on [[overview|the home page]]).
 
 [[2-WK2-chuan-bi-du-lieu/index|← WK2]] · [[overview|Home]] · [[4-WK4-danh-gia-trien-khai/index|WK4 →]]

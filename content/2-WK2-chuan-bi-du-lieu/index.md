@@ -3,7 +3,7 @@ type: week
 title: "WK2 — Chuẩn bị dữ liệu, feature và model nền"
 tags: [week, wk2]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -53,6 +53,6 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 ## File của tuần - <span class="en">This week's files</span>
 - Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai-practitioner-wk2-Data_Preparation_FeatureEngineering_Modelling.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK2**.
 - Thực hành · <span class="en">Practice</span>: `practice/wk2.ipynb`; trong notebook gộp `practice/Practices.ipynb`, heading **WK2**.
-- Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L2 và A2 của artifact "Sổ tay 4 tuần" (link ở [[overview]]).
+- Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L2 và A2 của artifact "AI Solutions Mastery" (link ở [[overview]]).
 
 [[1-WK1-hieu-du-lieu/index|← WK1]] · [[overview|Trang chủ]] · [[3-WK3-modelling/index|WK3 →]]

@@ -3,7 +3,7 @@ type: week
 title: "WK1 — Hiểu dữ liệu"
 tags: [week, wk1]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -52,6 +52,6 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 ## File của tuần - <span class="en">This week's files</span>
 - Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai_practitioner_wk1_Data_Understanding.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK1**.
 - Thực hành · <span class="en">Practice</span>: `practice/wk1.ipynb` (bản cải tiến của `raw/Assignments/wk1.ipynb`); trong notebook gộp `practice/Practices.ipynb`, heading **WK1**.
-- Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L1 và A1 của artifact "Sổ tay 4 tuần" (link ở [[overview]]).
+- Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L1 và A1 của artifact "AI Solutions Mastery" (link ở [[overview]]).
 
 [[overview|Trang chủ]] · [[2-WK2-chuan-bi-du-lieu/index|WK2 →]]

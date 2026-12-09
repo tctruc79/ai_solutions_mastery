@@ -1,10 +1,10 @@
 ---
 aliases: ['overview']
 type: overview
-title: "AI Solutions Mastery — 4-Week Handbook"
+title: "AI Solutions Mastery"
 tags: [overview, crisp-dm]
 created: 2026-08-14
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -45,7 +45,7 @@ flowchart LR
 
 | Material | Where | Use |
 |---|---|---|
-| "4-week handbook" artifact | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tabs: the A–Z study path, L1–L4, A1–A4 (line-by-line code walkthrough of every notebook), All 4 weeks for lectures and practice (walkthroughs of the 2 combined notebooks), Synthesis, Self-test, Start from scratch |
+| "AI Solutions Mastery" artifact | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tabs: the A–Z study path, L1–L4, A1–A4 (line-by-line code walkthrough of every notebook), All 4 weeks for lectures and practice (walkthroughs of the 2 combined notebooks), Synthesis, Self-test, Start from scratch |
 | Her 4 original notebooks | `raw/Lectures/` | the lectures, never edited |
 | Combined lecture notebook | `lectures/Lectures.ipynb` | read the 4 lecture weeks in one pass; re-run locally with 9 patches, no failing cell |
 | 4 practice notebooks | `practice/wk1.ipynb` … `wk4.ipynb` | each runs on its own and can be submitted alone |

@@ -3,7 +3,7 @@ type: week
 title: "WK2 — Data Preparation, Features and Baselines"
 tags: [week, wk2]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -48,6 +48,6 @@ The steps follow the notebook headings, identical in the lecture and the practic
 ## This week's files
 - Lecture: `raw/Lectures/honeyg_ai-practitioner-wk2-Data_Preparation_FeatureEngineering_Modelling.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK2**.
 - Practice: `practice/wk2.ipynb`; in the combined `practice/Practices.ipynb`, heading **WK2**.
-- Line-by-line walkthrough: tabs L2 and A2 of the "4-week handbook" artifact (link on [[overview|the home page]]).
+- Line-by-line walkthrough: tabs L2 and A2 of the "AI Solutions Mastery" artifact (link on [[overview|the home page]]).
 
 [[1-WK1-hieu-du-lieu/index|← WK1]] · [[overview|Home]] · [[3-WK3-modelling/index|WK3 →]]

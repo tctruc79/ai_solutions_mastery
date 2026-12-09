@@ -1,10 +1,10 @@
 ---
 aliases: ['overview']
 type: overview
-title: "AI Solutions Mastery — Sổ tay 4 tuần"
+title: "AI Solutions Mastery"
 tags: [overview, crisp-dm]
 created: 2026-08-14
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 ---
 
@@ -50,7 +50,7 @@ flowchart LR
 
 | Tài liệu | Ở đâu | Dùng để |
 |---|---|---|
-| Artifact "Sổ tay 4 tuần" | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tab: Lộ trình học A–Z, L1–L4, A1–A4 (có giải thích code từng dòng cho toàn bộ notebook), Cả 4 tuần cho bài giảng và thực hành (giải thích 2 file gộp), Tổng hợp, Tự kiểm tra, Làm lại từ đầu |
+| Artifact "AI Solutions Mastery" | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tab: Lộ trình học A–Z, L1–L4, A1–A4 (có giải thích code từng dòng cho toàn bộ notebook), Cả 4 tuần cho bài giảng và thực hành (giải thích 2 file gộp), Tổng hợp, Tự kiểm tra, Làm lại từ đầu |
 | 4 notebook gốc của Cô | `raw/Lectures/` | bài giảng, không sửa |
 | Notebook gộp bài giảng | `lectures/Lectures.ipynb` | đọc 4 tuần bài giảng một mạch; đã chạy lại trên máy với 9 chỗ vá, không ô nào lỗi |
 | 4 notebook thực hành | `practice/wk1.ipynb` … `wk4.ipynb` | mỗi file tự chạy, nộp riêng được |
