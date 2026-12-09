@@ -3,7 +3,7 @@ type: guide
 title: "The A–Z study path — Start here"
 tags: [guide]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 source_file: "artifact/content/00-start.txt"
 ---
@@ -26,6 +26,9 @@ This path leads to three things you can do at the end:
 | **3** | places holding the same material: artifact, wiki, notebooks |
 | **8** | notebooks to understand: 4 lectures + 4 practices |
 | **1** | new dataset to redo at the end |
+
+> [!note]
+> For what to study today: the **Session plan** tab splits this path into 15 concrete sessions, from set-up to sending her `Practices.ipynb` for review.
 
 ## The big picture of a project
 
@@ -102,7 +105,7 @@ Goal: every resource opens and the notebooks run on your machine before you star
 
 | Resource | Where | When to use it |
 |---|---|---|
-| This artifact (14 tabs) | the shared link | study on phone or computer; tabs L/A explain the code line by line |
+| This artifact (15 tabs) | the shared link | study on phone or computer; tabs L/A explain the code line by line |
 | The wiki (Quartz site) | the wiki home page [[overview]] | longer theory, concepts, weekly quizzes |
 | Combined lecture notebook | `lectures/Lectures.ipynb` | her code and outputs, 4 weeks in one file |
 | 4 practice notebooks | `practice/wk1.ipynb` … `wk4.ipynb` | run, change, experiment |

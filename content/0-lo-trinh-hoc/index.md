@@ -3,7 +3,7 @@ type: guide
 title: "Lộ trình học A–Z — Bắt đầu ở đây"
 tags: [guide]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 source_file: "artifact/content/00-start.txt"
 ---
@@ -31,6 +31,10 @@ Lộ trình này dẫn tới ba việc anh làm được khi xong:
 | **3** | nơi học cùng một nội dung: artifact, wiki, notebook<br><span class="en">places holding the same material: artifact, wiki, notebooks</span> |
 | **8** | notebook cần đọc hiểu: 4 bài giảng + 4 thực hành<br><span class="en">notebooks to understand: 4 lectures + 4 practices</span> |
 | **1** | dataset mới để tự làm lại ở cuối<br><span class="en">new dataset to redo at the end</span> |
+
+> [!note]
+> Muốn biết hôm nay học gì: tab **Học từng buổi** chia lộ trình này thành 15 buổi cụ thể, từ chuẩn bị tới lúc gửi Cô chấm thử `Practices.ipynb`.
+> <br><span class="en">For what to study today: the **Session plan** tab splits this path into 15 concrete sessions, from set-up to sending her `Practices.ipynb` for review.</span>
 
 ## Bức tranh toàn cảnh một dự án - <span class="en">The big picture of a project</span>
 
@@ -138,7 +142,7 @@ Mục tiêu: mở được mọi tài liệu và chạy được notebook trên 
 
 | Tài liệu<br><span class="en">Resource</span> | Ở đâu<br><span class="en">Where</span> | Dùng khi nào<br><span class="en">When to use it</span> |
 |---|---|---|
-| Artifact này (14 tab)<br><span class="en">This artifact (14 tabs)</span> | link đã chia sẻ<br><span class="en">the shared link</span> | học trên điện thoại hoặc máy; tab L/A có giải thích code từng dòng<br><span class="en">study on phone or computer; tabs L/A explain the code line by line</span> |
+| Artifact này (15 tab)<br><span class="en">This artifact (15 tabs)</span> | link đã chia sẻ<br><span class="en">the shared link</span> | học trên điện thoại hoặc máy; tab L/A có giải thích code từng dòng<br><span class="en">study on phone or computer; tabs L/A explain the code line by line</span> |
 | Wiki (site Quartz)<br><span class="en">The wiki (Quartz site)</span> | trang chủ wiki [[overview]]<br><span class="en">the wiki home page [[overview]]</span> | đọc lý thuyết dài, khái niệm, quiz theo tuần<br><span class="en">longer theory, concepts, weekly quizzes</span> |
 | Notebook gộp bài giảng<br><span class="en">Combined lecture notebook</span> | `lectures/Lectures.ipynb` | xem code và output của Cô, 4 tuần liền mạch<br><span class="en">her code and outputs, 4 weeks in one file</span> |
 | 4 notebook thực hành<br><span class="en">4 practice notebooks</span> | `practice/wk1.ipynb` … `wk4.ipynb` | chạy, sửa, thử<br><span class="en">run, change, experiment</span> |
