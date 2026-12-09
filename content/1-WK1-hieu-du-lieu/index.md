@@ -39,6 +39,7 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 | Số dòng × cột | 48,842 × 14 | 45,211 × 16 |
 | Tỉ lệ lớp dương | >50K: 23.9% | yes: 11.7% |
 | Vấn đề lớn nhất | nhãn viết 4 kiểu, `?` là thiếu | `duration` rò rỉ, `pdays = -1`, tên `day_of_week` sai |
+| Tuổi | — | hình chữ U: 24.0% (18–25), ~10% (30–60), 40–45% (trên 60) |
 | Kết quả | danh sách việc cho WK2 | 92/100 khi Cô chấm thử (không tính điểm) |
 
 ## Lỗi cần nhớ - <span class="en">Pitfalls to remember</span>

@@ -2,8 +2,8 @@
 type: guide
 title: "Start from scratch — A 4-week skeleton for a new dataset"
 tags: [guide]
-created: 2026-12-08
-updated: 2026-12-08
+created: 2026-12-09
+updated: 2026-12-09
 status: complete
 source_file: "artifact/content/11-guide.txt"
 ---
@@ -230,7 +230,7 @@ def build_feature_pipeline():
 
 - Three models: `DummyClassifier` (the floor), Logistic Regression, Random Forest — each a `Pipeline(prep + model)`.
 - Report: classification report, confusion matrix, AUPRC.
-- A threshold table: precision, recall and predicted positives at thresholds 0.5 → 0.1.
+- A threshold table on out-of-fold training predictions (`cross_val_predict`): precision, recall, F1 at thresholds 0.5 → 0.1; choose the threshold there, check it once on test.
 - Cross-validation `cross_validate` with `["accuracy", "f1", "average_precision"]`.
 - The Random Forest's feature importance.
 
@@ -286,7 +286,7 @@ pd.DataFrame(rows)
 ```
 
 > [!warning]
-> The biggest L3–L4 bug: `fit_resample` on ALL of train before CV. Validation folds contain synthetic rows and are 50% positive, so 0.96–0.98 AUPRC is fake. On Bank Marketing the same SMOTE gives 0.978 (leaky) versus 0.383 (correct).
+> The biggest L3–L4 bug: `fit_resample` on ALL of train before CV. Validation folds contain synthetic rows and are 50% positive, so 0.96–0.98 AUPRC is fake. On Bank Marketing the same SMOTE gives 0.978 (leaky) versus 0.379 (correct), CTGAN 0.931 versus 0.312.
 
 ### 4. Tuning with Hyperopt
 
@@ -329,9 +329,9 @@ Goal: choose and save ONE final pipeline, understand what drives it, check it fo
 
 ### 1. The Model × Strategy Grid
 
-- 4 models (LR, RF, Gradient Boosting, XGBoost) × 4 strategies (ORIGINAL, CLASS WEIGHT, SMOTE, UNDERSAMPLE), each cell one proper CV.
+- The lecture's 9 models × 6 strategies (ORIGINAL, SMOTE, ADASYN, UNDERSAMPLE, PCA FEATURES, CTGAN) + CLASS WEIGHT, each cell an imblearn Pipeline scored by proper CV; CTGAN is the pipeline's first step because it works on raw columns.
 - `grid.pivot(index="model", columns="strategy", values="cv_auprc")` for a quick read.
-- Score the top 3 combinations on test to confirm the CV ranking.
+- The deployed model = the top combination by CV. Score the top 3 on test only as a check, never re-select on test.
 
 > [!warning]
 > L4's bug: `max(results, key=lambda x: x[1])` on a dict takes the NAME's second character, not the score. Use `max(results, key=results.get)` or `df["score"].idxmax()`.
@@ -365,7 +365,7 @@ shap.plots.waterfall(sv[0], max_display=10)      # local: one client
 
 - Build groups from the sensitive attribute (e.g. `pd.cut` age into 3 groups).
 - `MetricFrame` on the TEST SET: accuracy, precision, TPR, FPR, selection rate per group; `difference()` for the largest gap.
-- Mitigate: `ThresholdOptimizer` (post-training) and `ExponentiatedGradient` (in-training); compare TPR gap, recall and precision before and after.
+- Mitigate: `ThresholdOptimizer` (post-training, fit on out-of-fold training probabilities) and `ExponentiatedGradient` (in-training); compare TPR gap, recall and precision before and after. Name the constraint correctly: `true_positive_rate_parity` is equal opportunity, `EqualizedOdds` means equal TPR and FPR.
 
 > [!warning]
 > L4 measured fairness on the training data and selected columns by name from a NumPy array (an error). Measure on test, and keep a DataFrame when names are needed.
@@ -379,7 +379,7 @@ from pathlib import Path
 MODEL_DIR = Path("models"); MODEL_DIR.mkdir(exist_ok=True)
 joblib.dump(final_pipe, MODEL_DIR / "pipeline.joblib")
 (MODEL_DIR / "model_meta.json").write_text(json.dumps(
-    {"test_auprc": round(final_test_auprc, 4), "threshold": 0.5,
+    {"test_auprc": round(final_test_auprc, 4), "threshold": threshold,   # chosen out-of-fold
      "raw_columns": list(Train_X.columns)}, indent=2))
 
 loaded = joblib.load(MODEL_DIR / "pipeline.joblib")

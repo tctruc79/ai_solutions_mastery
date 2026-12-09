@@ -39,7 +39,8 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 |---|---|---|
 | Train / test | 35,065 / 8,767 (người sinh ở Mỹ) | 36,168 / 9,043 |
 | Số cột sau Pipeline | 19 | 14 (chỉ cờ) → 37 (thêm one-hot) |
-| Model nền | F1 lớp >50K 0.64 (RF và LR) | AUPRC 0.117 (luôn "no") → 0.422 (RF) |
+| Model nền | F1 lớp >50K 0.64 (RF và LR) | AUPRC 0.117 (luôn "no") → 0.423 (RF) |
+| Ngưỡng quyết định | — | 0.2 (F1 tốt nhất trên dự đoán out-of-fold); test: precision 0.463, recall 0.452 |
 | Bài học | accuracy 83–84% che giấu lớp thiểu số | accuracy 88% chỉ bằng model luôn đoán "no" |
 
 ## Lỗi cần nhớ - <span class="en">Pitfalls to remember</span>

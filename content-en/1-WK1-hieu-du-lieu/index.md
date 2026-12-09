@@ -37,6 +37,7 @@ The steps follow the notebook headings, identical in the lecture and the practic
 | Rows × columns | 48,842 × 14 | 45,211 × 16 |
 | Positive share | >50K: 23.9% | yes: 11.7% |
 | Biggest issue | label spelled 4 ways, `?` means missing | `duration` leaks, `pdays = -1`, misnamed `day_of_week` |
+| Age | — | U-shaped: 24.0% (18–25), ~10% (30–60), 40–45% (over 60) |
 | Result | the to-do list for WK2 | 92/100 in her informal review (not for credit) |
 
 ## Pitfalls to remember

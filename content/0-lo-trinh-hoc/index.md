@@ -2,7 +2,7 @@
 type: guide
 title: "Lộ trình học A–Z — Bắt đầu ở đây"
 tags: [guide]
-created: 2026-12-08
+created: 2026-12-09
 updated: 2026-12-09
 status: complete
 source_file: "artifact/content/00-start.txt"
@@ -91,8 +91,8 @@ Trước khi học chi tiết từng tuần, hãy nắm cả dự án data scien
    <br><span class="en">Baselines: always guess the majority class, then Logistic Regression. This is the bar to beat.</span>
 2. So sánh nhiều họ model bằng kiểm định chéo (cross-validation) trên train: Random Forest, XGBoost…
    <br><span class="en">Compare several model families with cross-validation on train: Random Forest, XGBoost…</span>
-3. Xử lý mất cân bằng (`class_weight`, SMOTE, undersampling), và resample BÊN TRONG từng fold. Resample trước khi chia làm CV đẹp giả: 0.978 so với 0.383 thật ở WK3.
-   <br><span class="en">Handle imbalance (`class_weight`, SMOTE, undersampling) and resample INSIDE each fold. Resampling before the split gives a fake CV score: 0.978 against a true 0.383 in WK3.</span>
+3. Xử lý mất cân bằng (`class_weight`, SMOTE, undersampling), và resample BÊN TRONG từng fold. Resample trước khi chia làm CV đẹp giả: 0.978 so với 0.379 thật ở WK3.
+   <br><span class="en">Handle imbalance (`class_weight`, SMOTE, undersampling) and resample INSIDE each fold. Resampling before the split gives a fake CV score: 0.978 against a true 0.379 in WK3.</span>
 4. Tune hyperparameter cho 1–2 model tốt nhất (Hyperopt).
    <br><span class="en">Tune the hyperparameters of the best 1–2 models (Hyperopt).</span>
 
@@ -153,20 +153,27 @@ Mục tiêu: mở được mọi tài liệu và chạy được notebook trên 
 ```bash
 conda activate AIDS_Maryam_Miradi      # pandas 3, scikit-learn, xgboost, imbalanced-learn,
                                        # hyperopt, tensorflow, shap, fairlearn, streamlit
-cd "practice" && jupyter lab           # open wk1.ipynb -> Kernel -> Restart & Run All
-
-# CTGAN (only for her WK3-WK4 lecture code) needs pandas < 3: keep it in a side env
+# CTGAN (WK3-WK4 lectures AND practice) needs PyTorch and pandas < 3: a side env that
+# reuses everything else from the main env, registered as its own Jupyter kernel
 python -m venv --system-site-packages ~/venvs/ctgan
-~/venvs/ctgan/bin/pip install ctgan
+~/venvs/ctgan/bin/pip install ctgan "pandas<3"
+~/venvs/ctgan/bin/python -m ipykernel install --user --name aids-ctgan \
+    --display-name "Python (AIDS + CTGAN)"
+
+cd "practice" && jupyter lab           # open wk1.ipynb -> kernel "Python (AIDS + CTGAN)"
+                                       # -> Kernel -> Restart & Run All
 ```
+
+Bốn notebook thực hành và `Practices.ipynb` đều chạy bằng kernel "Python (AIDS + CTGAN)" (WK3–WK4 dùng CTGAN thật như bài giảng). Trong code, `xgboost` được import TRƯỚC `ctgan`/`torch` và có `torch.set_num_threads(1)`: trên macOS hai thư viện mang hai bản OpenMP, thứ tự ngược lại làm kernel chết ("OMP: Error #179").
+<br><span class="en">The four practice notebooks and `Practices.ipynb` all run on the "Python (AIDS + CTGAN)" kernel (WK3–WK4 use real CTGAN, as in the lecture). In the code `xgboost` is imported BEFORE `ctgan`/`torch`, followed by `torch.set_num_threads(1)`: on macOS both libraries bring their own OpenMP, and the other order kills the kernel ("OMP: Error #179").</span>
 
 > [!tip]
 > Xong giai đoạn 1 khi: `practice/wk1.ipynb` chạy "Restart & Run All" không lỗi, và anh mở được trang chủ wiki cùng tab L1 của artifact.
 > <br><span class="en">Stage 1 is done when `practice/wk1.ipynb` runs "Restart & Run All" without errors, and the wiki home page and tab L1 of this artifact both open.</span>
 
 > [!warning]
-> Không cài `ctgan` vào môi trường chính: nó hạ pandas xuống 2.x và có thể làm hỏng các notebook thực hành đã chạy trên pandas 3.
-> <br><span class="en">Do not install `ctgan` into the main environment: it downgrades pandas to 2.x and may break the practice notebooks that run on pandas 3.</span>
+> Không cài `ctgan` vào môi trường chính: nó hạ pandas xuống 2.x cho mọi thứ khác. Môi trường phụ giữ việc hạ cấp đó ở riêng một chỗ.
+> <br><span class="en">Do not install `ctgan` into the main environment: it downgrades pandas to 2.x for everything else too. The side env keeps the downgrade there.</span>
 
 ## Giai đoạn 2 — Mỗi tuần một vòng 5 bước - <span class="en">Stage 2 — One 5-step loop per week</span>
 
@@ -224,8 +231,8 @@ Mở: [[3-WK3-modelling/index|trang tuần WK3]] → [[wk3-modelling-imbalance-d
 
 - **Ý chính:** đổi thước đo sang AUPRC, so 9 model trên cùng các fold, học sâu XGBoost, thử các cách xử lý mất cân bằng. Bài học lớn nhất: resample phải nằm TRONG từng fold.
    <br><span class="en">**Key idea:** switch the metric to AUPRC, compare 9 models on the same folds, study XGBoost in depth, try imbalance fixes. The biggest lesson: resampling must happen INSIDE each fold.</span>
-- **Số cần nhớ:** SMOTE trước CV cho AUPRC 0.978 (ảo), đặt SMOTE trong Pipeline chỉ còn 0.383 (thật); XGBoost native 189 vòng đạt 0.4374 trên test.
-   <br><span class="en">**Numbers to remember:** SMOTE before CV gives AUPRC 0.978 (inflated); SMOTE inside the Pipeline gives 0.383 (real); native XGBoost with 189 rounds scores 0.4374 on test.</span>
+- **Số cần nhớ:** SMOTE trước CV cho AUPRC 0.978 (ảo), đặt SMOTE trong Pipeline chỉ còn 0.379 (thật); CTGAN 0.931 → 0.312 vì khách giả mất tín hiệu chiến dịch trước; XGBoost đã chỉnh đạt 0.434 trên test.
+   <br><span class="en">**Numbers to remember:** SMOTE before CV gives AUPRC 0.978 (inflated); SMOTE inside the Pipeline gives 0.379 (real); CTGAN 0.931 → 0.312 because its synthetic clients lose the previous-campaign signal; tuned XGBoost scores 0.434 on test.</span>
 - **Lỗi cần nhớ:** resample toàn bộ train rồi mới CV; lớp ra `tanh` với `categorical_crossentropy` cho loss NaN (bài nhị phân dùng 1 nơ-ron sigmoid); theo dõi tập train trong `xgb.train` nên early stopping không bao giờ dừng.
    <br><span class="en">**Pitfalls:** resampling all of train before CV; a `tanh` output with `categorical_crossentropy` gives NaN loss (binary tasks use one sigmoid neuron); monitoring the training set in `xgb.train`, so early stopping never fires.</span>
 - **Bài tập nhỏ:** trên Bank Marketing, đo AUPRC của SMOTE theo hai cách (resample trước CV, và trong `imblearn` Pipeline) rồi viết 3 câu giải thích vì sao hai số chênh nhau.
@@ -240,8 +247,8 @@ Mở: [[4-WK4-danh-gia-trien-khai/index|trang tuần WK4]] → [[wk4-model-selec
 
 - **Ý chính:** con số tốt nhất có thật không, model dựa vào đâu, có công bằng không, và dùng nó thế nào. Đây là chỗ bài học của WK3 lộ ra: CV trên dữ liệu đã resample không phản ánh hiệu năng thật.
    <br><span class="en">**Key idea:** is the best number real, what drives the model, is it fair, and how is it used. This is where WK3's lesson shows: CV on resampled data does not reflect real performance.</span>
-- **Số cần nhớ:** bài giảng: XGBoost + CTGAN có CV 0.9639 nhưng test 0.7951, thấp hơn 0.8024 khi không resample; thực hành: Pipeline triển khai đạt 0.4378 trên test, chênh lệch TPR theo nhóm tuổi giảm từ 0.453 xuống 0.091.
-   <br><span class="en">**Numbers to remember:** lecture: XGBoost + CTGAN has CV 0.9639 but test 0.7951, below 0.8024 without resampling; practice: the deployed Pipeline scores 0.4378 on test, and the TPR gap across age groups falls from 0.453 to 0.091.</span>
+- **Số cần nhớ:** bài giảng: XGBoost + CTGAN có CV 0.9639 nhưng test 0.7951, thấp hơn 0.8024 khi không resample; thực hành: model thắng CV của lưới 9 × 6 (Extra Trees) tune xong đạt 0.424 trên test ở ngưỡng 0.18; chênh lệch TPR theo nhóm tuổi giảm từ 0.458 xuống 0.031.
+   <br><span class="en">**Numbers to remember:** lecture: XGBoost + CTGAN has CV 0.9639 but test 0.7951, below 0.8024 without resampling; practice: the CV winner of the 9 × 6 grid (Extra Trees), tuned, scores 0.424 on test at threshold 0.18; the TPR gap across age groups falls from 0.458 to 0.031.</span>
 - **Lỗi cần nhớ:** `max(results, key=lambda x: x[1])` trên dict chọn theo ký tự thứ hai của tên model; đo SHAP và fairness trên dữ liệu train đã resample; lưu model mà không kèm bước tạo feature.
    <br><span class="en">**Pitfalls:** `max(results, key=lambda x: x[1])` on a dict picks by the second character of the model name; measuring SHAP and fairness on resampled training data; saving the model without the feature step.</span>
 - **Bài tập nhỏ:** lưu Pipeline bằng `joblib`, mở một notebook MỚI, nạp lại và dự đoán cho một khách hàng tự nhập; rồi tính TPR theo nhóm tuổi bằng `MetricFrame` trên tập test.

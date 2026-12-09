@@ -3,7 +3,7 @@ type: assignment
 title: "WK4 Practice — Model Selection, Explainability, Fairness (Bank Marketing, self-study)"
 tags: [assignment, self-study, shap, fairlearn, bank-marketing, wk4]
 created: 2026-08-16
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 source_file: "raw/Assignments/wk4.ipynb"
 ---
@@ -123,31 +123,47 @@ directory (`/tmp/wk4_practice_artifacts`, NOT saved into the repo) — only illu
 
 ## Bản cải tiến trong practice/ (2026-12-07) - <span class="en">Improved Edition in practice/ (2026-12-07)</span>
 
-`practice/wk4.ipynb` sửa 3 vấn đề lớn của bản này: lưới đo bằng CV không rò rỉ (15 tổ hợp
-0.372–0.423; SMOTE rò rỉ 0.79–0.98); model cuối là MỘT Pipeline từ cột thô tới xác suất
-(`RandomizedSearchCV`, CV 0.4236, test 0.4378), lưu bằng joblib và chạy trong `practice/app.py`
-(Streamlit, đã thử bằng `streamlit.testing`); fairness đo trên test theo nhóm tuổi. Code feature của WK2 nằm trong Load All Functions nên notebook tự chạy; `app.py` định nghĩa lại `CustomFeatureCreator` để nạp Pipeline (joblib chỉ lưu tên class). Trên test,
-model ở ngưỡng 0.5 chọn 98.6% khách trên 60 tuổi (42.9% trong số đó thật sự đăng ký), nên mẫu
-hình "TPR gần 1 cho nhóm trên 60" là thật chứ không chỉ do đo trên train. `ThresholdOptimizer`
-giảm chênh lệch TPR 0.453 → 0.091 (precision 0.325 → 0.249); `ExponentiatedGradient` + LR đạt
-0.104. Các kết quả khác: PCA 18/37 thành phần cho 95% phương sai nhưng AUPRC giảm (0.351 so với
-0.382); K-Means k=2 theo silhouette; DBSCAN không tìm được cấu trúc; dị thường: Isolation Forest
-0.227, Autoencoder 0.205, LOF 0.137; SHAP: `contact` thiếu, vay nhà, thành công trước dẫn đầu.
-Hai lỗi tương thích đã xử lý: tên cột trùng `contact_cellular` (thêm tiền tố `oh_`) và
-`ThresholdOptimizer` + pandas 3 với xác suất float32 (bọc `Float64Proba`).
+`practice/wk4.ipynb` sửa 3 vấn đề lớn của bản này: lưới đo bằng CV không rò rỉ; model cuối là MỘT
+Pipeline từ cột thô tới xác suất, lưu bằng joblib và chạy trong `practice/app.py` (Streamlit, đã
+thử bằng `streamlit.testing`); fairness đo trên test theo nhóm tuổi. Code feature của WK2 nằm trong
+Load All Functions nên notebook tự chạy; `app.py` định nghĩa lại `CustomFeatureCreator` để nạp
+Pipeline (joblib chỉ lưu tên class). Bản gửi Cô chấm thử (2026-12-09) làm thêm: lưới ĐỦ 9 model × 6
+chiến lược của bài giảng (ORIGINAL, SMOTE, ADASYN, UNDERSAMPLE, PCA FEATURES, CTGAN thật) + class
+weight = 61 tổ hợp, 7.4 phút. Đầu bảng hòa nhau: Extra Trees + ORIGINAL 0.4230, Extra Trees + class
+weight 0.4229, Random Forest + ORIGINAL 0.4228; SMOTE rò rỉ 0.76–0.98, CTGAN rò rỉ 0.71–0.93 nhưng đo
+đúng chỉ 0.29–0.33. Model triển khai là tổ hợp thắng CV (Extra Trees + ORIGINAL), tune bằng
+`RandomizedSearchCV` (CV 0.4242, test 0.4237); ghi chú trung thực: XGBoost tune ở Part II đạt 0.4337
+trên test, vì lưới so model ở cấu hình mặc định. Ngưỡng 0.18 chọn trên dự đoán out-of-fold (test:
+recall 0.526, precision 0.420, gọi 14.7% khách) và lưu trong `model_meta.json` để app dùng. Ở ngưỡng
+đó model chọn 89.5% khách trên 60 tuổi (chênh TPR 0.458) dù precision gần bằng nhau giữa các nhóm
+(0.415–0.439); `ThresholdOptimizer` (equal opportunity, học trên xác suất out-of-fold qua
+`ProbaPassthrough`) đưa chênh về 0.031 (precision 0.420 → 0.283). Model Part II: chênh 0.196 → 0.091;
+`ExponentiatedGradient` + LR (equalized odds) 0.107. Các kết quả khác: PCA 18/37 thành phần cho 95%
+phương sai nhưng AUPRC mọi model giảm 0.004–0.043; K-Means k=2 theo silhouette; DBSCAN không tìm được
+cấu trúc; dị thường: Isolation Forest 0.219, Autoencoder 0.193, LOF 0.139; SHAP: `contact` thiếu, vay
+nhà, thành công trước dẫn đầu. File model 62 MB (587 cây sâu tới 16).
 <br><span class="en">`practice/wk4.ipynb` fixes this notebook's 3 major issues: the grid uses
-leak-free CV (15 combinations 0.372–0.423; leaky SMOTE 0.79–0.98); the final model is ONE
-Pipeline from raw columns to probability (`RandomizedSearchCV`, CV 0.4236, test 0.4378), saved
-with joblib and served by `practice/app.py` (Streamlit, tested with `streamlit.testing`);
-fairness is measured on test by age group. WK2's feature code sits in Load All Functions so the notebook runs on its own; `app.py` redefines `CustomFeatureCreator` to load the Pipeline (joblib stores only the class name). On test, the model at 0.5 selects 98.6% of over-60
-clients (42.9% of whom really subscribe), so the "TPR near 1 for over-60" pattern is real, not
-only a train-set artefact. `ThresholdOptimizer` cuts the TPR gap 0.453 → 0.091 (precision 0.325 →
-0.249); `ExponentiatedGradient` + LR reaches 0.104. Other results: PCA needs 18/37 components for
-95% variance but lowers AUPRC (0.351 vs 0.382); K-Means k=2 by silhouette; DBSCAN finds no
-structure; anomaly: Isolation Forest 0.227, Autoencoder 0.205, LOF 0.137; SHAP: missing
-`contact`, housing loan and past success lead. Two compatibility errors handled: the duplicate
-`contact_cellular` name (an `oh_` prefix) and `ThresholdOptimizer` + pandas 3 with float32
-probabilities (a `Float64Proba` wrapper).</span>
+leak-free CV; the final model is ONE Pipeline from raw columns to probability, saved with joblib and
+served by `practice/app.py` (Streamlit, tested with `streamlit.testing`); fairness is measured on
+test by age group. WK2's feature code sits in Load All Functions so the notebook runs on its own;
+`app.py` redefines `CustomFeatureCreator` to load the Pipeline (joblib stores only the class name).
+The edition sent for Dr. Maryam's trial grading (2026-12-09) adds: the lecture's FULL grid of 9
+models × 6 strategies (ORIGINAL, SMOTE, ADASYN, UNDERSAMPLE, PCA FEATURES, real CTGAN) + class
+weighting = 61 combinations, 7.4 minutes. The top is a tie: Extra Trees + ORIGINAL 0.4230, Extra
+Trees + class weight 0.4229, Random Forest + ORIGINAL 0.4228; leaky SMOTE 0.76–0.98 and leaky CTGAN
+0.71–0.93, but measured correctly CTGAN is only 0.29–0.33. The deployed model is the CV winner (Extra
+Trees + ORIGINAL), tuned with `RandomizedSearchCV` (CV 0.4242, test 0.4237); honest caveat: the
+XGBoost tuned in Part II reaches 0.4337 on test, because the grid compares models at default
+settings. The 0.18 threshold is chosen on out-of-fold predictions (test: recall 0.526, precision
+0.420, 14.7% of clients called) and saved in `model_meta.json` for the app. At that threshold the
+model selects 89.5% of over-60 clients (TPR gap 0.458) although precision is almost equal across
+groups (0.415–0.439); `ThresholdOptimizer` (equal opportunity, learned on out-of-fold probabilities
+through `ProbaPassthrough`) brings the gap to 0.031 (precision 0.420 → 0.283). Part II model: gap
+0.196 → 0.091; `ExponentiatedGradient` + LR (equalized odds) 0.107. Other results: PCA needs 18/37
+components for 95% variance but lowers every model's AUPRC by 0.004–0.043; K-Means k=2 by
+silhouette; DBSCAN finds no structure; anomaly: Isolation Forest 0.219, Autoencoder 0.193, LOF
+0.139; SHAP: missing `contact`, housing loan and past success lead. The model file is 62 MB (587
+trees up to depth 16).</span>
 
 Chi tiết: tab A4 của artifact (xem [[overview]]).
 <br><span class="en">Details: tab A4 of the artifact (see [[overview]]).</span>

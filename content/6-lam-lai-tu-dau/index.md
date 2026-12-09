@@ -2,8 +2,8 @@
 type: guide
 title: "Làm lại từ đầu — Sườn bài 4 tuần cho một dataset mới"
 tags: [guide]
-created: 2026-12-08
-updated: 2026-12-08
+created: 2026-12-09
+updated: 2026-12-09
 status: complete
 source_file: "artifact/content/11-guide.txt"
 ---
@@ -272,8 +272,8 @@ def build_feature_pipeline():
    <br><span class="en">Three models: `DummyClassifier` (the floor), Logistic Regression, Random Forest — each a `Pipeline(prep + model)`.</span>
 - Báo cáo: classification report, ma trận nhầm lẫn, AUPRC.
    <br><span class="en">Report: classification report, confusion matrix, AUPRC.</span>
-- Bảng ngưỡng: precision, recall và số dòng dự đoán dương ở các ngưỡng 0.5 → 0.1.
-   <br><span class="en">A threshold table: precision, recall and predicted positives at thresholds 0.5 → 0.1.</span>
+- Bảng ngưỡng trên dự đoán out-of-fold của train (`cross_val_predict`): precision, recall, F1 ở các ngưỡng 0.5 → 0.1; chọn ngưỡng ở đó, kiểm tra một lần trên test.
+   <br><span class="en">A threshold table on out-of-fold training predictions (`cross_val_predict`): precision, recall, F1 at thresholds 0.5 → 0.1; choose the threshold there, check it once on test.</span>
 - Kiểm định chéo `cross_validate` với `["accuracy", "f1", "average_precision"]`.
    <br><span class="en">Cross-validation `cross_validate` with `["accuracy", "f1", "average_precision"]`.</span>
 - Độ quan trọng feature của Random Forest.
@@ -338,8 +338,8 @@ pd.DataFrame(rows)
 ```
 
 > [!warning]
-> Lỗi lớn nhất của L3–L4: `fit_resample` trên TOÀN BỘ train rồi mới CV. Fold validation chứa mẫu giả và có 50% dương, nên AUPRC 0.96–0.98 là ảo. Trên Bank Marketing, cùng SMOTE cho 0.978 (rò rỉ) và 0.383 (đúng).
-> <br><span class="en">The biggest L3–L4 bug: `fit_resample` on ALL of train before CV. Validation folds contain synthetic rows and are 50% positive, so 0.96–0.98 AUPRC is fake. On Bank Marketing the same SMOTE gives 0.978 (leaky) versus 0.383 (correct).</span>
+> Lỗi lớn nhất của L3–L4: `fit_resample` trên TOÀN BỘ train rồi mới CV. Fold validation chứa mẫu giả và có 50% dương, nên AUPRC 0.96–0.98 là ảo. Trên Bank Marketing, cùng SMOTE cho 0.978 (rò rỉ) và 0.379 (đúng), CTGAN 0.931 và 0.312.
+> <br><span class="en">The biggest L3–L4 bug: `fit_resample` on ALL of train before CV. Validation folds contain synthetic rows and are 50% positive, so 0.96–0.98 AUPRC is fake. On Bank Marketing the same SMOTE gives 0.978 (leaky) versus 0.379 (correct), CTGAN 0.931 versus 0.312.</span>
 
 ### 4. Tinh chỉnh bằng Hyperopt - <span class="en">4. Tuning with Hyperopt</span>
 
@@ -387,12 +387,12 @@ Mục tiêu: chọn và lưu MỘT pipeline cuối, hiểu nó dự đoán dựa
 
 ### 1. Lưới model × chiến lược - <span class="en">1. The Model × Strategy Grid</span>
 
-- 4 model (LR, RF, Gradient Boosting, XGBoost) × 4 chiến lược (ORIGINAL, CLASS WEIGHT, SMOTE, UNDERSAMPLE), mỗi ô một CV đúng cách.
-   <br><span class="en">4 models (LR, RF, Gradient Boosting, XGBoost) × 4 strategies (ORIGINAL, CLASS WEIGHT, SMOTE, UNDERSAMPLE), each cell one proper CV.</span>
+- 9 model × 6 chiến lược của bài giảng (ORIGINAL, SMOTE, ADASYN, UNDERSAMPLE, PCA FEATURES, CTGAN) + CLASS WEIGHT, mỗi ô một imblearn Pipeline đo bằng CV đúng cách; CTGAN là bước đứng đầu pipeline vì nó làm trên cột gốc.
+   <br><span class="en">The lecture's 9 models × 6 strategies (ORIGINAL, SMOTE, ADASYN, UNDERSAMPLE, PCA FEATURES, CTGAN) + CLASS WEIGHT, each cell an imblearn Pipeline scored by proper CV; CTGAN is the pipeline's first step because it works on raw columns.</span>
 - `grid.pivot(index="model", columns="strategy", values="cv_auprc")` để đọc nhanh.
    <br><span class="en">`grid.pivot(index="model", columns="strategy", values="cv_auprc")` for a quick read.</span>
-- Chấm 3 tổ hợp đầu trên test để xác nhận thứ hạng CV.
-   <br><span class="en">Score the top 3 combinations on test to confirm the CV ranking.</span>
+- Model triển khai = tổ hợp đứng đầu theo CV. Chấm 3 tổ hợp đầu trên test chỉ để kiểm tra, không chọn lại theo test.
+   <br><span class="en">The deployed model = the top combination by CV. Score the top 3 on test only as a check, never re-select on test.</span>
 
 > [!warning]
 > Lỗi của L4: `max(results, key=lambda x: x[1])` trên dict lấy ký tự thứ hai của TÊN, không phải điểm. Dùng `max(results, key=results.get)` hoặc `df["score"].idxmax()`.
@@ -436,8 +436,8 @@ shap.plots.waterfall(sv[0], max_display=10)      # local: one client
    <br><span class="en">Build groups from the sensitive attribute (e.g. `pd.cut` age into 3 groups).</span>
 - `MetricFrame` trên TẬP TEST: accuracy, precision, TPR, FPR, selection rate theo nhóm; `difference()` cho chênh lệch lớn nhất.
    <br><span class="en">`MetricFrame` on the TEST SET: accuracy, precision, TPR, FPR, selection rate per group; `difference()` for the largest gap.</span>
-- Giảm thiên lệch: `ThresholdOptimizer` (sau train) và `ExponentiatedGradient` (khi train); so chênh TPR, recall, precision trước và sau.
-   <br><span class="en">Mitigate: `ThresholdOptimizer` (post-training) and `ExponentiatedGradient` (in-training); compare TPR gap, recall and precision before and after.</span>
+- Giảm thiên lệch: `ThresholdOptimizer` (sau train, fit trên xác suất out-of-fold của train) và `ExponentiatedGradient` (khi train); so chênh TPR, recall, precision trước và sau. Gọi đúng tên ràng buộc: `true_positive_rate_parity` là equal opportunity, `EqualizedOdds` là TPR và FPR cùng bằng nhau.
+   <br><span class="en">Mitigate: `ThresholdOptimizer` (post-training, fit on out-of-fold training probabilities) and `ExponentiatedGradient` (in-training); compare TPR gap, recall and precision before and after. Name the constraint correctly: `true_positive_rate_parity` is equal opportunity, `EqualizedOdds` means equal TPR and FPR.</span>
 
 > [!warning]
 > L4 đo fairness trên chính dữ liệu train và lấy cột theo tên trên mảng NumPy (lỗi). Đo trên test, và giữ dữ liệu dạng DataFrame khi cần tên cột.
@@ -452,7 +452,7 @@ from pathlib import Path
 MODEL_DIR = Path("models"); MODEL_DIR.mkdir(exist_ok=True)
 joblib.dump(final_pipe, MODEL_DIR / "pipeline.joblib")
 (MODEL_DIR / "model_meta.json").write_text(json.dumps(
-    {"test_auprc": round(final_test_auprc, 4), "threshold": 0.5,
+    {"test_auprc": round(final_test_auprc, 4), "threshold": threshold,   # chosen out-of-fold
      "raw_columns": list(Train_X.columns)}, indent=2))
 
 loaded = joblib.load(MODEL_DIR / "pipeline.joblib")

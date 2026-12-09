@@ -35,10 +35,10 @@ The steps follow the notebook headings, identical in the lecture and the practic
 
 | | Lecture (UCI Adult) | Practice (Bank Marketing) |
 |---|---|---|
-| Grid | 54 combinations | 4 models × 4 strategies, correct CV |
-| Leakage exposed | XGBoost + CTGAN: CV 0.9639, test 0.7951 < 0.8024 without resampling | SMOTE: leaky CV 0.96–0.98, correct 0.38–0.42 |
-| Deployed model | XGBoost (.pkl, model only) | tuned XGBoost, whole Pipeline: test 0.4378 |
-| Fairness | measured on train | measured on test; TPR gap 0.453 → 0.091 |
+| Grid | 54 combinations | 9 models × 6 strategies + class weight = 61 combinations, correct CV |
+| Leakage exposed | XGBoost + CTGAN: CV 0.9639, test 0.7951 < 0.8024 without resampling | CTGAN: leaky CV 0.71–0.93, correct 0.29–0.33; SMOTE: leaky 0.76–0.98 |
+| Deployed model | XGBoost (.pkl, model only) | Extra Trees (CV winner), tuned, whole Pipeline + threshold 0.18: test 0.4237 |
+| Fairness | measured on train | measured on test; TPR gap 0.458 → 0.031 (ThresholdOptimizer learned out-of-fold) |
 
 ## Pitfalls to remember
 - `max(results, key=lambda x: x[1])` on a dict picks by the model name's second character.

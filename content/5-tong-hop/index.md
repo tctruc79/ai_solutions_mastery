@@ -2,8 +2,8 @@
 type: synthesis
 title: "Tổng hợp xuyên tuần — Bốn tuần thành một quy trình"
 tags: [synthesis]
-created: 2026-12-08
-updated: 2026-12-08
+created: 2026-12-09
+updated: 2026-12-09
 status: complete
 source_file: "artifact/content/09-all.txt"
 ---
@@ -75,7 +75,7 @@ Gần như mọi con số "quá đẹp" trong môn học đều do một dạng 
 | Dạng rò rỉ<br><span class="en">Leak</span> | Gặp ở<br><span class="en">Seen in</span> | Hậu quả<br><span class="en">Effect</span> | Cách tránh<br><span class="en">Prevention</span> |
 |---|---|---|---|
 | biến chỉ biết sau sự kiện<br><span class="en">post-event variable</span> | `duration` (A1) | r = 0.39, model vô dụng khi dùng thật<br><span class="en">useless in real use</span> | bỏ cột trước khi mô hình hóa<br><span class="en">drop before modelling</span> |
-| resample trước CV<br><span class="en">resample before CV</span> | L3, L4, A3 bản cũ<br><span class="en">old A3</span> | 0.96–0.98 so với 0.38–0.80 thật<br><span class="en">vs a real 0.38–0.80</span> | sampler trong `imblearn` Pipeline<br><span class="en">sampler inside an `imblearn` Pipeline</span> |
+| resample trước CV<br><span class="en">resample before CV</span> | L3, L4, A3 bản cũ<br><span class="en">old A3</span> | 0.90–0.98 so với 0.30–0.80 thật<br><span class="en">vs a real 0.30–0.80</span> | sampler trong `imblearn` Pipeline<br><span class="en">sampler inside an `imblearn` Pipeline</span> |
 | tune trên điểm rò rỉ<br><span class="en">tuning on leaky scores</span> | L3 Hyperopt (`max_depth=14`) | tối ưu lỗi đo<br><span class="en">optimises the measurement error</span> | tune trên CV không rò rỉ<br><span class="en">tune on leak-free CV</span> |
 | fit tiền xử lý trên toàn bộ dữ liệu<br><span class="en">fitting preprocessing on all data</span> | nguy cơ ở WK2<br><span class="en">a WK2 risk</span> | scaler/nhóm học từ test<br><span class="en">scaler/groups learn from test</span> | tách test trước; `Pipeline`<br><span class="en">split first; `Pipeline`</span> |
 | đánh giá trên train<br><span class="en">evaluating on train</span> | L3 `xgb.train`, L4 và A4 cũ: SHAP/fairness<br><span class="en">old L4/A4 SHAP/fairness</span> | điểm luôn đẹp<br><span class="en">always looks good</span> | validation riêng, tập test<br><span class="en">separate validation, test set</span> |
@@ -89,13 +89,13 @@ Gần như mọi con số "quá đẹp" trong môn học đều do một dạng 
 
 | Kỹ thuật<br><span class="en">Technique</span> | Cơ chế<br><span class="en">Mechanism</span> | Adult (bài giảng<br><span class="en">lecture)</span> | Bank (thực hành, đo đúng<br><span class="en">practice, leak-free)</span> |
 |---|---|---|---|
-| không làm gì<br><span class="en">nothing</span> | — | 0.7976 (XGBoost CV) | 0.3915 (XGBoost CV) |
-| `scale_pos_weight` / `class_weight` | phạt sai ở lớp dương nặng hơn<br><span class="en">heavier penalty on positive errors</span> | dùng sẵn trong lưới<br><span class="en">in the grid by default</span> | 0.3822 (XGB), 0.4229 (RF) |
-| SMOTE | nội suy giữa láng giềng dương<br><span class="en">interpolate between positive neighbours</span> | 0.959 CV rò rỉ<br><span class="en">leaky</span> | 0.3831 (XGB), 0.3985 (RF) |
-| ADASYN | như SMOTE, tập trung chỗ khó<br><span class="en">like SMOTE, focused on hard spots</span> | 0.951 CV rò rỉ<br><span class="en">leaky</span> | 0.3871 (XGB) |
-| undersampling | bỏ bớt lớp âm<br><span class="en">drop negatives</span> | 0.907 CV rò rỉ<br><span class="en">leaky</span> | 0.3719 (XGB) |
-| CTGAN | GAN học phân bố cả bảng<br><span class="en">a GAN learns the table's distribution</span> | 0.9639 CV rò rỉ → 0.7951 test | không chạy (thiếu gói)<br><span class="en">not run (package missing)</span> |
-| hạ ngưỡng<br><span class="en">lower the threshold</span> | đổi điểm cắt, không đổi model<br><span class="en">move the cut-off, keep the model</span> | — | recall 0.175 → 0.447 ở ngưỡng 0.2<br><span class="en">at 0.2</span> |
+| không làm gì<br><span class="en">nothing</span> | — | 0.7976 (XGBoost CV) | 0.3902 (XGB), 0.4228 (RF), 0.4230 (Extra Trees, đứng đầu lưới<br><span class="en">grid top)</span> |
+| `scale_pos_weight` / `class_weight` | phạt sai ở lớp dương nặng hơn<br><span class="en">heavier penalty on positive errors</span> | dùng sẵn trong lưới<br><span class="en">in the grid by default</span> | 0.3804 (XGB), 0.4205 (RF) |
+| SMOTE | nội suy giữa láng giềng dương<br><span class="en">interpolate between positive neighbours</span> | 0.959 CV rò rỉ<br><span class="en">leaky</span> | 0.3793 (XGB), 0.3994 (RF); rò rỉ<br><span class="en">leaky 0.978</span> |
+| ADASYN | như SMOTE, tập trung chỗ khó<br><span class="en">like SMOTE, focused on hard spots</span> | 0.951 CV rò rỉ<br><span class="en">leaky</span> | 0.3826 (XGB), 0.3896 (RF) |
+| undersampling | bỏ bớt lớp âm<br><span class="en">drop negatives</span> | 0.907 CV rò rỉ<br><span class="en">leaky</span> | 0.3747 (XGB), 0.4151 (RF) |
+| CTGAN | GAN học phân bố cả bảng<br><span class="en">a GAN learns the table's distribution</span> | 0.9639 CV rò rỉ → 0.7951 test | 0.29–0.33 (trừ Decision Tree<br><span class="en">except the Decision Tree); rò rỉ</span> |
+| hạ ngưỡng<br><span class="en">lower the threshold</span> | đổi điểm cắt, không đổi model<br><span class="en">move the cut-off, keep the model</span> | — | ngưỡng 0.18 chọn out-of-fold: recall 0.207 → 0.526 (model triển khai)<br><span class="en">threshold 0.18 chosen out-of-fold: recall 0.207 → 0.526 (deployed model)</span> |
 
 Kết luận của hai bộ dữ liệu giống nhau: đo đúng thì resampling không thắng model gốc. Cách rẻ và hiệu quả nhất là giữ dữ liệu thật, dùng thước đo không phụ thuộc ngưỡng (AUPRC) để chọn model, rồi chọn ngưỡng theo chi phí của bài toán.
 <br><span class="en">Both datasets agree: measured correctly, resampling does not beat the original model. The cheapest, most effective path is to keep the real data, pick the model with a threshold-free metric (AUPRC), then choose the threshold by the problem's costs.</span>
@@ -109,7 +109,7 @@ Kết luận của hai bộ dữ liệu giống nhau: đo đúng thì resampling
 | bagging | Random Forest, Extra Trees | ổn định, ít cần tune<br><span class="en">stable, little tuning</span> | file lớn, chậm khi dự đoán<br><span class="en">large files, slower prediction</span> |
 | boosting | Gradient Boosting, XGBoost, AdaBoost | thường mạnh nhất trên dữ liệu bảng<br><span class="en">usually strongest on tabular data</span> | cần tune; mặc định có thể quá phức tạp (A3)<br><span class="en">needs tuning; defaults can be too complex (A3)</span> |
 | xác suất<br><span class="en">probabilistic</span> | Naive Bayes | rất nhanh<br><span class="en">very fast</span> | giả định độc lập<br><span class="en">independence assumption</span> |
-| mạng nơ-ron<br><span class="en">neural net</span> | Keras MLP | linh hoạt<br><span class="en">flexible</span> | trên dữ liệu bảng cỡ vừa không hơn cây (0.743 so với 0.798; 0.423 so với 0.433)<br><span class="en">on mid-size tabular data no better than trees</span> |
+| mạng nơ-ron<br><span class="en">neural net</span> | Keras MLP | linh hoạt<br><span class="en">flexible</span> | trên dữ liệu bảng cỡ vừa không hơn cây (0.743 so với 0.798; 0.425 so với 0.434)<br><span class="en">on mid-size tabular data no better than trees</span> |
 
 ## Số liệu bài giảng và thực hành cạnh nhau - <span class="en">Lecture and practice numbers side by side</span>
 
@@ -117,16 +117,16 @@ Kết luận của hai bộ dữ liệu giống nhau: đo đúng thì resampling
 |---|---|---|
 | tỉ lệ lớp dương<br><span class="en">positive rate</span> | 23.9% | 11.7% |
 | accuracy của "luôn lớp đông"<br><span class="en">"always majority" accuracy</span> | ~76% | 88.3% |
-| baseline WK2 | F1 >50K 0.64 | F1 yes 0.28–0.29, AUPRC 0.40–0.42 |
-| model tốt nhất WK3<br><span class="en">best WK3 model</span> | XGBoost 0.798 CV | Random Forest 0.423 CV; XGBoost tuned 0.433 test |
+| baseline WK2 | F1 >50K 0.64 | F1 yes 0.28–0.30, AUPRC 0.40–0.42 |
+| model tốt nhất WK3<br><span class="en">best WK3 model</span> | XGBoost 0.798 CV | Extra Trees 0.423 CV; Gradient Boosting và XGBoost tuned 0.434 test<br><span class="en">Gradient Boosting and tuned XGBoost 0.434 test</span> |
 | CV rò rỉ cao nhất<br><span class="en">highest leaky CV</span> | 0.9653 (XGB + CTGAN, tuned) | 0.9778 (XGB + SMOTE) |
-| test cuối<br><span class="en">final test</span> | 0.8024 (XGB gốc<br><span class="en">original)</span> | 0.4378 (XGB tuned) |
+| test cuối<br><span class="en">final test</span> | 0.8024 (XGB gốc<br><span class="en">original)</span> | 0.4237 (Extra Trees tuned, thắng CV của lưới<br><span class="en">CV winner of the grid), ngưỡng</span> |
 | PCA cho 95% phương sai<br><span class="en">PCA for 95% variance</span> | 10 / 19 | 18 / 37 |
-| dị thường tốt nhất<br><span class="en">best anomaly detector</span> | Isolation Forest 0.616 | Isolation Forest 0.227 |
+| dị thường tốt nhất<br><span class="en">best anomaly detector</span> | Isolation Forest 0.616 | Isolation Forest 0.219 |
 
 > [!note]
-> AUPRC giữa hai bộ dữ liệu không so trực tiếp được vì mức sàn khác nhau (0.24 so với 0.117). So "bao nhiêu lần mức sàn": Adult 0.80/0.24 ≈ 3.3 lần, Bank 0.44/0.117 ≈ 3.7 lần.
-> <br><span class="en">AUPRC cannot be compared directly across the two datasets because the floors differ (0.24 vs 0.117). Compare "how many times the floor": Adult 0.80/0.24 ≈ 3.3×, Bank 0.44/0.117 ≈ 3.7×.</span>
+> AUPRC giữa hai bộ dữ liệu không so trực tiếp được vì mức sàn khác nhau (0.24 so với 0.117). So "bao nhiêu lần mức sàn": Adult 0.80/0.24 ≈ 3.3 lần, Bank 0.43/0.117 ≈ 3.7 lần.
+> <br><span class="en">AUPRC cannot be compared directly across the two datasets because the floors differ (0.24 vs 0.117). Compare "how many times the floor": Adult 0.80/0.24 ≈ 3.3×, Bank 0.43/0.117 ≈ 3.7×.</span>
 
 ## Khung code để làm lại một dự án - <span class="en">A code skeleton to redo any project</span>
 

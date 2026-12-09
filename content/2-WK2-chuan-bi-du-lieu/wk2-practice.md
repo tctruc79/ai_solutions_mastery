@@ -3,7 +3,7 @@ type: assignment
 title: "WK2 Practice — Data Preparation & Feature Engineering (Bank Marketing, self-study)"
 tags: [assignment, self-study, feature-engineering, bank-marketing, wk2]
 created: 2026-08-16
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 source_file: "raw/Assignments/wk2.ipynb"
 ---
@@ -117,15 +117,27 @@ Rà soát notebook này tìm ra 3 điểm làm kết quả dễ hiểu sai: `rem
 liệt kê lặng lẽ lọt vào model), không có mốc `DummyClassifier`, và CV chấm bằng `f1_weighted` (bị
 lớp "no" 88% chi phối). `practice/wk2.ipynb` sửa cả ba, thêm bộ feature one-hot (month, poutcome,
 contact, education) và bảng ngưỡng quyết định; các hàm feature cuối (`CustomFeatureCreator`, `make_pipeline`) được chép nguyên vào Load All Functions của WK3/WK4, nên mỗi notebook tự chạy và nộp riêng được.
-Kết quả CV 5-fold: Dummy acc 0.883 / AUPRC 0.117; LR 0.3654 → 0.4045 và RF 0.3726 → 0.4223 khi
-thêm one-hot. LR trên test ở ngưỡng 0.5: precision 0.665, recall 0.175; ngưỡng 0.2: 0.459 / 0.447.
+Bản gửi Cô chấm thử (2026-12-09) sửa thêm hai điểm: 3 nhóm nghề nay lấy ĐÚNG theo cách cắt
+dendrogram thành 3 cụm (`fcluster`) — thấp: blue-collar, entrepreneur, housemaid, services (8.3%);
+giữa: admin., management, self-employed, technician, unemployed (12.8%); cao: retired, student
+(25.9%) — ghi thành hằng số `JOB_GROUPS` có `assert` kiểm tra; và bảng ngưỡng tính trên dự đoán
+out-of-fold của tập train (`cross_val_predict`) thay vì trên tập test. Kết quả CV 5-fold: Dummy
+acc 0.883 / AUPRC 0.117; LR 0.3663 → 0.4048 và RF 0.3739 → 0.4228 khi thêm one-hot. Ngưỡng F1 tốt
+nhất out-of-fold là 0.2 (precision 0.449, recall 0.440, gọi 11.5% khách); kiểm tra một lần trên
+test: 0.463 / 0.452.
 <br><span class="en">The review found 3 points that make results easy to misread:
 `remainder="passthrough"` (forgotten columns silently enter the model), no `DummyClassifier`
 floor, and CV scored with `f1_weighted` (dominated by the 88% "no" class). `practice/wk2.ipynb`
 fixes all three, adds a one-hot feature set (month, poutcome, contact, education) and a decision-
 threshold table; the final feature functions (`CustomFeatureCreator`, `make_pipeline`) are copied unchanged into WK3/WK4's Load All Functions, so each notebook runs and can be submitted on its own. 5-fold CV: Dummy acc
-0.883 / AUPRC 0.117; LR 0.3654 → 0.4045 and RF 0.3726 → 0.4223 with one-hot. LR on test at 0.5:
-precision 0.665, recall 0.175; at 0.2: 0.459 / 0.447.</span>
+0.883 / AUPRC 0.117. The edition sent for Dr. Maryam's trial grading (2026-12-09) fixes two more
+points: the 3 job groups are now EXACTLY the 3-cluster cut of the dendrogram (`fcluster`) — low:
+blue-collar, entrepreneur, housemaid, services (8.3%); middle: admin., management, self-employed,
+technician, unemployed (12.8%); high: retired, student (25.9%) — stored as a `JOB_GROUPS` constant
+checked by an `assert`; and the threshold table uses out-of-fold training predictions
+(`cross_val_predict`) instead of the test set. 5-fold CV: LR 0.3663 → 0.4048 and RF 0.3739 →
+0.4228 with one-hot. The best out-of-fold F1 threshold is 0.2 (precision 0.449, recall 0.440,
+11.5% of clients called); checked once on test: 0.463 / 0.452.</span>
 
 Chi tiết: tab A2 của artifact (xem [[overview]]).
 <br><span class="en">Details: tab A2 of the artifact (see [[overview]]).</span>

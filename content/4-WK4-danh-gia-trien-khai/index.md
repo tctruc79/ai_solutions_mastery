@@ -37,10 +37,10 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 
 | | Bài giảng (UCI Adult) | Thực hành (Bank Marketing) |
 |---|---|---|
-| Lưới | 54 tổ hợp | 4 model × 4 chiến lược, CV đúng |
-| Rò rỉ lộ ra | XGBoost + CTGAN: CV 0.9639, test 0.7951 < 0.8024 không resample | SMOTE: CV rò rỉ 0.96–0.98, đúng 0.38–0.42 |
-| Model triển khai | XGBoost (.pkl, chỉ model) | XGBoost tuned, cả Pipeline: test 0.4378 |
-| Fairness | đo trên train | đo trên test; chênh TPR 0.453 → 0.091 |
+| Lưới | 54 tổ hợp | 9 model × 6 chiến lược + class weight = 61 tổ hợp, CV đúng |
+| Rò rỉ lộ ra | XGBoost + CTGAN: CV 0.9639, test 0.7951 < 0.8024 không resample | CTGAN: CV rò rỉ 0.71–0.93, đúng 0.29–0.33; SMOTE: rò rỉ 0.76–0.98 |
+| Model triển khai | XGBoost (.pkl, chỉ model) | Extra Trees thắng CV, tuned, cả Pipeline + ngưỡng 0.18: test 0.4237 |
+| Fairness | đo trên train | đo trên test; chênh TPR 0.458 → 0.031 (ThresholdOptimizer học out-of-fold) |
 
 ## Lỗi cần nhớ - <span class="en">Pitfalls to remember</span>
 - `max(results, key=lambda x: x[1])` trên dict chọn theo ký tự thứ hai của tên model.

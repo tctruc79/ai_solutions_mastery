@@ -27,7 +27,7 @@ Fifteen sessions, taken in order from the top. A session is about 2–3 hours (a
 | 0 | Set up the machine and materials | `wk1.ipynb` runs without errors |
 | 1–2 | WK1 Data Understanding | WK1 quiz about 4 in 5, the small exercise runs |
 | 3–4 | WK2 Preparation, Pipeline, baselines | you rewrite the Pipeline and get 37 columns |
-| 5–7 | WK3 Model comparison, imbalance | you can explain 0.978 vs 0.383 |
+| 5–7 | WK3 Model comparison, imbalance | you can explain 0.978 vs 0.379 |
 | 8–11 | WK4 Selection, explainability, fairness, deployment | you reload the saved Pipeline in a new notebook and predict |
 | 12–13 | Review all 4 weeks on `Practices.ipynb` | you answer the 3 check questions without looking |
 | 14 | Final check and send it to her | every checklist item is ticked |
@@ -56,7 +56,7 @@ Fifteen sessions, taken in order from the top. A session is about 2–3 hours (a
 
 ## WK1 — Sessions 1–2: Data Understanding
 
-In `Lectures.ipynb`: cells 2–98. In `Practices.ipynb`: cells 4–60.
+In `Lectures.ipynb`: cells 2–98. In `Practices.ipynb`: cells 4–62.
 
 ### Session 1 — Setup, collect, describe
 
@@ -77,7 +77,7 @@ In `Lectures.ipynb`: cells 2–98. In `Practices.ipynb`: cells 4–60.
 
 ## WK2 — Sessions 3–4: Preparation, Pipeline, baselines
 
-In `Lectures.ipynb`: cells 100–247. In `Practices.ipynb`: cells 64–156.
+In `Lectures.ipynb`: cells 100–247. In `Practices.ipynb`: cells 64–159.
 
 ### Session 3 — Data preparation
 
@@ -98,7 +98,7 @@ In `Lectures.ipynb`: cells 100–247. In `Practices.ipynb`: cells 64–156.
 
 ## WK3 — Sessions 5–7: Model comparison, imbalance
 
-In `Lectures.ipynb`: cells 249–301. In `Practices.ipynb`: cells 160–229.
+In `Lectures.ipynb`: cells 249–301. In `Practices.ipynb`: cells 161–235.
 
 ### Session 5 — A new metric, 9 models
 
@@ -110,7 +110,7 @@ In `Lectures.ipynb`: cells 249–301. In `Practices.ipynb`: cells 160–229.
 
 1. Theory: [[xgboost]], [[imbalanced-data-resampling]].
 2. Lecture ↔ practice: the first half of Modelling Part II (9 models, native XGBoost with early stopping, SMOTE/ADASYN/undersampling).
-3. The key lesson of the course: SMOTE before CV gives AUPRC 0.978 (illusory); inside the Pipeline it is 0.383 (real).
+3. The key lesson of the course: SMOTE before CV gives AUPRC 0.978 (illusory); inside the Pipeline it is 0.379 (real).
 
 ### Session 7 — Hyperopt, Keras, CTGAN, self-test
 
@@ -125,7 +125,7 @@ In `Lectures.ipynb`: cells 249–301. In `Practices.ipynb`: cells 160–229.
 
 ## WK4 — Sessions 8–11: Selection, explainability, fairness, deployment
 
-The longest week. In `Lectures.ipynb`: cells 303–459. In `Practices.ipynb`: cells 233–366.
+The longest week. In `Lectures.ipynb`: cells 303–459. In `Practices.ipynb`: cells 237–376.
 
 ### Session 8 — WK3 recap and the model × strategy grid
 
@@ -142,11 +142,11 @@ The longest week. In `Lectures.ipynb`: cells 303–459. In `Practices.ipynb`: ce
 
 1. Theory: [[shap]], [[fairlearn]].
 2. Lecture ↔ practice: AI Explainability → AI Fairness.
-3. Watch for: measure SHAP and fairness on the TEST set, not on resampled train; the practice cuts the TPR gap across age groups from 0.453 to 0.091 with ThresholdOptimizer.
+3. Watch for: measure SHAP and fairness on the TEST set, not on resampled train; the practice cuts the deployed model's TPR gap across age groups from 0.458 to 0.031 with ThresholdOptimizer (learned on out-of-fold probabilities).
 
 ### Session 11 — Deployment, self-test
 
-1. Lecture ↔ practice: Deployment Pipeline. The practice's deployed Pipeline scores AUPRC 0.4378 on test.
+1. Lecture ↔ practice: Deployment Pipeline. The deployed model is the CV winner of the 9 × 6 grid (Extra Trees + ORIGINAL); tuned, it scores AUPRC 0.424 on test with a 0.18 threshold chosen on out-of-fold predictions.
 2. Try the app: `cd practice && streamlit run app.py` (run `wk4.ipynb` first so `models/` exists).
 3. "Common mistakes" → [[wk4-quiz]].
 4. Small exercise: save the Pipeline with `joblib`, open a NEW notebook, reload it and predict for a customer you type in; compute TPR by age group with `MetricFrame` on the test set.
@@ -173,7 +173,7 @@ The longest week. In `Lectures.ipynb`: cells 303–459. In `Practices.ipynb`: ce
 
 ## Session 14 — Before sending it for her review
 
-1. Run `practice/Practices.ipynb` with Kernel → Restart & Run All on your machine (about 11 minutes); no cell may fail.
+1. Run `practice/Practices.ipynb` with Kernel → Restart & Run All with the "Python (AIDS + CTGAN)" kernel on your machine (about 22 minutes; keep it plugged in so it does not sleep); no cell may fail.
 2. Read cell 0 and the 4 "Grader's note" cells: she reads these first, so you should be able to restate each one.
 3. Pick 5 code cells at random and explain what each does and why; for any you cannot, go back to that week's tab.
 4. Decide whether to keep the Vietnamese half of the bilingual comment cells (she reads English).

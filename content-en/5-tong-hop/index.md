@@ -2,8 +2,8 @@
 type: synthesis
 title: "Cross-week synthesis — Four weeks as one workflow"
 tags: [synthesis]
-created: 2026-12-08
-updated: 2026-12-08
+created: 2026-12-09
+updated: 2026-12-09
 status: complete
 source_file: "artifact/content/09-all.txt"
 ---
@@ -68,7 +68,7 @@ Almost every "too good" number in the course comes from some form of leakage: in
 | Leak | Seen in | Effect | Prevention |
 |---|---|---|---|
 | post-event variable | `duration` (A1) | useless in real use | drop before modelling |
-| resample before CV | old A3 | vs a real 0.38–0.80 | sampler inside an `imblearn` Pipeline |
+| resample before CV | old A3 | vs a real 0.30–0.80 | sampler inside an `imblearn` Pipeline |
 | tuning on leaky scores | L3 Hyperopt (`max_depth=14`) | optimises the measurement error | tune on leak-free CV |
 | fitting preprocessing on all data | a WK2 risk | scaler/groups learn from test | split first; `Pipeline` |
 | evaluating on train | old L4/A4 SHAP/fairness | always looks good | separate validation, test set |
@@ -81,13 +81,13 @@ Almost every "too good" number in the course comes from some form of leakage: in
 
 | Technique | Mechanism | lecture) | practice, leak-free) |
 |---|---|---|---|
-| nothing | — | 0.7976 (XGBoost CV) | 0.3915 (XGBoost CV) |
-| `scale_pos_weight` / `class_weight` | heavier penalty on positive errors | in the grid by default | 0.3822 (XGB), 0.4229 (RF) |
-| SMOTE | interpolate between positive neighbours | leaky | 0.3831 (XGB), 0.3985 (RF) |
-| ADASYN | like SMOTE, focused on hard spots | leaky | 0.3871 (XGB) |
-| undersampling | drop negatives | leaky | 0.3719 (XGB) |
-| CTGAN | a GAN learns the table's distribution | 0.9639 CV rò rỉ → 0.7951 test | not run (package missing) |
-| lower the threshold | move the cut-off, keep the model | — | at 0.2 |
+| nothing | — | 0.7976 (XGBoost CV) | grid top) |
+| `scale_pos_weight` / `class_weight` | heavier penalty on positive errors | in the grid by default | 0.3804 (XGB), 0.4205 (RF) |
+| SMOTE | interpolate between positive neighbours | leaky | leaky 0.978 |
+| ADASYN | like SMOTE, focused on hard spots | leaky | 0.3826 (XGB), 0.3896 (RF) |
+| undersampling | drop negatives | leaky | 0.3747 (XGB), 0.4151 (RF) |
+| CTGAN | a GAN learns the table's distribution | 0.9639 CV rò rỉ → 0.7951 test | except the Decision Tree); rò rỉ |
+| lower the threshold | move the cut-off, keep the model | — | threshold 0.18 chosen out-of-fold: recall 0.207 → 0.526 (deployed model) |
 
 Both datasets agree: measured correctly, resampling does not beat the original model. The cheapest, most effective path is to keep the real data, pick the model with a threshold-free metric (AUPRC), then choose the threshold by the problem's costs.
 
@@ -108,15 +108,15 @@ Both datasets agree: measured correctly, resampling does not beat the original m
 |---|---|---|
 | positive rate | 23.9% | 11.7% |
 | "always majority" accuracy | ~76% | 88.3% |
-| baseline WK2 | F1 >50K 0.64 | F1 yes 0.28–0.29, AUPRC 0.40–0.42 |
-| best WK3 model | XGBoost 0.798 CV | Random Forest 0.423 CV; XGBoost tuned 0.433 test |
+| baseline WK2 | F1 >50K 0.64 | F1 yes 0.28–0.30, AUPRC 0.40–0.42 |
+| best WK3 model | XGBoost 0.798 CV | Gradient Boosting and tuned XGBoost 0.434 test |
 | highest leaky CV | 0.9653 (XGB + CTGAN, tuned) | 0.9778 (XGB + SMOTE) |
-| final test | original) | 0.4378 (XGB tuned) |
+| final test | original) | CV winner of the grid), ngưỡng |
 | PCA for 95% variance | 10 / 19 | 18 / 37 |
-| best anomaly detector | Isolation Forest 0.616 | Isolation Forest 0.227 |
+| best anomaly detector | Isolation Forest 0.616 | Isolation Forest 0.219 |
 
 > [!note]
-> AUPRC cannot be compared directly across the two datasets because the floors differ (0.24 vs 0.117). Compare "how many times the floor": Adult 0.80/0.24 ≈ 3.3×, Bank 0.44/0.117 ≈ 3.7×.
+> AUPRC cannot be compared directly across the two datasets because the floors differ (0.24 vs 0.117). Compare "how many times the floor": Adult 0.80/0.24 ≈ 3.3×, Bank 0.43/0.117 ≈ 3.7×.
 
 ## A code skeleton to redo any project
 

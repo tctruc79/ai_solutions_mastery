@@ -37,7 +37,8 @@ The steps follow the notebook headings, identical in the lecture and the practic
 |---|---|---|
 | Train / test | 35,065 / 8,767 (US-born) | 36,168 / 9,043 |
 | Columns after the Pipeline | 19 | 14 (flags only) → 37 (with one-hot) |
-| Baselines | F1 on >50K 0.64 (RF and LR) | AUPRC 0.117 (always "no") → 0.422 (RF) |
+| Baselines | F1 on >50K 0.64 (RF and LR) | AUPRC 0.117 (always "no") → 0.423 (RF) |
+| Decision threshold | — | 0.2 (best F1 on out-of-fold predictions); test: precision 0.463, recall 0.452 |
 | Lesson | 83–84% accuracy hides the minority class | 88% accuracy is what "always no" gets |
 
 ## Pitfalls to remember

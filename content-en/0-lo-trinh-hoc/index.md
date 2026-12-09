@@ -2,7 +2,7 @@
 type: guide
 title: "The A–Z study path — Start here"
 tags: [guide]
-created: 2026-12-08
+created: 2026-12-09
 updated: 2026-12-09
 status: complete
 source_file: "artifact/content/00-start.txt"
@@ -70,7 +70,7 @@ Before studying each week in detail, see the whole data science project from A t
 
 1. Baselines: always guess the majority class, then Logistic Regression. This is the bar to beat.
 2. Compare several model families with cross-validation on train: Random Forest, XGBoost…
-3. Handle imbalance (`class_weight`, SMOTE, undersampling) and resample INSIDE each fold. Resampling before the split gives a fake CV score: 0.978 against a true 0.383 in WK3.
+3. Handle imbalance (`class_weight`, SMOTE, undersampling) and resample INSIDE each fold. Resampling before the split gives a fake CV score: 0.978 against a true 0.379 in WK3.
 4. Tune the hyperparameters of the best 1–2 models (Hyperopt).
 
 ### 5. Evaluation — WK4
@@ -116,18 +116,24 @@ Goal: every resource opens and the notebooks run on your machine before you star
 ```bash
 conda activate AIDS_Maryam_Miradi      # pandas 3, scikit-learn, xgboost, imbalanced-learn,
                                        # hyperopt, tensorflow, shap, fairlearn, streamlit
-cd "practice" && jupyter lab           # open wk1.ipynb -> Kernel -> Restart & Run All
-
-# CTGAN (only for her WK3-WK4 lecture code) needs pandas < 3: keep it in a side env
+# CTGAN (WK3-WK4 lectures AND practice) needs PyTorch and pandas < 3: a side env that
+# reuses everything else from the main env, registered as its own Jupyter kernel
 python -m venv --system-site-packages ~/venvs/ctgan
-~/venvs/ctgan/bin/pip install ctgan
+~/venvs/ctgan/bin/pip install ctgan "pandas<3"
+~/venvs/ctgan/bin/python -m ipykernel install --user --name aids-ctgan \
+    --display-name "Python (AIDS + CTGAN)"
+
+cd "practice" && jupyter lab           # open wk1.ipynb -> kernel "Python (AIDS + CTGAN)"
+                                       # -> Kernel -> Restart & Run All
 ```
+
+The four practice notebooks and `Practices.ipynb` all run on the "Python (AIDS + CTGAN)" kernel (WK3–WK4 use real CTGAN, as in the lecture). In the code `xgboost` is imported BEFORE `ctgan`/`torch`, followed by `torch.set_num_threads(1)`: on macOS both libraries bring their own OpenMP, and the other order kills the kernel ("OMP: Error #179").
 
 > [!tip]
 > Stage 1 is done when `practice/wk1.ipynb` runs "Restart & Run All" without errors, and the wiki home page and tab L1 of this artifact both open.
 
 > [!warning]
-> Do not install `ctgan` into the main environment: it downgrades pandas to 2.x and may break the practice notebooks that run on pandas 3.
+> Do not install `ctgan` into the main environment: it downgrades pandas to 2.x for everything else too. The side env keeps the downgrade there.
 
 ## Stage 2 — One 5-step loop per week
 
@@ -169,7 +175,7 @@ Open: [[2-WK2-chuan-bi-du-lieu/index|the WK2 week page]] → [[wk2-data-preparat
 Open: [[3-WK3-modelling/index|the WK3 week page]] → [[wk3-modelling-imbalance-deep-learning]] → [[auprc]], [[xgboost]], [[imbalanced-data-resampling]], [[hyperopt-tpe]], [[ctgan]] → tab L3 → tab A3 → [[wk3-quiz]].
 
 - **Key idea:** switch the metric to AUPRC, compare 9 models on the same folds, study XGBoost in depth, try imbalance fixes. The biggest lesson: resampling must happen INSIDE each fold.
-- **Numbers to remember:** SMOTE before CV gives AUPRC 0.978 (inflated); SMOTE inside the Pipeline gives 0.383 (real); native XGBoost with 189 rounds scores 0.4374 on test.
+- **Numbers to remember:** SMOTE before CV gives AUPRC 0.978 (inflated); SMOTE inside the Pipeline gives 0.379 (real); CTGAN 0.931 → 0.312 because its synthetic clients lose the previous-campaign signal; tuned XGBoost scores 0.434 on test.
 - **Pitfalls:** resampling all of train before CV; a `tanh` output with `categorical_crossentropy` gives NaN loss (binary tasks use one sigmoid neuron); monitoring the training set in `xgb.train`, so early stopping never fires.
 - **Small exercise:** on Bank Marketing, measure SMOTE's AUPRC two ways (resample before CV, and inside an `imblearn` Pipeline), then write 3 sentences on why the two numbers differ.
 - **Further reading:** Géron chapter 7 (Ensemble Learning, boosting), chapters 10–11 (Keras); StatQuest chapters 2 (Cross Validation), 8 (Assessing Model Performance), 12 (Neural Networks).
@@ -179,7 +185,7 @@ Open: [[3-WK3-modelling/index|the WK3 week page]] → [[wk3-modelling-imbalance-
 Open: [[4-WK4-danh-gia-trien-khai/index|the WK4 week page]] → [[wk4-model-selection-explainability-fairness-deployment]] → [[pca-tsne-dimensionality-reduction]], [[kmeans-dbscan-clustering]], [[anomaly-detection]], [[shap]], [[fairlearn]] → tab L4 → tab A4 → [[wk4-quiz]].
 
 - **Key idea:** is the best number real, what drives the model, is it fair, and how is it used. This is where WK3's lesson shows: CV on resampled data does not reflect real performance.
-- **Numbers to remember:** lecture: XGBoost + CTGAN has CV 0.9639 but test 0.7951, below 0.8024 without resampling; practice: the deployed Pipeline scores 0.4378 on test, and the TPR gap across age groups falls from 0.453 to 0.091.
+- **Numbers to remember:** lecture: XGBoost + CTGAN has CV 0.9639 but test 0.7951, below 0.8024 without resampling; practice: the CV winner of the 9 × 6 grid (Extra Trees), tuned, scores 0.424 on test at threshold 0.18; the TPR gap across age groups falls from 0.458 to 0.031.
 - **Pitfalls:** `max(results, key=lambda x: x[1])` on a dict picks by the second character of the model name; measuring SHAP and fairness on resampled training data; saving the model without the feature step.
 - **Small exercise:** save the Pipeline with `joblib`, open a NEW notebook, load it and predict for one customer you type in; then compute TPR by age group with `MetricFrame` on the test set.
 - **Further reading:** Géron chapter 8 (Dimensionality Reduction), chapter 9 (Unsupervised Learning: K-Means, DBSCAN, anomaly detection).

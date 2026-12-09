@@ -35,10 +35,11 @@ The steps follow the notebook headings, identical in the lecture and the practic
 
 | | Lecture (UCI Adult) | Practice (Bank Marketing) |
 |---|---|---|
-| Best model (CV) | XGBoost 0.7976 | Random Forest 0.4229 |
-| SMOTE | 0.959 (leaky CV) | 0.978 leaky → 0.383 correct |
-| Best on test | — | native XGBoost, 189 rounds: 0.4374 |
-| Neural network | 0.743 (5-fold) | 0.4233 (test) |
+| Best model (CV) | XGBoost 0.7976 | Extra Trees 0.4229 (3 tree ensembles within 0.003) |
+| SMOTE | 0.959 (leaky CV) | 0.978 leaky → 0.379 correct |
+| CTGAN | 0.9639 (leaky CV, WK4) | 0.931 leaky → 0.312 correct (synthetic clients lose the `poutcome = success` signal) |
+| Best on test | — | Gradient Boosting 0.4338, tuned / native XGBoost (167 rounds) 0.4337 |
+| Neural network | 0.743 (5-fold) | 0.4251 (test); 5-fold: 0.417, + CTGAN 0.294 |
 
 ## Pitfalls to remember
 - Resampling all of train before CV: validation folds hold synthetic rows and AUPRC is inflated.

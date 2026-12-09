@@ -29,7 +29,7 @@ Mười lăm buổi, đi lần lượt từ trên xuống. Một buổi khoảng
 | 0 | Chuẩn bị máy và tài liệu<br><span class="en">Set up the machine and materials</span> | `wk1.ipynb` chạy không lỗi<br><span class="en">`wk1.ipynb` runs without errors</span> |
 | 1–2 | WK1 Hiểu dữ liệu<br><span class="en">WK1 Data Understanding</span> | quiz WK1 đúng khoảng 4/5, bài tập nhỏ chạy được<br><span class="en">WK1 quiz about 4 in 5, the small exercise runs</span> |
 | 3–4 | WK2 Chuẩn bị dữ liệu, Pipeline, model nền<br><span class="en">WK2 Preparation, Pipeline, baselines</span> | tự viết lại Pipeline ra đúng 37 cột<br><span class="en">you rewrite the Pipeline and get 37 columns</span> |
-| 5–7 | WK3 So sánh model, mất cân bằng<br><span class="en">WK3 Model comparison, imbalance</span> | giải thích được 0.978 và 0.383<br><span class="en">you can explain 0.978 vs 0.383</span> |
+| 5–7 | WK3 So sánh model, mất cân bằng<br><span class="en">WK3 Model comparison, imbalance</span> | giải thích được 0.978 và 0.379<br><span class="en">you can explain 0.978 vs 0.379</span> |
 | 8–11 | WK4 Chọn, giải thích, công bằng, triển khai<br><span class="en">WK4 Selection, explainability, fairness, deployment</span> | nạp lại Pipeline đã lưu ở notebook mới và dự đoán được<br><span class="en">you reload the saved Pipeline in a new notebook and predict</span> |
 | 12–13 | Ôn cả 4 tuần trên `Practices.ipynb`<br><span class="en">Review all 4 weeks on `Practices.ipynb`</span> | trả lời được 3 câu hỏi kiểm tra không cần tra<br><span class="en">you answer the 3 check questions without looking</span> |
 | 14 | Kiểm tra lần cuối và gửi Cô<br><span class="en">Final check and send it to her</span> | đi hết danh sách kiểm tra<br><span class="en">every checklist item is ticked</span> |
@@ -70,8 +70,8 @@ Mười lăm buổi, đi lần lượt từ trên xuống. Một buổi khoảng
 
 ## WK1 — Buổi 1–2: Hiểu dữ liệu - <span class="en">WK1 — Sessions 1–2: Data Understanding</span>
 
-Trong `Lectures.ipynb`: ô 2–98. Trong `Practices.ipynb`: ô 4–60.
-<br><span class="en">In `Lectures.ipynb`: cells 2–98. In `Practices.ipynb`: cells 4–60.</span>
+Trong `Lectures.ipynb`: ô 2–98. Trong `Practices.ipynb`: ô 4–62.
+<br><span class="en">In `Lectures.ipynb`: cells 2–98. In `Practices.ipynb`: cells 4–62.</span>
 
 ### Buổi 1 — Setup, thu thập, mô tả - <span class="en">Session 1 — Setup, collect, describe</span>
 
@@ -101,8 +101,8 @@ Trong `Lectures.ipynb`: ô 2–98. Trong `Practices.ipynb`: ô 4–60.
 
 ## WK2 — Buổi 3–4: Chuẩn bị dữ liệu, Pipeline, model nền - <span class="en">WK2 — Sessions 3–4: Preparation, Pipeline, baselines</span>
 
-Trong `Lectures.ipynb`: ô 100–247. Trong `Practices.ipynb`: ô 64–156.
-<br><span class="en">In `Lectures.ipynb`: cells 100–247. In `Practices.ipynb`: cells 64–156.</span>
+Trong `Lectures.ipynb`: ô 100–247. Trong `Practices.ipynb`: ô 64–159.
+<br><span class="en">In `Lectures.ipynb`: cells 100–247. In `Practices.ipynb`: cells 64–159.</span>
 
 ### Buổi 3 — Chuẩn bị dữ liệu - <span class="en">Session 3 — Data preparation</span>
 
@@ -132,8 +132,8 @@ Trong `Lectures.ipynb`: ô 100–247. Trong `Practices.ipynb`: ô 64–156.
 
 ## WK3 — Buổi 5–7: So sánh model, mất cân bằng - <span class="en">WK3 — Sessions 5–7: Model comparison, imbalance</span>
 
-Trong `Lectures.ipynb`: ô 249–301. Trong `Practices.ipynb`: ô 160–229.
-<br><span class="en">In `Lectures.ipynb`: cells 249–301. In `Practices.ipynb`: cells 160–229.</span>
+Trong `Lectures.ipynb`: ô 249–301. Trong `Practices.ipynb`: ô 161–235.
+<br><span class="en">In `Lectures.ipynb`: cells 249–301. In `Practices.ipynb`: cells 161–235.</span>
 
 ### Buổi 5 — Thước đo mới, 9 model - <span class="en">Session 5 — A new metric, 9 models</span>
 
@@ -150,8 +150,8 @@ Trong `Lectures.ipynb`: ô 249–301. Trong `Practices.ipynb`: ô 160–229.
    <br><span class="en">Theory: [[xgboost]], [[imbalanced-data-resampling]].</span>
 2. Bài giảng ↔ thực hành: nửa đầu Modelling Part II (9 model, XGBoost API gốc với early stopping, SMOTE/ADASYN/undersampling).
    <br><span class="en">Lecture ↔ practice: the first half of Modelling Part II (9 models, native XGBoost with early stopping, SMOTE/ADASYN/undersampling).</span>
-3. Trọng tâm cả môn: SMOTE làm trước CV cho AUPRC 0.978 (ảo), đặt trong Pipeline chỉ còn 0.383 (thật).
-   <br><span class="en">The key lesson of the course: SMOTE before CV gives AUPRC 0.978 (illusory); inside the Pipeline it is 0.383 (real).</span>
+3. Trọng tâm cả môn: SMOTE làm trước CV cho AUPRC 0.978 (ảo), đặt trong Pipeline chỉ còn 0.379 (thật).
+   <br><span class="en">The key lesson of the course: SMOTE before CV gives AUPRC 0.978 (illusory); inside the Pipeline it is 0.379 (real).</span>
 
 ### Buổi 7 — Hyperopt, Keras, CTGAN, tự kiểm tra - <span class="en">Session 7 — Hyperopt, Keras, CTGAN, self-test</span>
 
@@ -172,8 +172,8 @@ Trong `Lectures.ipynb`: ô 249–301. Trong `Practices.ipynb`: ô 160–229.
 
 ## WK4 — Buổi 8–11: Chọn, giải thích, công bằng, triển khai - <span class="en">WK4 — Sessions 8–11: Selection, explainability, fairness, deployment</span>
 
-Tuần dài nhất. Trong `Lectures.ipynb`: ô 303–459. Trong `Practices.ipynb`: ô 233–366.
-<br><span class="en">The longest week. In `Lectures.ipynb`: cells 303–459. In `Practices.ipynb`: cells 233–366.</span>
+Tuần dài nhất. Trong `Lectures.ipynb`: ô 303–459. Trong `Practices.ipynb`: ô 237–376.
+<br><span class="en">The longest week. In `Lectures.ipynb`: cells 303–459. In `Practices.ipynb`: cells 237–376.</span>
 
 ### Buổi 8 — Ôn WK3 và lưới model × chiến lược - <span class="en">Session 8 — WK3 recap and the model × strategy grid</span>
 
@@ -197,13 +197,13 @@ Tuần dài nhất. Trong `Lectures.ipynb`: ô 303–459. Trong `Practices.ipynb
    <br><span class="en">Theory: [[shap]], [[fairlearn]].</span>
 2. Bài giảng ↔ thực hành: AI Explainability → AI Fairness.
    <br><span class="en">Lecture ↔ practice: AI Explainability → AI Fairness.</span>
-3. Chú ý: đo SHAP và fairness trên tập TEST, không trên train đã resample; bài thực hành giảm chênh lệch TPR theo nhóm tuổi từ 0.453 xuống 0.091 bằng ThresholdOptimizer.
-   <br><span class="en">Watch for: measure SHAP and fairness on the TEST set, not on resampled train; the practice cuts the TPR gap across age groups from 0.453 to 0.091 with ThresholdOptimizer.</span>
+3. Chú ý: đo SHAP và fairness trên tập TEST, không trên train đã resample; bài thực hành giảm chênh lệch TPR theo nhóm tuổi của model triển khai từ 0.458 xuống 0.031 bằng ThresholdOptimizer (học trên xác suất out-of-fold).
+   <br><span class="en">Watch for: measure SHAP and fairness on the TEST set, not on resampled train; the practice cuts the deployed model's TPR gap across age groups from 0.458 to 0.031 with ThresholdOptimizer (learned on out-of-fold probabilities).</span>
 
 ### Buổi 11 — Triển khai, tự kiểm tra - <span class="en">Session 11 — Deployment, self-test</span>
 
-1. Bài giảng ↔ thực hành: Deployment Pipeline. Pipeline triển khai của bài thực hành đạt AUPRC 0.4378 trên test.
-   <br><span class="en">Lecture ↔ practice: Deployment Pipeline. The practice's deployed Pipeline scores AUPRC 0.4378 on test.</span>
+1. Bài giảng ↔ thực hành: Deployment Pipeline. Model triển khai là tổ hợp thắng CV của lưới 9 × 6 (Extra Trees + ORIGINAL), tune xong đạt AUPRC 0.424 trên test, dùng ngưỡng 0.18 chọn trên dự đoán out-of-fold.
+   <br><span class="en">Lecture ↔ practice: Deployment Pipeline. The deployed model is the CV winner of the 9 × 6 grid (Extra Trees + ORIGINAL); tuned, it scores AUPRC 0.424 on test with a 0.18 threshold chosen on out-of-fold predictions.</span>
 2. Chạy thử app: `cd practice && streamlit run app.py` (cần chạy `wk4.ipynb` trước để có thư mục `models/`).
    <br><span class="en">Try the app: `cd practice && streamlit run app.py` (run `wk4.ipynb` first so `models/` exists).</span>
 3. "Lỗi thường gặp" → [[wk4-quiz]].
@@ -241,8 +241,8 @@ Tuần dài nhất. Trong `Lectures.ipynb`: ô 303–459. Trong `Practices.ipynb
 
 ## Buổi 14 — Trước khi gửi Cô chấm thử - <span class="en">Session 14 — Before sending it for her review</span>
 
-1. Chạy `practice/Practices.ipynb` bằng Kernel → Restart & Run All trên máy anh (khoảng 11 phút); không ô nào lỗi.
-   <br><span class="en">Run `practice/Practices.ipynb` with Kernel → Restart & Run All on your machine (about 11 minutes); no cell may fail.</span>
+1. Chạy `practice/Practices.ipynb` bằng Kernel → Restart & Run All bằng kernel "Python (AIDS + CTGAN)" trên máy anh (khoảng 22 phút, cắm sạc để máy không ngủ); không ô nào lỗi.
+   <br><span class="en">Run `practice/Practices.ipynb` with Kernel → Restart & Run All with the "Python (AIDS + CTGAN)" kernel on your machine (about 22 minutes; keep it plugged in so it does not sleep); no cell may fail.</span>
 2. Đọc ô 0 và 4 ô "Grader's note": Cô sẽ đọc những ô này đầu tiên, nên anh phải nói lại được mỗi ô ghi gì.
    <br><span class="en">Read cell 0 and the 4 "Grader's note" cells: she reads these first, so you should be able to restate each one.</span>
 3. Chọn ngẫu nhiên 5 ô code, tự giải thích ô đó làm gì và vì sao; ô nào chưa nói được thì xem lại tab tuần tương ứng.

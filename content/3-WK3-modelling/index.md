@@ -37,10 +37,11 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 
 | | Bài giảng (UCI Adult) | Thực hành (Bank Marketing) |
 |---|---|---|
-| Model tốt nhất (CV) | XGBoost 0.7976 | Random Forest 0.4229 |
-| SMOTE | 0.959 (CV rò rỉ) | 0.978 rò rỉ → 0.383 đúng cách |
-| Tốt nhất trên test | — | XGBoost native 189 vòng: 0.4374 |
-| Mạng nơ-ron | 0.743 (5-fold) | 0.4233 (test) |
+| Model tốt nhất (CV) | XGBoost 0.7976 | Extra Trees 0.4229 (3 ensemble cây cách nhau < 0.003) |
+| SMOTE | 0.959 (CV rò rỉ) | 0.978 rò rỉ → 0.379 đúng cách |
+| CTGAN | 0.9639 (CV rò rỉ, WK4) | 0.931 rò rỉ → 0.312 đúng cách (khách giả mất tín hiệu `poutcome = success`) |
+| Tốt nhất trên test | — | Gradient Boosting 0.4338, XGBoost tuned / native 167 vòng 0.4337 |
+| Mạng nơ-ron | 0.743 (5-fold) | 0.4251 (test); 5-fold: 0.417, + CTGAN 0.294 |
 
 ## Lỗi cần nhớ - <span class="en">Pitfalls to remember</span>
 - Resample toàn bộ train rồi mới CV: fold validation chứa mẫu giả, AUPRC bị thổi phồng.

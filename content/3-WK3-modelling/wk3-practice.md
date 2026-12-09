@@ -3,7 +3,7 @@ type: assignment
 title: "WK3 Practice — Modelling II: 9 Models, XGBoost, Imbalance (Bank Marketing, self-study)"
 tags: [assignment, self-study, xgboost, imbalanced-data, bank-marketing, wk3]
 created: 2026-08-16
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 source_file: "raw/Assignments/wk3.ipynb"
 ---
@@ -106,22 +106,36 @@ on comparable data) unlike the inflated ~0.97 figures above.</span>
 ## Bản cải tiến trong practice/ (2026-12-07) - <span class="en">Improved Edition in practice/ (2026-12-07)</span>
 
 `practice/wk3.ipynb` chạy song song cách đo rò rỉ (resample rồi CV) và cách đúng (sampler trong
-`imblearn` Pipeline): SMOTE 0.9778 → 0.3831, ADASYN 0.9766 → 0.3871, undersampling 0.7701 →
-0.3719, trong khi XGBoost không trọng số đạt 0.3915 — đo đúng thì không chiến lược resample nào
-thắng. Các sửa khác: Hyperopt tune trên CV đúng (0.3915 → 0.4257, `max_depth` 7); `xgb.train` early stopping trên
-fold validation của 5-fold (vòng tốt nhất 152/261/135/285/114, CV 0.4249), model cuối 189 vòng; một tập test chung cho mọi model bằng
-`average_precision_score`; LR `lbfgs` hết ConvergenceWarning; MLP có `class_weight`. Trên test:
-XGBoost native 0.4374, XGBoost tuned 0.4324, Gradient Boosting 0.4307, Random Forest 0.4292, Keras MLP 0.4233, SMOTE
-0.3972. `imblearn` không nhận Pipeline lồng nên Load All Functions có thêm `feature_steps()`; code feature của WK2 được chép nguyên vào đó để notebook tự chạy.
+`imblearn` Pipeline). Bản gửi Cô chấm thử (2026-12-09) dùng CTGAN THẬT như bài giảng, nhưng CTGAN
+học cột GỐC và là một bước trong Pipeline (`CTGANOversampler`, chạy trong từng fold). Kết quả: SMOTE
+0.9779 → 0.3793, ADASYN 0.9767 → 0.3826, undersampling 0.7702 → 0.3747, CTGAN 0.9312 → 0.3123,
+trong khi XGBoost không trọng số đạt 0.3902 — đo đúng thì không chiến lược resample nào thắng, và
+CTGAN tệ nhất. Bảng kiểm tra dữ liệu giả giải thích vì sao: chỉ 3.2% khách giả có chiến dịch trước
+thành công (khách yes thật: 18.4%), `pdays` trung bình 9.0 so với 67.9 — GAN làm mất tín hiệu mạnh
+nhất. Các sửa khác: Hyperopt tune trên CV đúng (0.3902 → 0.425, `max_depth` 7); `xgb.train` early
+stopping trên fold validation của 5-fold (vòng tốt nhất 74/270/145/224/122, CV 0.4233), model cuối
+167 vòng; một tập test chung cho mọi model bằng `average_precision_score`; LR `lbfgs` hết
+ConvergenceWarning; MLP có `class_weight` (CV 0.417; + undersampling 0.411; + CTGAN 0.294). Trên
+test: Gradient Boosting 0.4338, XGBoost tuned 0.4337, XGBoost native 0.4337, Random Forest 0.4278,
+Keras MLP 0.4251, SMOTE 0.3965, CTGAN 0.3177. `imblearn` không nhận Pipeline lồng nên Load All
+Functions có thêm `feature_steps()`; code feature của WK2 được chép nguyên vào đó để notebook tự
+chạy. Trên macOS phải import `xgboost` trước `ctgan`/`torch` (nếu không: "OMP: Error #179").
 <br><span class="en">`practice/wk3.ipynb` runs the leaky measurement (resample, then CV) and the
-correct one (sampler inside an `imblearn` Pipeline) side by side: SMOTE 0.9778 → 0.3831, ADASYN
-0.9766 → 0.3871, undersampling 0.7701 → 0.3719, while unweighted XGBoost reaches 0.3915 —
-measured correctly, no resampling strategy wins. Other fixes: Hyperopt tunes on correct CV (0.3915
-→ 0.4257, `max_depth` 7); `xgb.train` early-stops on each of 5 validation folds (best rounds 152/261/135/285/114, CV 0.4249) and the final model uses 189 rounds; one shared
-test set scored with `average_precision_score`; LR `lbfgs` without ConvergenceWarning; the MLP gets
-`class_weight`. On test: native XGBoost 0.4374, tuned XGBoost 0.4324, Gradient Boosting 0.4307, Random Forest 0.4292,
-Keras MLP 0.4233, SMOTE 0.3972. `imblearn` refuses nested Pipelines, hence `feature_steps()` in
-Load All Functions, where WK2's feature code is copied so the notebook runs on its own.</span>
+correct one (sampler inside an `imblearn` Pipeline) side by side. The edition sent for Dr. Maryam's
+trial grading (2026-12-09) uses REAL CTGAN as in the lecture, but CTGAN learns the RAW columns and is
+a Pipeline step (`CTGANOversampler`, run inside each fold). Results: SMOTE 0.9779 → 0.3793, ADASYN
+0.9767 → 0.3826, undersampling 0.7702 → 0.3747, CTGAN 0.9312 → 0.3123, while unweighted XGBoost
+reaches 0.3902 — measured correctly, no resampling strategy wins, and CTGAN is the worst. The check
+of the synthetic data explains why: only 3.2% of synthetic clients had a successful previous
+campaign (real yes clients: 18.4%), mean `pdays` 9.0 against 67.9 — the GAN lost the strongest
+signal. Other fixes: Hyperopt tunes on correct CV (0.3902 → 0.425, `max_depth` 7); `xgb.train`
+early-stops on each of 5 validation folds (best rounds 74/270/145/224/122, CV 0.4233) and the final
+model uses 167 rounds; one shared test set scored with `average_precision_score`; LR `lbfgs` without
+ConvergenceWarning; the MLP gets `class_weight` (CV 0.417; + undersampling 0.411; + CTGAN 0.294). On
+test: Gradient Boosting 0.4338, tuned XGBoost 0.4337, native XGBoost 0.4337, Random Forest 0.4278,
+Keras MLP 0.4251, SMOTE 0.3965, CTGAN 0.3177. `imblearn` refuses nested Pipelines, hence
+`feature_steps()` in Load All Functions, where WK2's feature code is copied so the notebook runs on
+its own. On macOS `xgboost` must be imported before `ctgan`/`torch` (otherwise "OMP: Error #179").</span>
 
 Chi tiết: tab A3 của artifact (xem [[overview]]).
 <br><span class="en">Details: tab A3 of the artifact (see [[overview]]).</span>

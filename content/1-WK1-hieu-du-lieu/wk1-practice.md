@@ -3,7 +3,7 @@ type: assignment
 title: "WK1 Assignment — Data Understanding (Bank Marketing Dataset)"
 tags: [assignment, data-understanding, bank-marketing, wk1]
 created: 2026-08-14
-updated: 2026-12-08
+updated: 2026-12-09
 status: complete
 source_file: "raw/Assignments/wk1.ipynb"
 also_covers:
@@ -200,14 +200,19 @@ của bài nộp, làm nền cho WK2–WK4: chỉ dùng `fetch_ucirepo(id=222)`;
 thật của bộ bank-additional); point-biserial của `pdays` tính thêm bản bỏ -1 (đổi dấu từ +0.104
 thành −0.152); thêm tỉ lệ đăng ký theo nhóm (poutcome=success 64.7%, may 6.7%, contact thiếu 4.1%)
 và Cramér's V (poutcome 0.312, month 0.260, contact 0.151); kết thúc bằng bảng chất lượng dữ liệu
-dạng DataFrame.
+dạng DataFrame. Bản gửi Cô chấm thử (2026-12-09) thêm bảng tỉ lệ đăng ký theo dải tuổi để chứng
+minh nhận xét về khách lớn tuổi: hình chữ U — 24.0% ở 18–25, khoảng 9–10% từ 30 tới 60, 40.5% ở
+61–70 và 44.8% trên 70 (khách trên 60 chỉ 1,188 người, 2.6%). Notebook chỉ còn tiếng Anh.
 <br><span class="en">`practice/wk1.ipynb` (source `practice/src/wk1.py`, 31 cells, executed) is a
 compact, re-runnable edition of the submission that WK2–WK4 build on: `fetch_ucirepo(id=222)`
 only; `day_of_week` renamed to `day_of_month` (values 1–31, not weekdays — the old name is easy to
 confuse with the real `day_of_week` of the bank-additional files); `pdays` point-biserial also
 computed without -1 (the sign flips from +0.104 to −0.152); adds subscription rate per level
 (poutcome=success 64.7%, may 6.7%, missing contact 4.1%) and Cramér's V (poutcome 0.312, month
-0.260, contact 0.151); ends with a data-quality report as a DataFrame.</span>
+0.260, contact 0.151); ends with a data-quality report as a DataFrame. The edition sent for Dr.
+Maryam's trial grading (2026-12-09) adds a subscription-rate table per age band to back the claim
+about older clients: a U shape — 24.0% at 18–25, about 9–10% between 30 and 60, 40.5% at 61–70 and
+44.8% above 70 (only 1,188 clients over 60, 2.6%). The notebook is now English only.</span>
 
 Giải thích từng hàm + checklist tự làm lại: tab A1 của artifact (xem [[overview]]).
 <br><span class="en">Function-by-function explanation + redo checklist: tab A1 of the artifact
