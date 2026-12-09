@@ -59,7 +59,7 @@ Chọn một bài toán phân loại nhị phân dạng bảng, để mọi kỹ
 **Thư mục dự án gợi ý** · <span class="en">A suggested project folder</span>
 ```text
 my-project/
-├── data/              # raw files, never edited (like raw/ in this wiki)
+├── data/              # raw files, never edited (kept read-only)
 ├── wk1.ipynb          # Data Understanding
 ├── wk2.ipynb          # Data Preparation, Feature Engineering, baselines
 ├── wk3.ipynb          # 9 models, XGBoost, imbalance, Hyperopt, MLP
@@ -552,8 +552,5 @@ Khi đã xong 4 notebook, gộp lại thành một file đọc liền mạch nh�
 > [!example]- Đáp án · Answer
 > Giữ model, chọn ngưỡng xác suất riêng cho mỗi nhóm sao cho TPR gần bằng nhau. Cái giá thường là precision giảm (gọi nhiều người hơn) và cần biết nhóm của từng người khi dự đoán.
 > <br><span class="en">It keeps the model and picks a per-group probability threshold so TPRs roughly match. The cost is usually lower precision (more people flagged) and needing each person's group at prediction time.</span>
-
-Liên kết wiki: [[overview]], [[unified-pipeline]].
-<br><span class="en">Wiki links: [[overview]], [[unified-pipeline]].</span>
 
 [[5-tong-hop/index|← Tổng hợp]] · [[overview|Trang chủ]]

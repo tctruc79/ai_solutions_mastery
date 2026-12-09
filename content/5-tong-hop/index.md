@@ -163,9 +163,6 @@ print("test AUPRC:", average_precision_score(Test_y, proba))
 #    threshold table -> SHAP on test -> MetricFrame on test -> joblib.dump(final, ...)
 ```
 
-Phiên bản đầy đủ, chạy được trên UCI Adult: [[unified-pipeline]].
-<br><span class="en">The full, runnable version on UCI Adult: [[unified-pipeline]].</span>
-
 ## Lỗi do phiên bản thư viện - <span class="en">Library-version pitfalls</span>
 
 | Lỗi / cảnh báo<br><span class="en">Error / warning</span> | Nguyên nhân<br><span class="en">Cause</span> | Sửa<br><span class="en">Fix</span> |
@@ -178,8 +175,5 @@ Phiên bản đầy đủ, chạy được trên UCI Adult: [[unified-pipeline]]
 | `Invalid value ... for dtype 'float32'` | fairlearn + pandas 3 + xác suất float32 của XGBoost<br><span class="en">fairlearn + pandas 3 + XGBoost float32 probabilities</span> | ép `predict_proba` sang float64<br><span class="en">cast to float64</span> |
 | `ConvergenceWarning` (LR saga) | 200 vòng không đủ<br><span class="en">200 iterations not enough</span> | `lbfgs`, `max_iter=1000` |
 | `loss: nan` trong Keras<br><span class="en">in Keras</span> | `tanh` + `categorical_crossentropy` | `sigmoid` + `binary_crossentropy` |
-
-Các trang nền của wiki: [[crisp-dm]], [[auprc]], [[imbalanced-data-resampling]], [[sklearn-column-transformer-pipeline]], [[cumulative-quiz]].
-<br><span class="en">Background wiki pages: [[crisp-dm]], [[auprc]], [[imbalanced-data-resampling]], [[sklearn-column-transformer-pipeline]], [[cumulative-quiz]].</span>
 
 [[4-WK4-danh-gia-trien-khai/index|← WK4]] · [[overview|Trang chủ]] · [[6-lam-lai-tu-dau/index|Làm lại từ đầu →]]

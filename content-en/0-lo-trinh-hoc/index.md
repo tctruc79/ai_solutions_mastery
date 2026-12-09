@@ -8,116 +8,73 @@ status: complete
 source_file: "artifact/content/00-start.txt"
 ---
 
-Work through the 4 weeks in a fixed order: understand her lectures, understand the practice, review across weeks, then redo all 4 weeks on a new dataset. Each step names the tab, file and wiki page to open, and what "done" looks like.
+One single path, from Step 1 to Step 41: study her lectures and the practice side by side, one section at a time, then review all 4 weeks and send it to her for review. Everything to study is in this artifact and the 4 practice notebooks on your machine; nothing else needs to be opened.
 
-## Three goals
+## How to follow this path
 
-This path leads to three things you can do at the end:
+Go in order from Step 1 down. Each step says three things: **Open** (which tab, which section), **Do** (what to read, what to run), **Done when** (which numbers you see, which question you can answer). If "Done when" is not met, redo that step before moving on.
 
-1. **Understand the lectures:** explain what each of her weeks does and why, and read every code cell of the 4 original notebooks, including where the original code is wrong.
-2. **Understand the practice:** explain where the Bank Marketing practice differs from the lecture, and why its numbers differ.
-3. **Redo it yourself:** write 4 notebooks for a new dataset, each running on its own and submittable alone.
+**→** A. Chuẩn bị · Set up (1–3) → B. WK1 (4–10) → C. WK2 (11–17) → D. WK3 (18–25) → E. WK4 (26–35) → F. Ôn và gửi Cô · Review and submit (36–41)
 
-**→** Chuẩn bị · Set up → Học từng tuần, WK1 tới WK4 · Study each week, WK1 to WK4 → Ôn xuyên tuần · Review across weeks → Tự làm lại · Redo on a new dataset
-
-| | |
-|---|---|
-| **4** | weeks, one 5-step loop each |
-| **3** | places holding the same material: artifact, wiki, notebooks |
-| **8** | notebooks to understand: 4 lectures + 4 practices |
-| **1** | new dataset to redo at the end |
+| Part | Steps | Suggested time | Part done when |
+|---|---|---|---|
+| A. Set up | 1–3 | 1 session | `wk1.ipynb` runs cleanly and you can use the artifact's buttons |
+| B. WK1 Data Understanding | 4–10 | 2 sessions | you can say why `duration` must go |
+| C. WK2 Preparation, Pipeline | 11–17 | 2 sessions | you rewrite the Pipeline and get 37 columns |
+| D. WK3 Model comparison, imbalance | 18–25 | 3 sessions | you can explain 0.978 vs 0.379 |
+| E. WK4 Selection, explainability, fairness, deployment | 26–35 | 4 sessions | the app predicts for a client |
+| F. Review all 4 weeks and submit | 36–41 | 2–3 sessions | the email is sent |
 
 > [!note]
-> For what to study today: the **Session plan** tab splits this path into 15 concrete sessions, from set-up to sending her `Practices.ipynb` for review.
+> A session is about 2–3 hours, only a suggestion. Stuck for more than 20 minutes on one spot: note it and move on, or ask me; do not lose a whole session to one code cell.
 
-## The big picture of a project
+### The artifact's screen
 
-Before studying each week in detail, see the whole data science project from A to Z. It has the 6 CRISP-DM phases, and her course follows them in order. Each phase leaves a concrete product the next one builds on. When results miss the goal, loop back to phase 1 or 3.
+- **Top bar, row 1:** WK1, WK2, WK3, WK4 pick the week; WK1–4 is the two combined files; ∑ Synthesis, ? Self-test and ▶ Start from scratch are for Part F.
+- **Top bar, row 2:** the **Lecture** button (her UCI Adult data) and the **Practice** button (your Bank Marketing data). Whatever section you are in, pressing the other button jumps to the section of the same name on the other side.
+- **Contents on the left:** the tab's sections, with the one you are reading highlighted. On a phone, press "☰ Contents" to open it.
+- **Each week tab has two layers.** The top layer: summary sections under the notebook's own headings (main idea, key code, results, warnings). The bottom layer, the last section **"Line-by-line code walkthrough"**: every code cell of the notebook, each line explained, with "Output when run" to show the real output.
 
-**→** 1. Hiểu bài toán · Business → 2. Hiểu dữ liệu · Data (WK1) → 3. Chuẩn bị dữ liệu · Prepare (WK2) → 4. Xây model · Model (WK2–3) → 5. Đánh giá, chọn · Evaluate (WK4) → 6. Triển khai · Deploy (WK4)
+### One step is 4 things
 
-| Phase | Week | What it leaves behind |
-|---|---|---|
-| 1. Business understanding | before WK1 | a short brief: target, metric, the "good enough" bar |
-| 2. Data understanding | WK1 | a list of data issues, each with a decision |
-| 3. Data preparation | WK2 | one Pipeline turning raw data into a numeric matrix |
-| 4. Modelling | WK2–WK3 | a model × strategy table, 1–2 candidate models |
-| 5. Evaluation | WK4 | the final model, a threshold, a report with explanations and fairness |
-| 6. Deployment | WK4 | a model file and a working app |
+1. **Lecture:** open the week's tab, press "Lecture", read the step's summary section. Then in Contents, go down to "Line-by-line code walkthrough" → the heading of the same name, and read each code cell with its output.
+2. **Practice:** press "Practice" and read the same section on Bank Marketing. Watch the warning boxes and the word "(added)": that is where the practice differs from or corrects the lecture.
+3. **Run:** in Jupyter, run the cells under the same heading in `practice/wk{n}.ipynb` with Shift+Enter, one at a time. Compare the numbers on screen with those in the "Done when" line.
+4. **Note:** one line in your notes: what you understood today, what is still unclear.
 
-### 1. Business understanding — before WK1
+> [!note]
+> Her lectures only need READING in the artifact: the code and outputs are all in the tabs, so there is no need to open or run `Lectures.ipynb`. Only the 4 practice notebooks need running.
 
-1. Write the problem as one sentence: predict what, for whom, to do what. For example: "predict which clients will open a term deposit, so the bank only calls the likely ones".
-2. Fix the target, the unit of prediction (is a row a client or a call?) and the moment of prediction: what is known at that point.
-3. Choose the metric from the cost of mistakes: is missing a client or a wasted call more expensive?
-4. Set the "good enough" bar: at least better than a naive guess.
+## A. Set up
 
-### 2. Data understanding — WK1
+### Step 1 — The problem and the 6 phases
 
-1. **Collect:** load the data, record its source, rows and columns.
-2. **Describe:** each column's type, missing values, distributions, the target's class balance. Bank Marketing has only 11.7% subscribers: imbalanced data.
-3. **Explore:** plot each feature against the target and against each other.
-4. **Verify Data Quality:** find odd values (`pdays = -1`), redundant columns and leaking columns (`duration` is only known after the call).
+**Do:** read the table below. The whole course is ONE project going through 6 phases (called CRISP-DM); each week does one or two phases and hands its output to the next. The lecture works on UCI Adult (predicting income above $50K a year); the practice runs the very same steps on Bank Marketing (predicting whether a client takes a term deposit).
 
-### 3. Data preparation — WK2
-
-1. Split train/test first, stratified on the target. From here the test set is locked away.
-2. Work through the issue list: drop leaking columns, fill missing values, merge rare levels.
-3. Feature engineering: build new features with business meaning.
-4. Wrap every transformation in one Pipeline (`ColumnTransformer`: scale numbers, one-hot categories); it learns from train only.
-
-### 4. Modelling — WK2–WK3
-
-1. Baselines: always guess the majority class, then Logistic Regression. This is the bar to beat.
-2. Compare several model families with cross-validation on train: Random Forest, XGBoost…
-3. Handle imbalance (`class_weight`, SMOTE, undersampling) and resample INSIDE each fold. Resampling before the split gives a fake CV score: 0.978 against a true 0.379 in WK3.
-4. Tune the hyperparameters of the best 1–2 models (Hyperopt).
-
-### 5. Evaluation — WK4
-
-1. Pick the final model on CV, then measure it on the test set exactly once.
-2. Choose the decision threshold from the cost of mistakes, not the default 0.5.
-3. Explain the model with SHAP: which features matter, and do they make business sense?
-4. Check fairness with FairLearn: is the model skewed by age group or sex? Fix it if needed.
-5. Compare with the bar from phase 1; if it falls short, go back to phase 3.
-
-### 6. Deployment — WK4
-
-1. Join the Pipeline and model into one object from raw columns to probability; save it with `joblib`.
-2. Write an app (Streamlit) or API that takes raw data and returns a prediction.
-3. Monitor it in use: does new data drift from the training data, and is retraining needed?
-
-### Three rules across every phase
+| Phase | Week | What | Hands over |
+|---|---|---|---|
+| 1. Business understanding | before WK1 | what to predict, for whom, measured how | a one-line problem statement |
+| 2. Data understanding | WK1 | see what the data holds, lacks, skews | a to-do list of fixes |
+| 3. Data preparation | WK2 | fix each issue, build features, wrap in a Pipeline | a reusable Pipeline |
+| 4. Modelling | WK2–WK3 | baselines, many models, imbalance handling | a few candidate models |
+| 5. Evaluation | WK4 | pick the model, explain it, check fairness | one model checked on test |
+| 6. Deployment | WK4 | save the Pipeline, write an app | a model file + an app |
 
 > [!tip]
-> These are also the three most common mistakes in the course.
+> Three principles throughout, which are also the three most common mistakes: (1) never let test data leak into training; (2) with imbalanced data, do not trust accuracy, use AUPRC; (3) always compare with a "naive guess" baseline. The path comes back to these three many times.
 
-1. **No test or future information may leak into training:** split first; the Pipeline and resampling learn from train only.
-2. **The metric must fit the problem:** on imbalanced data accuracy misleads; use AUPRC or F1.
-3. **Always compare with a baseline:** 88% accuracy is worthless when always guessing "no" also scores 88%.
+**Done when:** you can say which week does which phase, and what the practice predicts.
 
-> [!note]
-> Going into detail: the stages below give the study order; the Start-from-scratch tab gives the code for each step on a new dataset; the WK1–4 · Practice tab shows all 6 phases run on Bank Marketing in one file.
+### Step 2 — Install the environment and test-run
 
-## Stage 1 — Set up
-
-Goal: every resource opens and the notebooks run on your machine before you start studying.
-
-| Resource | Where | When to use it |
-|---|---|---|
-| This artifact (15 tabs) | the shared link | study on phone or computer; tabs L/A explain the code line by line |
-| The wiki (Quartz site) | the wiki home page [[overview]] | longer theory, concepts, weekly quizzes |
-| Combined lecture notebook | `lectures/Lectures.ipynb` | her code and outputs, 4 weeks in one file |
-| 4 practice notebooks | `practice/wk1.ipynb` … `wk4.ipynb` | run, change, experiment |
-| Combined practice notebook | `practice/Practices.ipynb` | review the 4 practice weeks in one pass |
-| 2 reference books | `raw/Free Materials/` | extra reading when a concept is unclear (chapter table below) |
+**Do:** type the commands below in Terminal. Only needed once.
 
 **The Python environment**
 ```bash
 conda activate AIDS_Maryam_Miradi      # pandas 3, scikit-learn, xgboost, imbalanced-learn,
                                        # hyperopt, tensorflow, shap, fairlearn, streamlit
-# CTGAN (WK3-WK4 lectures AND practice) needs PyTorch and pandas < 3: a side env that
-# reuses everything else from the main env, registered as its own Jupyter kernel
+# CTGAN (WK3-WK4) needs PyTorch and pandas < 3: a side env that reuses
+# everything else from the main env, registered as its own Jupyter kernel
 python -m venv --system-site-packages ~/venvs/ctgan
 ~/venvs/ctgan/bin/pip install ctgan "pandas<3"
 ~/venvs/ctgan/bin/python -m ipykernel install --user --name aids-ctgan \
@@ -127,121 +84,288 @@ cd "practice" && jupyter lab           # open wk1.ipynb -> kernel "Python (AIDS 
                                        # -> Kernel -> Restart & Run All
 ```
 
-The four practice notebooks and `Practices.ipynb` all run on the "Python (AIDS + CTGAN)" kernel (WK3–WK4 use real CTGAN, as in the lecture). In the code `xgboost` is imported BEFORE `ctgan`/`torch`, followed by `torch.set_num_threads(1)`: on macOS both libraries bring their own OpenMP, and the other order kills the kernel ("OMP: Error #179").
-
-> [!tip]
-> Stage 1 is done when `practice/wk1.ipynb` runs "Restart & Run All" without errors, and the wiki home page and tab L1 of this artifact both open.
+- In JupyterLab open `wk1.ipynb`, pick the kernel **"Python (AIDS + CTGAN)"** (top right), then Kernel → Restart & Run All. All 4 practice notebooks use this kernel.
 
 > [!warning]
-> Do not install `ctgan` into the main environment: it downgrades pandas to 2.x for everything else too. The side env keeps the downgrade there.
+> Do not install `ctgan` into the main environment: it downgrades pandas to 2.x for everything else.
 
-## Stage 2 — One 5-step loop per week
+**Done when:** `wk1.ipynb` runs to the last cell with no red error.
 
-Study WK1 → WK2 → WK3 → WK4 in order, because each week uses the previous week's output. Each week goes through the 5 steps below; move on only when step 5 passes.
+### Step 3 — Get to know the artifact
 
-| Step | What to do | Where | Done when |
-|---|---|---|---|
-| 1. Get the frame | read "Where this week fits" and the "What each step does" table | the week page on the wiki | you can say what the week does in 3 sentences |
-| 2. Learn the theory | read lecture L: definition, mechanism, why it is needed, then the code | the lecture page + the week's concepts | you can explain each concept in words, without code |
-| 3. Read her code | read tab L top to bottom with the matching week in `Lectures.ipynb` open alongside | tab L + `lectures/Lectures.ipynb` | you know what each cell does and can point out the bugs in the original code |
-| 4. Study the practice | run `practice/wk{n}.ipynb`, read tab A, compare each step with L | tab A + `practice/wk{n}.ipynb` + the practice page | you can explain why A's numbers differ from L's |
-| 5. Self-test | answer the week's quiz without opening the answers, then do the small exercise below | the week quiz + the Self-test tab | about 4 in 5 correct and the small exercise runs |
+1. Press **WK1** in the top bar, then **Lecture**. In Contents press "2. Describe Data".
+2. Press **Practice**: the screen jumps to "2. Describe Data" of the practice. Press **Lecture** to go back.
+3. In Contents, go down to the last section, "Line-by-line code walkthrough", open a cell and press "Output when run".
+4. Start a notes file (paper or a file).
+**Done when:** you can switch Lecture ↔ Practice at the same section and find the line-by-line walkthrough.
 
-> [!note]
-> Steps 3 and 4 run side by side: tabs L and A share their headings, so after a section in L, press "Practice" in the top bar to jump to the same section in A.
+## B. WK1 — Data Understanding
 
-### WK1 — Data Understanding
+This week changes nothing in the data, it only investigates: what is there, what is missing, where it skews, which columns relate to the label. The output is the to-do list for WK2. Notebook to run: `practice/wk1.ipynb`.
 
-Open: [[1-WK1-hieu-du-lieu/index|the WK1 week page]] → [[wk1-data-understanding]] → tab L1 → tab A1 → [[wk1-quiz]].
+### Step 4 — WK1 overview
 
-- **Key idea:** nothing in the data is changed yet; you learn what is there, what is missing, where it is skewed and which columns relate to the label. The output is WK2's to-do list.
-- **Numbers to remember:** UCI Adult 48,842 rows, 23.9% positive; Bank Marketing 45,211 rows, 11.7% positive.
-- **Pitfalls:** merge `>50K.` and `>50K` before building the 0/1 column; disguised missing values such as `?`, `unknown`, `-1`; a column name can mislead (`day_of_week` is really day 1–31).
-- **Small exercise:** without looking at the solution, rewrite on Bank Marketing: the positive rate, the `unknown` count per column, the point-biserial correlation of every numeric column with the label, and a 5-item to-do list for WK2.
-- **Further reading:** Géron chapter 2 (End-to-End ML Project), the "Get the Data" and "Discover and Visualize" parts.
+- **Open:** tab WK1 → Lecture → "Overview"; then Practice → "Overview".
+- **Do:** read the "What each step does" table on both sides: it maps the 4 sections ahead. On the practice side also read "What the practice piece did well, and her comments" (your WK1 piece scored 92/100).
+- **Done when:** you can describe both datasets: UCI Adult, 48,842 people, 23.9% earn over $50K; Bank Marketing, 45,211 clients, 11.7% subscribe.
 
-### WK2 — Data Preparation, Features, Baselines
+### Step 5 — Setup and Installation
 
-Open: [[2-WK2-chuan-bi-du-lieu/index|the WK2 week page]] → [[wk2-data-preparation-feature-engineering]] → [[sklearn-column-transformer-pipeline]] → tab L2 → tab A2 → [[wk2-quiz]].
+- **Open:** WK1 → Lecture → "Setup and Installation"; then Practice, same section.
+- **Do:** understand the 4 blocks every one of her notebooks has: Install Libraries, Load Libraries, Load Constants (constants such as the dataset id and the label name), Load All Functions (reusable helpers). Run the Setup cells in `wk1.ipynb`.
+- **Done when:** you can say why `duration` is put in a "column to drop" constant from the start (it is only known after the call).
 
-- **Key idea:** split off the test set BEFORE close analysis, then wrap every transformation in one Pipeline fitted on train only. WK3–WK4 reuse this Pipeline unchanged.
-- **Numbers to remember:** Bank Marketing: always guessing "no" already scores 88% accuracy, AUPRC 0.117; Random Forest AUPRC 0.422. High accuracy means little on imbalanced data.
-- **Pitfalls:** fitting a scaler or grouping levels on all data before the split; `remainder="passthrough"` silently keeps forgotten columns; reporting accuracy without an "always the majority class" baseline.
-- **Small exercise:** in a blank notebook, rewrite `CustomFeatureCreator` and `build_feature_pipeline()` from the description in tab A2, then check that the matrix has the same 37 columns as the solution.
-- **Further reading:** Géron chapter 2, "Prepare the Data" (ColumnTransformer, Pipeline); chapter 3 (precision, recall, PR curve); StatQuest chapters 6 (Logistic Regression) and 10 (Decision Trees).
+### Step 6 — 1. Collect Initial Data
 
-### WK3 — Model Comparison, XGBoost, Imbalance
+- **Open:** WK1 → Lecture → "1. Collect Initial Data"; then Practice.
+- **Do:** see how data is loaded from UCI with `fetch_ucirepo` (lecture `id=2`, practice `id=222`). Run this section's cells.
+- **Done when:** your machine prints 45,211 rows × 16 columns.
 
-Open: [[3-WK3-modelling/index|the WK3 week page]] → [[wk3-modelling-imbalance-deep-learning]] → [[auprc]], [[xgboost]], [[imbalanced-data-resampling]], [[hyperopt-tpe]], [[ctgan]] → tab L3 → tab A3 → [[wk3-quiz]].
+### Step 7 — 2. Describe Data
 
-- **Key idea:** switch the metric to AUPRC, compare 9 models on the same folds, study XGBoost in depth, try imbalance fixes. The biggest lesson: resampling must happen INSIDE each fold.
-- **Numbers to remember:** SMOTE before CV gives AUPRC 0.978 (inflated); SMOTE inside the Pipeline gives 0.379 (real); CTGAN 0.931 → 0.312 because its synthetic clients lose the previous-campaign signal; tuned XGBoost scores 0.434 on test.
-- **Pitfalls:** resampling all of train before CV; a `tanh` output with `categorical_crossentropy` gives NaN loss (binary tasks use one sigmoid neuron); monitoring the training set in `xgb.train`, so early stopping never fires.
-- **Small exercise:** on Bank Marketing, measure SMOTE's AUPRC two ways (resample before CV, and inside an `imblearn` Pipeline), then write 3 sentences on why the two numbers differ.
-- **Further reading:** Géron chapter 7 (Ensemble Learning, boosting), chapters 10–11 (Keras); StatQuest chapters 2 (Cross Validation), 8 (Assessing Model Performance), 12 (Neural Networks).
+- **Open:** WK1 → Lecture → "2. Describe Data"; then Practice.
+- **Do (lecture):** each column's type and missing count. Watch the disguised missing values: besides NaN there is `?` (1,836 workclass rows), which `isnull()` cannot count.
+- **Do (practice):** the column UCI calls `day_of_week` is really the day of the month, 1–31; `pdays = -1` means "never contacted". Run the cells.
+- **Done when:** you can name three kinds of disguised missing values: `?`, `unknown`, `-1`.
 
-### WK4 — Selection, Explainability, Fairness, Deployment
+### Step 8 — 3.1 General Exploration
 
-Open: [[4-WK4-danh-gia-trien-khai/index|the WK4 week page]] → [[wk4-model-selection-explainability-fairness-deployment]] → [[pca-tsne-dimensionality-reduction]], [[kmeans-dbscan-clustering]], [[anomaly-detection]], [[shap]], [[fairlearn]] → tab L4 → tab A4 → [[wk4-quiz]].
+- **Open:** WK1 → Lecture → "3.1 General Exploration" and "3.1.1 Speed up Your Exploration"; then Practice.
+- **Do:** look at each column's distribution and the positive rate per group. Lecture: capital-gain is heavily right-skewed, so it needs `log1p`. Practice: clients who said yes in the previous campaign subscribe at 64.7% (5.5 times the overall rate); May has the most calls but the worst rate. Run the cells.
+- **Done when:** you can point to the 3 columns most related to subscribing (poutcome, contact, month).
 
-- **Key idea:** is the best number real, what drives the model, is it fair, and how is it used. This is where WK3's lesson shows: CV on resampled data does not reflect real performance.
-- **Numbers to remember:** lecture: XGBoost + CTGAN has CV 0.9639 but test 0.7951, below 0.8024 without resampling; practice: the CV winner of the 9 × 6 grid (Extra Trees), tuned, scores 0.424 on test at threshold 0.18; the TPR gap across age groups falls from 0.458 to 0.031.
-- **Pitfalls:** `max(results, key=lambda x: x[1])` on a dict picks by the second character of the model name; measuring SHAP and fairness on resampled training data; saving the model without the feature step.
-- **Small exercise:** save the Pipeline with `joblib`, open a NEW notebook, load it and predict for one customer you type in; then compute TPR by age group with `MetricFrame` on the test set.
-- **Further reading:** Géron chapter 8 (Dimensionality Reduction), chapter 9 (Unsupervised Learning: K-Means, DBSCAN, anomaly detection).
+### Step 9 — 3.2 Correlations and 3.3 Network Analysis
 
-## Stage 3 — Review across weeks
+- **Open:** WK1 → Lecture → "3.2 Correlations", "3.3 Advance exploration"; then Practice.
+- **Do:** learn to pick the association measure by variable type: point-biserial (numeric column vs 0/1 label), Cramér's V (two text columns). Lecture: education-num relates most, fnlwgt hardly at all, so WK2 drops fnlwgt. Read the warning: the original code builds the numeric label before cleaning it. Practice: dropping -1 flips pdays' correlation (+0.10 to -0.15). Run the cells.
+- **Done when:** you can explain how a special value like -1 can reverse a conclusion.
 
-Goal: see the 4 weeks as ONE workflow, not 4 separate lessons.
+### Step 10 — 4. Verify Data Quality, then the WK1 self-check
 
-1. Read the Synthesis tab: the CRISP-DM map and the 4 threads (metric, leakage, imbalance, model families).
-2. Read `practice/Practices.ipynb` top to bottom as one piece (with the WK1–4 · Practice tab open, which explains every cell of the combined file in order); note on paper what each week receives from the previous one and hands to the next.
-3. Do [[cumulative-quiz]] and the whole Self-test tab without opening answers first.
-4. Redraw the 4-week diagram (WK1 issue list → WK2 Pipeline → WK3 candidate models → WK4 deployed model) without looking.
+- **Open:** WK1 → Lecture → "4. Verify Data Quality"; then Practice.
+- **Do:** the lecture merges 4 label spellings into 2, turns `?` into missing, imputes (read why mode imputation is risky), notes feature ideas. Practice: range rules, informative missingness, `duration` as a leakage column; the to-do list for WK2. Run the rest of `wk1.ipynb`.
+- **Then:** read "Common mistakes" and "Self-check" on both sides; answer before opening the answers. Then the **? Self-test** tab → section WK1.
+- **Small exercise:** blank notebook, no peeking: positive rate, `unknown` count per column, point-biserial of every numeric column with the label, and 5 to-dos for WK2.
 
 > [!tip]
-> Stage 3 is done when you can answer without looking: "why is CV 0.97 but test only 0.38?", "why save the whole Pipeline and not just the model?", "when is accuracy a bad metric?".
+> WK1 is done when you can say why `duration` must go, why `pdays = -1` is disguised missing data, and why `day_of_week` is really the day of the month.
 
-## Stage 4 — Redo on a new dataset
+## C. WK2 — Preparation, Pipeline, baselines
 
-Open the "Start from scratch" tab and follow its order. It has the dataset criteria, her Setup frame, the tasks, skeleton code and the **Deliverable** for each week.
+This week fixes each issue on WK1's list and wraps every transformation in one Pipeline. That Pipeline is reused unchanged in WK3 and WK4, so this is the week to understand most thoroughly. Notebook to run: `practice/wk2.ipynb`.
 
-| Week | Deliverable | Check against |
-|---|---|---|
-| WK1 | `wk1.ipynb`: description, exploration, the to-do list for WK2 | tab A1 |
-| WK2 | `wk2.ipynb`: the 4 functions in Load All Functions, the Pipeline, baselines with a Dummy floor | tab A2 |
-| WK3 | `wk3.ipynb`: model comparison by AUPRC, resampling inside the Pipeline, the test results table | tab A3 |
-| WK4 | `wk4.ipynb`: model grid, SHAP, fairness on test, the saved Pipeline; `app.py` optionally | tab A4 |
+### Step 11 — WK2 overview
 
-- One notebook per week, each running on its own ("Restart & Run All") and submittable alone.
-- Write the code first; open the solution (tab A) only after being stuck for 20 minutes, and note where you got stuck.
-- Before calling it done, go through the "Final checklist" at the end of the "Start from scratch" tab.
+- **Open:** tab WK2 → Lecture → "Overview"; then Practice → "Overview" and "What was changed and why".
+- **Do:** read the "What each step does" table on both sides.
+- **Done when:** you can state the week's output: a Pipeline that takes raw data and returns a numeric matrix for the model.
 
-## Where to look when stuck
+### Step 12 — Setup and Data Understanding in Short
+
+- **Open:** WK2 → Lecture → "Setup", "Data Understanding in Short"; then Practice.
+- **Do:** lecture: Load All Functions adds load/split helpers and `CustomFeatureCreator`; practice: helpers to load data, summarise columns, assess models. "Findings about Data" recaps WK1's to-do list. Run the matching cells in `wk2.ipynb`.
+- **Done when:** the Setup cells run cleanly and you can recall 3 big items from WK1's list.
+
+### Step 13 — Data Preparation 1–2: split off the test set first
+
+- **Open:** WK2 → Lecture → "Data Preparation" → items 1 and 2; then Practice.
+- **Do:** give each row an ID, then split train/test with `stratify=y` BEFORE any deeper analysis. From here the test set stays locked. The practice drops `duration` at this step. Run the cells.
+- **Done when:** your machine prints 36,168 train and 9,043 test rows, both at 11.7% yes; and you can say why looking at the test set while deciding is data leakage.
+
+### Step 14 — Data Preparation 3–4: a decision per column
+
+- **Open:** WK2 → Lecture → "3. Format & Clean Data", "4. Construct Data"; then Practice.
+- **Do:** one analysis cell and one decision per column: merge rare levels, group jobs with a dendrogram (computed on train), log skewed columns, build 0/1 flags. The practice uses a signed log for `balance` because it has negatives. Run the cells.
+- **Done when:** you can explain why the dendrogram must be computed on train, not on all the data.
+
+### Step 15 — Feature Engineering: build the Pipeline
+
+- **Open:** WK2 → Lecture → "Feature Engineering"; then Practice.
+- **Do:** study the line-by-line walkthrough of `CustomFeatureCreator` and `build_feature_pipeline()`: the feature step + `ColumnTransformer` (scale numeric, one-hot text) wrapped in one Pipeline. The lecture uses `remainder='passthrough'` (silently keeps any forgotten column); the practice uses `remainder='drop'` and lists every column. Run the cells.
+- **Done when:** the matrix has 37 columns (lecture: 19), and you can say why the Pipeline may only be `fit` on train.
+
+### Step 16 — Modelling: baselines
+
+- **Open:** WK2 → Lecture → "Modelling" (items 1–5); then Practice, including "3.3 The decision threshold (added)".
+- **Do:** Random Forest and Logistic Regression, classification reports, cross-validation (CV), feature importance. Lecture: 83–84% accuracy sounds good but catches only about 60% of the >50K people. The practice adds an "always no" model (Dummy) as the floor, and picks the threshold on train's out-of-fold predictions, not on test. Run the cells.
+- **Done when:** your machine prints: Dummy accuracy 0.883 but AUPRC 0.117; Random Forest AUPRC about 0.42.
+
+### Step 17 — WK2 self-check
+
+- **Do:** read "Next Week", "Common mistakes", "Self-check" on both sides; then the **? Self-test** tab → section WK2.
+- **Small exercise:** in a blank notebook, rewrite `CustomFeatureCreator` and `build_feature_pipeline()` and check the matrix has exactly 37 columns.
+
+> [!tip]
+> WK2 is done when you can explain why always guessing "no" scores 88% accuracy yet only 0.117 AUPRC, and why the Pipeline may only be `fit` on train.
+
+## D. WK3 — Model comparison, XGBoost, imbalance
+
+This week switches the metric to AUPRC, compares 9 models on the same folds, studies XGBoost and tries ways to handle imbalance. The biggest lesson of the course is in Step 22. Notebook to run: `practice/wk3.ipynb` (the CTGAN and Hyperopt cells take longer; let them run).
+
+### Step 18 — WK3 overview and Setup
+
+- **Open:** tab WK3 → Lecture → "Overview", "Setup"; then Practice → "Overview", "What was changed and why", "Setup".
+- **Do:** the new libraries this week: xgboost, imbalanced-learn, Hyperopt, Keras, CTGAN. The practice's Load All Functions carries WK2's feature code unchanged, so the notebook runs on its own. Run the Setup cells.
+- **Done when:** Setup runs cleanly on the "Python (AIDS + CTGAN)" kernel.
+
+### Step 19 — Feature Engineering and Modelling Part I: the AUPRC metric
+
+- **Open:** WK3 → Lecture → "Feature Engineering", "Modelling Part I"; then Practice.
+- **Do:** WK2's Pipeline reruns unchanged; what is new is AUPRC (the area under the precision–recall curve). A random guess scores AUPRC equal to the positive rate: 0.24 in the lecture, 0.117 in the practice. Run the cells.
+- **Done when:** you can explain why AUPRC suits a rare positive class better than accuracy and ROC-AUC.
+
+### Step 20 — Modelling Part II: comparing 9 models
+
+- **Open:** WK3 → Lecture → "Comparison of 9 Different Models"; then Practice.
+- **Do:** 9 algorithms scored on the same folds with the same AUPRC. Read "Reading the table" for why Decision Tree is lowest and AdaBoost weak. The practice wraps each model in `Pipeline(prep → model)`. Run the cells.
+- **Done when:** you can say which model leads (lecture: XGBoost 0.7976; the two boosting models on top).
+
+### Step 21 — XGBoost 1–2
+
+- **Open:** WK3 → Lecture → "XGBoost — 1." and "XGBoost — 2."; then Practice.
+- **Do:** `xgb.train` with early stopping: stop when validation AUPRC stops improving. The lecture warning: monitoring the training data itself means early stopping never stops. Run the cells.
+- **Done when:** your machine prints about 167 rounds and a test AUPRC of 0.4337.
+
+### Step 22 — Imbalanced Data 1: the course's biggest lesson
+
+- **Open:** WK3 → Lecture → "XGBoost for Imbalanced Data — 1."; then Practice.
+- **Do:** SMOTE, ADASYN, undersampling, CTGAN. The lecture resamples ALL of train before CV, so its 0.95+ scores are illusory. The practice measures the same model two ways: SMOTE 0.978 (leaky) vs 0.379 (correct, sampler inside the Pipeline); CTGAN 0.931 vs 0.312. Run the cells.
+
+> [!tip]
+> Resampling must happen INSIDE each fold: done beforehand, the validation fold holds synthetic points interpolated from training-fold points and a 50/50 class ratio, so the score inflates by itself.
+
+- **Done when:** you can explain in words why the same model scores 0.978 and 0.379.
+
+### Step 23 — Imbalanced Data 2–3: Hyperopt
+
+- **Open:** WK3 → Lecture → "XGBoost for Imbalanced Data — 2." and "— 3."; then Practice.
+- **Do:** Hyperopt searches good parameters. Lecture: 50 trials, 37 minutes, AUPRC 0.959 to 0.9635, but tuned on leaky SMOTE data, so it optimises the measurement error itself. The practice tunes on correct CV. Run the cells.
+- **Done when:** your machine prints CV about 0.425 and test 0.4337.
+
+### Step 24 — Deep Learning 1–2 and the test summary
+
+- **Open:** WK3 → Lecture → "Deep Learning — 1." and "— 2."; then Practice, plus "Summary on the test set (added)".
+- **Do:** a Keras neural network. Lecture: a `tanh` output with `categorical_crossentropy` gives `loss: nan` and the network predicts one class only. The practice uses one sigmoid neuron. CTGAN generates 27,706 fake yes clients but loses the strongest signal (previous campaign success: 3.2% vs 18.4% real). Run the cells.
+- **Done when:** your machine prints MLP test 0.4251 and the 9-model test table within 0.318–0.434.
+
+### Step 25 — WK3 self-check
+
+- **Do:** "Common mistakes" and "Self-check" on both sides; the **? Self-test** tab → section WK3.
+- **Small exercise:** on Bank Marketing, measure SMOTE's AUPRC both ways (resample before CV, and inside an `imblearn` Pipeline) and write 3 sentences on why the numbers differ.
+
+> [!tip]
+> WK3 is done when you can explain in words why resampling must happen INSIDE each fold.
+
+## E. WK4 — Selection, explainability, fairness, deployment
+
+The longest week. Its questions: is the best number real, what does the model rely on, is it fair, and how is it used. Notebook to run: `practice/wk4.ipynb`. At the start of Step 26 press Kernel → Restart & Run All for the whole notebook (the model grid takes a few minutes) and read while it runs.
+
+### Step 26 — Overview, Setup, Part I–II
+
+- **Open:** tab WK4 → Lecture → "Overview", "Setup", "Feature Engineering", "Modelling Part I", "Modelling Part II"; then Practice, plus "What was changed and why".
+- **Do:** mostly a recap of WK3. New: XGBoost + CTGAN. Lecture: CV 0.9639 but test only 0.7951, even lower than 0.8024 without resampling.
+- **Done when:** you can say why high CV with low test is exactly Step 22's lesson.
+
+### Step 27 — Modelling Part III: the model × strategy grid
+
+- **Open:** WK4 → Lecture → "Modelling Part III"; then Practice.
+- **Do:** try every model × imbalance-strategy combination (lecture 54; practice 61, taking 7.4 minutes). The practice uses correct CV, with leaky CV for SMOTE and CTGAN alongside, to show that picking by leaky CV picks the worst combinations.
+- **Done when:** your run shows the winner Extra Trees + ORIGINAL (no resampling) at 0.4230, and you can state the conclusion: on this data the best imbalance treatment is to keep real data and tune the threshold.
+
+### Step 28 — Modelling Part IV: unsupervised learning
+
+- **Open:** WK4 → Lecture → "Modelling Part IV" (PCA, t-SNE, K-Means · DBSCAN, anomaly detection); then Practice.
+- **Do:** see what structure the data has without the label: reduce dimensions to plot, cluster, find outliers. Read the lecture warning about k=3 vs k=10.
+- **Done when:** you can say why anomaly detection loses to the supervised model (practice 0.219 vs 0.434): clients who subscribe are not "abnormal", only different.
+
+### Step 29 — AI Explainability: SHAP
+
+- **Open:** WK4 → Lecture → "AI Explainability"; then Practice.
+- **Do:** global SHAP (which features matter to the whole model) and local SHAP (why the model scores one client the way it does). The lecture computes SHAP on CTGAN data; the practice on the test set.
+- **Done when:** you can read the practice's SHAP plot and say whether the top two features (contact_missing, has_housing_loan) make business sense.
+
+### Step 30 — AI Fairness: FairLearn
+
+- **Open:** WK4 → Lecture → "AI Fairness"; then Practice.
+- **Do:** `MetricFrame` measures metrics per group (lecture: sex, race, marital status; practice: age group on the test set). The lecture measures on train and picks thresholds 0.3 / 0.7 by feel; the practice lets `ThresholdOptimizer` learn per-group thresholds on out-of-fold probabilities.
+- **Done when:** your run shows the TPR gap across age groups falling 0.196 → 0.091, and you can name the cost (precision falls 0.668 → 0.306).
+
+### Step 31 — Deployment 1–2: select and check on test
+
+- **Open:** WK4 → Lecture → "Deployment Pipeline" → items 1 and 2; then Practice.
+- **Do:** a rerun from scratch as a production notebook. Read the warning carefully: the original `max(results, key=lambda x: x[1])` on a dict picks by the second letter of the model name. The test set only checks CV's choice; it is not a second selection.
+- **Done when:** you can explain why you do not switch to whichever model is highest on test.
+
+### Step 32 — Deployment 3–5: tune, pick the threshold, save
+
+- **Open:** WK4 → Lecture → "3. Hyperparameter Tunning", "4. Saving the Best Model", "Build SHAP", "Fairness with FairLearn"; then Practice, including "4. Choosing the Decision Threshold (added)".
+- **Do:** tune the winner with RandomizedSearchCV, pick the threshold out-of-fold, then save the WHOLE Pipeline (feature step + model) with its threshold using `joblib`. The lecture saves the model only, so an app receiving raw data would not know how to build the features.
+- **Done when:** your run prints test AUPRC 0.424 at threshold 0.18; `practice/models/` holds the Pipeline file; the deployed model's TPR gap falls 0.458 → 0.031.
+
+### Step 33 — Run the app
+
+- **Do:** in Terminal: `cd practice && streamlit run app.py` (needs `wk4.ipynb` already run, so `models/` exists). Enter a client and press Submit.
+- **Done when:** the app shows the client's probability of subscribing and the advice "Call first" or "Lower priority", based on the 0.18 threshold.
+
+### Step 34 — WK4 self-check
+
+- **Do:** "Common mistakes" and "Self-check" on both sides; the **? Self-test** tab → section WK4.
+- **Small exercise:** open a NEW notebook, load the saved Pipeline with `joblib` and predict for a client you type in; compute TPR by age group with `MetricFrame` on the test set.
+
+### Step 35 — Close WK4
+
+> [!tip]
+> WK4 is done when you can say why the whole Pipeline (with the feature step) is saved, not just the model, and why the threshold is 0.18 rather than 0.5.
+
+## F. Review all 4 weeks and submit
+
+### Step 36 — See the 4 weeks as one workflow
+
+- **Open:** the **∑ Synthesis** tab.
+- **Do:** read the CRISP-DM map, the 4 threads (metric, leakage, imbalance, model families) and the side-by-side lecture and practice numbers.
+- **Done when:** you redraw without looking: WK1 issue list → WK2 Pipeline → WK3 candidate models → WK4 deployed model.
+
+### Step 37 — Read the file going to her
+
+- **Open:** the **WK1–4** tab → Practice (the "combined notebook `Practices.ipynb`" tab), and `practice/Practices.ipynb` in Jupyter.
+- **Do:** read "Structure for a reviewer", then read the file from Week 1 to Week 4 as one continuous piece. Write down what each week takes from the one before and hands to the next.
+- **Done when:** you can restate the first cell (the contents) and the 4 "Grader's note" cells: she reads these first.
+
+### Step 38 — The cumulative self-test
+
+- **Open:** the **? Self-test** tab and do everything from WK1 to "Across the weeks" without opening the answers first.
+- **Do:** for any wrong answer, go back to that question's step in this path.
+- **Done when:** you can answer without looking: "why is CV 0.97 but test only 0.38?", "why save the whole Pipeline, not just the model?", "when is accuracy a bad metric?".
+
+### Step 39 — Rerun the file for her
+
+- **Do:** open `practice/Practices.ipynb`, kernel "Python (AIDS + CTGAN)", Kernel → Restart & Run All (about 22 minutes; keep the machine plugged in so it does not sleep).
+- **Then:** pick 5 code cells at random and explain what each does and why; for any you cannot, go back to its step.
+- **Done when:** no cell fails, and all 5 random cells are explained.
+
+### Step 40 — Send it for her review
+
+1. Files: just `Practices.ipynb`; add `app.py` if you want her to try the app.
+2. Email: say the file combines the 4 weeks (duplicate Setup left out, as each "Grader's note" says), the separate `wk1–wk4.ipynb` files are available if she wants them, and the notebooks were revised with AI assistance.
+
+> [!warning]
+> Stating the AI assistance keeps things transparent and lets her comment on what you actually need to learn. That makes Step 39 the most important: whatever cell she asks about, you must answer from your own understanding.
+
+### Step 41 — After submitting (optional): redo it yourself
+
+- **Open:** the **▶ Start from scratch** tab.
+- **Do:** pick a new dataset and write 4 notebooks following the tab's skeleton, each running on its own. Only look at the worked example when stuck for more than 20 minutes.
+- **Done when:** every item of the "Final checklist" at the end of that tab is ticked.
+
+## When stuck
 
 | Problem | Where to look |
 |---|---|
-| A concept is unclear | the concept page on the wiki (linked from the week page), then the matching book chapter |
-| A line of code is unclear | tabs L/A, the line-by-line walkthrough at the end of the tab |
-| Code fails because of a library version | the Synthesis tab, the library-version errors section |
-| My numbers differ from the solution | check `random_state`, the train/test split, and whether resampling sits inside the Pipeline |
-| CV is suspiciously high (> 0.9) | almost certainly leakage: see the "leakage" thread in the Synthesis tab |
-
-## Companion reading
-
-| Topic | Géron, Hands-On ML (2nd ed.) | StatQuest Illustrated Guide |
-|---|---|---|
-| An ML project end to end | ch. 2 | ch. 1 |
-| Classification metrics, PR curve | ch. 3 | ch. 8 |
-| Logistic Regression | ch. 4 | ch. 6 |
-| Decision trees, Random Forest, boosting | ch. 6–7 | ch. 10 |
-| Cross-validation | ch. 2 | ch. 2 |
-| Neural networks with Keras | ch. 10–11 | ch. 12 |
-| Dimensionality reduction, unsupervised learning | ch. 8–9 | — |
-
-> [!note]
-> The books are extra reading for when a concept is unclear; the lectures and practice stay the core.
-
-Wiki links: [[overview]], [[5-tong-hop/index|Synthesis]], [[6-lam-lai-tu-dau/index|Start from scratch]].
+| An idea is unclear | the step's summary section in the Lecture tab, then "Common mistakes" at the end of the tab |
+| A line of code is unclear | that tab's "Line-by-line code walkthrough", under the same heading |
+| A library-version error | the ∑ Synthesis tab → "Library-version pitfalls" |
+| Your numbers differ from the step | check the "Python (AIDS + CTGAN)" kernel, then Restart & Run All from the top |
+| CV suspiciously high (above 0.9) | almost certainly leakage: revisit Step 22 |
+| Stuck for over 20 minutes | note it and move on, or ask me |
 
 [[overview|Home]] · [[1-WK1-hieu-du-lieu/index|WK1 →]]

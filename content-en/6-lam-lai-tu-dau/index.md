@@ -49,7 +49,7 @@ Pick a binary classification problem on tabular data, so every technique of the 
 **A suggested project folder**
 ```text
 my-project/
-├── data/              # raw files, never edited (like raw/ in this wiki)
+├── data/              # raw files, never edited (kept read-only)
 ├── wk1.ipynb          # Data Understanding
 ├── wk2.ipynb          # Data Preparation, Feature Engineering, baselines
 ├── wk3.ipynb          # 9 models, XGBoost, imbalance, Hyperopt, MLP
@@ -457,7 +457,5 @@ Once the 4 notebooks are done, join them into one continuous file like `lectures
 
 > [!example]- Answer
 > It keeps the model and picks a per-group probability threshold so TPRs roughly match. The cost is usually lower precision (more people flagged) and needing each person's group at prediction time.
-
-Wiki links: [[overview]], [[unified-pipeline]].
 
 [[5-tong-hop/index|← Synthesis]] · [[overview|Home]]

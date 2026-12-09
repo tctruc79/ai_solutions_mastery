@@ -153,8 +153,6 @@ print("test AUPRC:", average_precision_score(Test_y, proba))
 #    threshold table -> SHAP on test -> MetricFrame on test -> joblib.dump(final, ...)
 ```
 
-The full, runnable version on UCI Adult: [[unified-pipeline]].
-
 ## Library-version pitfalls
 
 | Error / warning | Cause | Fix |
@@ -167,7 +165,5 @@ The full, runnable version on UCI Adult: [[unified-pipeline]].
 | `Invalid value ... for dtype 'float32'` | fairlearn + pandas 3 + XGBoost float32 probabilities | cast to float64 |
 | `ConvergenceWarning` (LR saga) | 200 iterations not enough | `lbfgs`, `max_iter=1000` |
 | in Keras | `tanh` + `categorical_crossentropy` | `sigmoid` + `binary_crossentropy` |
-
-Background wiki pages: [[crisp-dm]], [[auprc]], [[imbalanced-data-resampling]], [[sklearn-column-transformer-pipeline]], [[cumulative-quiz]].
 
 [[4-WK4-danh-gia-trien-khai/index|← WK4]] · [[overview|Home]] · [[6-lam-lai-tu-dau/index|Start from scratch →]]

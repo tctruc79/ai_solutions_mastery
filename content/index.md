@@ -20,7 +20,7 @@ Mới bắt đầu: mở [[0-lo-trinh-hoc/index|Lộ trình học A–Z]] trư�
 
 | Tuần | Trang tuần | Bài giảng (L) | Notebook gốc | Thực hành (A) | Tự kiểm tra |
 |---|---|---|---|---|---|
-| **A–Z** | [[0-lo-trinh-hoc/index\|Lộ trình học — bắt đầu ở đây]] · [[hoc-tung-buoi\|Học từng buổi]] | thứ tự học 4 tuần, mỗi tuần 5 bước, bài tập nhỏ, sách đọc kèm; lịch 15 buổi tới lúc gửi Cô chấm thử | | | |
+| **A–Z** | [[0-lo-trinh-hoc/index\|Lộ trình học — bắt đầu ở đây]] | 41 bước theo thứ tự, bài giảng và thực hành song song từng mục, mỗi bước ghi mở gì, làm gì, xong khi nào; tới lúc gửi Cô chấm thử | | | |
 | **WK1** | [[1-WK1-hieu-du-lieu/index\|Hiểu dữ liệu]] | [[wk1-data-understanding\|L1]] | [[wk1-notebook\|notebook]] | [[wk1-practice\|A1]] | [[wk1-quiz\|quiz]] |
 | **WK2** | [[2-WK2-chuan-bi-du-lieu/index\|Chuẩn bị dữ liệu, feature, model nền]] | [[wk2-data-preparation-feature-engineering\|L2]] | [[wk2-notebook\|notebook]] | [[wk2-practice\|A2]] | [[wk2-quiz\|quiz]] |
 | **WK3** | [[3-WK3-modelling/index\|So sánh model, XGBoost, mất cân bằng]] | [[wk3-modelling-imbalance-deep-learning\|L3]] | [[wk3-notebook\|notebook]] | [[wk3-practice\|A3]] | [[wk3-quiz\|quiz]] |
@@ -50,7 +50,7 @@ flowchart LR
 
 | Tài liệu | Ở đâu | Dùng để |
 |---|---|---|
-| Artifact "AI Solutions Mastery" | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 15 tab: Lộ trình học A–Z, Học từng buổi, L1–L4, A1–A4 (có giải thích code từng dòng cho toàn bộ notebook), Cả 4 tuần cho bài giảng và thực hành (giải thích 2 file gộp), Tổng hợp, Tự kiểm tra, Làm lại từ đầu |
+| Artifact "AI Solutions Mastery" | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tab: Lộ trình học A–Z (41 bước), L1–L4, A1–A4 (có giải thích code từng dòng cho toàn bộ notebook), Cả 4 tuần cho bài giảng và thực hành (giải thích 2 file gộp), Tổng hợp, Tự kiểm tra, Làm lại từ đầu |
 | 4 notebook gốc của Cô | `raw/Lectures/` | bài giảng, không sửa |
 | Notebook gộp bài giảng | `lectures/Lectures.ipynb` | đọc 4 tuần bài giảng một mạch; đã chạy lại trên máy với 9 chỗ vá, không ô nào lỗi |
 | 4 notebook thực hành | `practice/wk1.ipynb` … `wk4.ipynb` | mỗi file tự chạy, nộp riêng được |

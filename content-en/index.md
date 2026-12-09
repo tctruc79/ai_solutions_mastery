@@ -18,7 +18,7 @@ New here: open [[0-lo-trinh-hoc/index|the A–Z study path]] first. Each week ha
 
 | Week | Week page | Lecture (L) | Original notebook | Practice (A) | Self-test |
 |---|---|---|---|---|---|
-| **A–Z** | [[0-lo-trinh-hoc/index\|Study path — start here]] · [[hoc-tung-buoi\|Session plan]] | the order to study the 4 weeks, 5 steps per week, small exercises, companion reading; a 15-session plan up to sending it for her review | | | |
+| **A–Z** | [[0-lo-trinh-hoc/index\|Study path — start here]] | 41 steps in order, lecture and practice side by side section by section, each step saying what to open, what to do and when it is done; up to sending it for her review | | | |
 | **WK1** | [[1-WK1-hieu-du-lieu/index\|Data understanding]] | [[wk1-data-understanding\|L1]] | [[wk1-notebook\|notebook]] | [[wk1-practice\|A1]] | [[wk1-quiz\|quiz]] |
 | **WK2** | [[2-WK2-chuan-bi-du-lieu/index\|Data preparation, features, baselines]] | [[wk2-data-preparation-feature-engineering\|L2]] | [[wk2-notebook\|notebook]] | [[wk2-practice\|A2]] | [[wk2-quiz\|quiz]] |
 | **WK3** | [[3-WK3-modelling/index\|Model comparison, XGBoost, imbalance]] | [[wk3-modelling-imbalance-deep-learning\|L3]] | [[wk3-notebook\|notebook]] | [[wk3-practice\|A3]] | [[wk3-quiz\|quiz]] |
@@ -45,7 +45,7 @@ flowchart LR
 
 | Material | Where | Use |
 |---|---|---|
-| "AI Solutions Mastery" artifact | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 15 tabs: the A–Z study path, the session plan, L1–L4, A1–A4 (line-by-line code walkthrough of every notebook), All 4 weeks for lectures and practice (walkthroughs of the 2 combined notebooks), Synthesis, Self-test, Start from scratch |
+| "AI Solutions Mastery" artifact | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tabs: the A–Z study path (41 steps), L1–L4, A1–A4 (line-by-line code walkthrough of every notebook), All 4 weeks for lectures and practice (walkthroughs of the 2 combined notebooks), Synthesis, Self-test, Start from scratch |
 | Her 4 original notebooks | `raw/Lectures/` | the lectures, never edited |
 | Combined lecture notebook | `lectures/Lectures.ipynb` | read the 4 lecture weeks in one pass; re-run locally with 9 patches, no failing cell |
 | 4 practice notebooks | `practice/wk1.ipynb` … `wk4.ipynb` | each runs on its own and can be submitted alone |
