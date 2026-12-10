@@ -203,7 +203,7 @@ This week fixes each issue on WK1's list and wraps every transformation in one P
 - **Open:** WK2 → Lecture → "Modelling" (items 1–5); then Practice, including "3.3 The decision threshold (added)".
 - **Run:** `Lectures.ipynb` cells 225–247 · `Practices.ipynb` cells 135–160 (heading "Modelling → Next Week").
 - **Do:** Random Forest and Logistic Regression, classification reports, cross-validation (CV), feature importance. Lecture: 83–84% accuracy sounds good but catches only about 60% of the >50K people. The practice adds an "always no" model (Dummy) as the floor, and picks the threshold on train's out-of-fold predictions, not on test.
-- **Done when:** your machine prints: Dummy accuracy 0.883 but AUPRC 0.117; Random Forest AUPRC about 0.42.
+- **Done when:** your machine prints: Dummy accuracy 0.883 but AUPRC 0.117; Random Forest AUPRC 0.375, Logistic Regression 0.413.
 
 ### Step 17 — WK2 self-check
 

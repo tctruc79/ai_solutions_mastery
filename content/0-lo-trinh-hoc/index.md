@@ -288,8 +288,8 @@ Tuần này sửa từng vấn đề trong danh sách của WK1 và gói mọi b
    <br><span class="en">**Run:** `Lectures.ipynb` cells 225–247 · `Practices.ipynb` cells 135–160 (heading "Modelling → Next Week").</span>
 - **Làm:** Random Forest và Logistic Regression, báo cáo phân loại, kiểm định chéo (cross-validation, CV), độ quan trọng feature. Bài giảng: accuracy 83–84% nghe tốt nhưng chỉ bắt được khoảng 60% người >50K. Thực hành thêm model "luôn đoán no" (Dummy) làm mốc, và chọn ngưỡng trên dự đoán out-of-fold của train, không trên test.
    <br><span class="en">**Do:** Random Forest and Logistic Regression, classification reports, cross-validation (CV), feature importance. Lecture: 83–84% accuracy sounds good but catches only about 60% of the >50K people. The practice adds an "always no" model (Dummy) as the floor, and picks the threshold on train's out-of-fold predictions, not on test.</span>
-- **Xong khi:** máy in ra: Dummy accuracy 0.883 nhưng AUPRC 0.117; Random Forest AUPRC khoảng 0.42.
-   <br><span class="en">**Done when:** your machine prints: Dummy accuracy 0.883 but AUPRC 0.117; Random Forest AUPRC about 0.42.</span>
+- **Xong khi:** máy in ra: Dummy accuracy 0.883 nhưng AUPRC 0.117; Random Forest AUPRC 0.375, Logistic Regression 0.413.
+   <br><span class="en">**Done when:** your machine prints: Dummy accuracy 0.883 but AUPRC 0.117; Random Forest AUPRC 0.375, Logistic Regression 0.413.</span>
 
 ### Bước 17 — Tự kiểm tra WK2 - <span class="en">Step 17 — WK2 self-check</span>
 
