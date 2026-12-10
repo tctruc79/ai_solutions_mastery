@@ -3,7 +3,7 @@ type: week
 title: "WK2 — Chuẩn bị dữ liệu, feature và model nền"
 tags: [week, wk2]
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-10
 status: complete
 ---
 
@@ -39,7 +39,7 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 |---|---|---|
 | Train / test | 35,065 / 8,767 (người sinh ở Mỹ) | 36,168 / 9,043 |
 | Số cột sau Pipeline | 19 | 14 (chỉ cờ) → 37 (thêm one-hot) |
-| Model nền | F1 lớp >50K 0.64 (RF và LR) | AUPRC 0.117 (luôn "no") → 0.423 (RF) |
+| Model nền | F1 lớp >50K 0.64 (RF và LR) | AUPRC CV 10-fold 0.117 (luôn "no") → 0.407 (LR); RF mặc định 0.363 (overfitting) |
 | Ngưỡng quyết định | — | 0.2 (F1 tốt nhất trên dự đoán out-of-fold); test: precision 0.463, recall 0.452 |
 | Bài học | accuracy 83–84% che giấu lớp thiểu số | accuracy 88% chỉ bằng model luôn đoán "no" |
 
@@ -52,7 +52,7 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
   <br><span class="en">Reporting accuracy without an "always the majority class" baseline.</span>
 
 ## File của tuần - <span class="en">This week's files</span>
-- Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai-practitioner-wk2-Data_Preparation_FeatureEngineering_Modelling.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK2**.
+- Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai-practitioner-wk2-Data_Preparation_FeatureEngineering_Modelling.ipynb`; bản chạy được trên máy (vá như notebook gộp, giữ số ô gốc, có output): `lectures/wk2.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK2**.
 - Thực hành · <span class="en">Practice</span>: `practice/wk2.ipynb`; trong notebook gộp `practice/Practices.ipynb`, heading **WK2**.
 - Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L2 và A2 của artifact "AI Solutions Mastery" (link ở [[overview]]).
 

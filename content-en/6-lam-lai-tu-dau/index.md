@@ -2,8 +2,8 @@
 type: guide
 title: "Start from scratch — A 4-week skeleton for a new dataset"
 tags: [guide]
-created: 2026-12-09
-updated: 2026-12-09
+created: 2026-12-10
+updated: 2026-12-10
 status: complete
 source_file: "artifact/content/11-guide.txt"
 ---
@@ -72,7 +72,7 @@ LEAKAGE_COLS = []             # columns only known after the outcome
 SENSITIVE    = ["X2", "X5"]   # e.g. sex, age — for the fairness part
 TEST_PORTION = 0.2
 RANDOM_STATE = 42
-NR_FOLDS     = 5
+NR_FOLDS     = 10           # as in the lecture (WK2–WK3); WK4's grid uses 5
 ```
 
 - Print library versions (`sklearn.__version__`, `xgb.__version__`) at the top: results can differ between versions.
@@ -263,10 +263,10 @@ def cv_auprc(pipe):
 - 9 models: Naive Bayes, Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost, Extra Trees, AdaBoost, Bagging; use `class_weight="balanced"` / `scale_pos_weight` where available.
 - A table: CV AUPRC, its std, run time.
 
-### 2. XGBoost: Early Stopping and the Final Model
+### 2. XGBoost: Watching Every Round and the Final Model
 
-- Per fold: fit `prep` on the fold's training part, `xgb.train` up to 1,000 rounds, `early_stopping_rounds=50` on validation AUPRC.
-- Rounds for the final model = the mean `best_iteration + 1` across folds.
+- Per fold: fit `prep` on the fold's training part, `xgb.train` for the lecture's 100 rounds, keeping the validation AUPRC after every round with `evals_result`.
+- Record each fold's best round: if most fall in the first few dozen rounds, 100 rounds is too many (overfitting); if they sit near 100, add rounds. The final model trains 100 rounds on all of train.
 - Plot one fold's train/validation AUPRC to see where overfitting starts.
 
 ### 3. Handling Imbalance — the Right Way
@@ -286,7 +286,7 @@ pd.DataFrame(rows)
 ```
 
 > [!warning]
-> The biggest L3–L4 bug: `fit_resample` on ALL of train before CV. Validation folds contain synthetic rows and are 50% positive, so 0.96–0.98 AUPRC is fake. On Bank Marketing the same SMOTE gives 0.978 (leaky) versus 0.379 (correct), CTGAN 0.931 versus 0.312.
+> The biggest L3–L4 bug: `fit_resample` on ALL of train before CV. Validation folds contain synthetic rows and are 50% positive, so 0.96–0.98 AUPRC is fake. On Bank Marketing the same SMOTE gives 0.978 (leaky) versus 0.386 (correct), CTGAN 0.93 versus 0.306.
 
 ### 4. Tuning with Hyperopt
 
@@ -300,20 +300,20 @@ def objective(p):
                           colsample_bytree=p["colsample_bytree"], random_state=RANDOM_STATE)
     return {"loss": -cv_auprc(pipe_with(model)), "status": STATUS_OK}
 
-space = {"n_estimators": hp.quniform("n_estimators", 100, 600, 50),
-         "max_depth": hp.quniform("max_depth", 2, 8, 1),
-         "learning_rate": hp.loguniform("learning_rate", np.log(0.01), np.log(0.3)),
-         "subsample": hp.uniform("subsample", 0.6, 1.0),
-         "colsample_bytree": hp.uniform("colsample_bytree", 0.5, 1.0)}
+space = {"n_estimators": hp.quniform("n_estimators", 50, 300, 10),       # the lecture's space
+         "max_depth": hp.quniform("max_depth", 3, 15, 1),
+         "learning_rate": hp.uniform("learning_rate", 0.01, 0.3),
+         "subsample": hp.uniform("subsample", 0.7, 1.0),
+         "colsample_bytree": hp.uniform("colsample_bytree", 0.7, 1.0)}
 trials = Trials()
-best = fmin(objective, space, algo=tpe.suggest, max_evals=25, trials=trials,
+best = fmin(objective, space, algo=tpe.suggest, max_evals=50, trials=trials,
             rstate=np.random.default_rng(RANDOM_STATE))
 ```
 
 ### 5. Deep Learning (MLP)
 
-- Architecture: Input → Dense 64 ReLU → Dropout 0.3 → Dense 32 ReLU → Dropout 0.3 → Dense 1 sigmoid; `binary_crossentropy` loss.
-- Validation comes from train (`validation_split=0.15`), NOT the test set; `EarlyStopping(restore_best_weights=True)`; `class_weight` instead of resampling.
+- The lecture's architecture: Input → Dense 64 ReLU → Dropout 0.5 → Dense 32 ReLU → Dropout 0.5 → Dense 1 sigmoid; `binary_crossentropy` loss; 20 epochs, batch 32. The 5-fold resampling comparison uses Dropout 0.3, 10 epochs, batch 64, as in the lecture.
+- Validation comes from train (`validation_split=0.15`), NOT the test set; watch `val_auprc` every epoch; `class_weight` instead of resampling.
 
 > [!warning]
 > L3 used `tanh` outputs with `categorical_crossentropy` → NaN loss, predicting only the majority class. A binary output is always one sigmoid neuron.
@@ -329,7 +329,7 @@ Goal: choose and save ONE final pipeline, understand what drives it, check it fo
 
 ### 1. The Model × Strategy Grid
 
-- The lecture's 9 models × 6 strategies (ORIGINAL, SMOTE, ADASYN, UNDERSAMPLE, PCA FEATURES, CTGAN) + CLASS WEIGHT, each cell an imblearn Pipeline scored by proper CV; CTGAN is the pipeline's first step because it works on raw columns.
+- The lecture's 9 models × 6 strategies (ORIGINAL, SMOTE, ADASYN, UNDERSAMPLE, PCA FEATURES, CTGAN), each cell an imblearn Pipeline scored by proper 5-fold CV; as in the lecture, every model with a class-weight parameter has it on (`class_weight="balanced"`, `scale_pos_weight`). CTGAN is the pipeline's first step because it works on raw columns.
 - `grid.pivot(index="model", columns="strategy", values="cv_auprc")` for a quick read.
 - The deployed model = the top combination by CV. Score the top 3 on test only as a check, never re-select on test.
 

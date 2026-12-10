@@ -3,7 +3,7 @@ type: week
 title: "WK1 — Hiểu dữ liệu"
 tags: [week, wk1]
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-10
 status: complete
 ---
 
@@ -51,7 +51,7 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
   <br><span class="en">Trusting a column name without checking min/max (`day_of_week` is really day 1–31).</span>
 
 ## File của tuần - <span class="en">This week's files</span>
-- Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai_practitioner_wk1_Data_Understanding.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK1**.
+- Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai_practitioner_wk1_Data_Understanding.ipynb`; bản chạy được trên máy (vá như notebook gộp, giữ số ô gốc, có output): `lectures/wk1.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK1**.
 - Thực hành · <span class="en">Practice</span>: `practice/wk1.ipynb` (bản cải tiến của `raw/Assignments/wk1.ipynb`); trong notebook gộp `practice/Practices.ipynb`, heading **WK1**.
 - Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L1 và A1 của artifact "AI Solutions Mastery" (link ở [[overview]]).
 

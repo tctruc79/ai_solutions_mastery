@@ -3,7 +3,7 @@ type: week
 title: "WK1 — Data Understanding"
 tags: [week, wk1]
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-10
 status: complete
 ---
 
@@ -46,7 +46,7 @@ The steps follow the notebook headings, identical in the lecture and the practic
 - Trusting a column name without checking min/max (`day_of_week` is really day 1–31).
 
 ## This week's files
-- Lecture: `raw/Lectures/honeyg_ai_practitioner_wk1_Data_Understanding.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK1**.
+- Lecture: `raw/Lectures/honeyg_ai_practitioner_wk1_Data_Understanding.ipynb`; a copy that runs on this machine (patched like the combined notebook, original cell numbers, with outputs): `lectures/wk1.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK1**.
 - Practice: `practice/wk1.ipynb` (the improved edition of `raw/Assignments/wk1.ipynb`); in the combined `practice/Practices.ipynb`, heading **WK1**.
 - Line-by-line walkthrough: tabs L1 and A1 of the "AI Solutions Mastery" artifact (link on [[overview|the home page]]).
 

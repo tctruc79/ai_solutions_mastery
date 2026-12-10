@@ -2,8 +2,8 @@
 type: synthesis
 title: "Cross-week synthesis — Four weeks as one workflow"
 tags: [synthesis]
-created: 2026-12-09
-updated: 2026-12-09
+created: 2026-12-10
+updated: 2026-12-10
 status: complete
 source_file: "artifact/content/09-all.txt"
 ---
@@ -82,12 +82,12 @@ Almost every "too good" number in the course comes from some form of leakage: in
 | Technique | Mechanism | lecture) | practice, leak-free) |
 |---|---|---|---|
 | nothing | — | 0.7976 (XGBoost CV) | grid top) |
-| `scale_pos_weight` / `class_weight` | heavier penalty on positive errors | in the grid by default | 0.3804 (XGB), 0.4205 (RF) |
+| `scale_pos_weight` / `class_weight` | heavier penalty on positive errors | in the grid by default | 0.3804 (XGB), 0.4022 (LR) |
 | SMOTE | interpolate between positive neighbours | leaky | leaky 0.978 |
-| ADASYN | like SMOTE, focused on hard spots | leaky | 0.3826 (XGB), 0.3896 (RF) |
-| undersampling | drop negatives | leaky | 0.3747 (XGB), 0.4151 (RF) |
-| CTGAN | a GAN learns the table's distribution | 0.9639 CV rò rỉ → 0.7951 test | except the Decision Tree); rò rỉ |
-| lower the threshold | move the cut-off, keep the model | — | threshold 0.18 chosen out-of-fold: recall 0.207 → 0.526 (deployed model) |
+| ADASYN | like SMOTE, focused on hard spots | leaky | 0.3826 (XGB), 0.3880 (GB) |
+| undersampling | drop negatives | leaky | 0.3747 (XGB), 0.4119 (GB) |
+| CTGAN | a GAN learns the table's distribution | 0.9639 CV rò rỉ → 0.7951 test | lowest for 7 of 9 models; rò rỉ |
+| lower the threshold | move the cut-off, keep the model | — | threshold 0.2 chosen out-of-fold: recall 0.226 → 0.495 (deployed model) |
 
 Both datasets agree: measured correctly, resampling does not beat the original model. The cheapest, most effective path is to keep the real data, pick the model with a threshold-free metric (AUPRC), then choose the threshold by the problem's costs.
 
@@ -97,7 +97,7 @@ Both datasets agree: measured correctly, resampling does not beat the original m
 |---|---|---|---|
 | linear | Logistic Regression | fast, stable probabilities, interpretable | needs hand-made interactions and scaling |
 | single tree | Decision Tree | easy to draw and read | overfits, 0/1 probabilities (0.16 AUPRC in A3) |
-| bagging | Random Forest, Extra Trees | stable, little tuning | large files, slower prediction |
+| bagging | Random Forest, Extra Trees | stable, little tuning | fully grown trees memorise a weak signal (A3: 0.345 and 0.308 CV, against 0.422 for Gradient Boosting); large files |
 | boosting | Gradient Boosting, XGBoost, AdaBoost | usually strongest on tabular data | needs tuning; defaults can be too complex (A3) |
 | probabilistic | Naive Bayes | very fast | independence assumption |
 | neural net | Keras MLP | flexible | on mid-size tabular data no better than trees |
@@ -108,12 +108,12 @@ Both datasets agree: measured correctly, resampling does not beat the original m
 |---|---|---|
 | positive rate | 23.9% | 11.7% |
 | "always majority" accuracy | ~76% | 88.3% |
-| baseline WK2 | F1 >50K 0.64 | F1 yes 0.28–0.30, AUPRC 0.40–0.42 |
-| best WK3 model | XGBoost 0.798 CV | Gradient Boosting and tuned XGBoost 0.434 test |
+| baseline WK2 | F1 >50K 0.64 | F1 yes 0.28–0.33, AUPRC 0.36–0.41 (CV) |
+| best WK3 model | XGBoost 0.798 CV | tuned XGBoost 0.431 test |
 | highest leaky CV | 0.9653 (XGB + CTGAN, tuned) | 0.9778 (XGB + SMOTE) |
 | final test | original) | CV winner of the grid), ngưỡng |
 | PCA for 95% variance | 10 / 19 | 18 / 37 |
-| best anomaly detector | Isolation Forest 0.616 | Isolation Forest 0.219 |
+| best anomaly detector | Isolation Forest 0.616 | Autoencoder 0.261 |
 
 > [!note]
 > AUPRC cannot be compared directly across the two datasets because the floors differ (0.24 vs 0.117). Compare "how many times the floor": Adult 0.80/0.24 ≈ 3.3×, Bank 0.43/0.117 ≈ 3.7×.

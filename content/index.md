@@ -4,7 +4,7 @@ type: overview
 title: "AI Solutions Mastery"
 tags: [overview, crisp-dm]
 created: 2026-08-14
-updated: 2026-12-09
+updated: 2026-12-10
 status: complete
 ---
 
@@ -53,8 +53,9 @@ flowchart LR
 | Artifact "AI Solutions Mastery" | https://claude.ai/artifact/WSkgpMqK2pwK1EEsWDq6Ws | 14 tab: Lộ trình học A–Z (41 bước), L1–L4, A1–A4 (có giải thích code từng dòng cho toàn bộ notebook), Cả 4 tuần cho bài giảng và thực hành (giải thích 2 file gộp), Tổng hợp, Tự kiểm tra, Làm lại từ đầu |
 | 4 notebook gốc của Cô | `raw/Lectures/` | bài giảng, không sửa |
 | Notebook gộp bài giảng | `lectures/Lectures.ipynb` | đọc 4 tuần bài giảng một mạch; đã chạy lại trên máy với 9 chỗ vá, không ô nào lỗi |
+| 4 notebook bài giảng chạy được | `lectures/wk1.ipynb` … `wk4.ipynb` | bản sao của notebook gốc với cùng chỗ vá và output máy, giữ nguyên số ô gốc |
 | 4 notebook thực hành | `practice/wk1.ipynb` … `wk4.ipynb` | mỗi file tự chạy, nộp riêng được |
-| Notebook gộp thực hành | `practice/Practices.ipynb` | 4 tuần thực hành một mạch, đã chạy từ trên xuống |
+| Notebook gộp thực hành | `practice/Practices.ipynb` | 4 tuần thực hành một mạch, đã chạy từ trên xuống; output được chép về wk1–wk4 |
 | Ứng dụng | `practice/app.py` + `practice/models/` | `streamlit run app.py` |
 
 > [!note]

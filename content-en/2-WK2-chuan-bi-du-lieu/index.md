@@ -3,7 +3,7 @@ type: week
 title: "WK2 — Data Preparation, Features and Baselines"
 tags: [week, wk2]
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-10
 status: complete
 ---
 
@@ -37,7 +37,7 @@ The steps follow the notebook headings, identical in the lecture and the practic
 |---|---|---|
 | Train / test | 35,065 / 8,767 (US-born) | 36,168 / 9,043 |
 | Columns after the Pipeline | 19 | 14 (flags only) → 37 (with one-hot) |
-| Baselines | F1 on >50K 0.64 (RF and LR) | AUPRC 0.117 (always "no") → 0.423 (RF) |
+| Baselines | F1 on >50K 0.64 (RF and LR) | 10-fold CV AUPRC 0.117 (always "no") → 0.407 (LR); default RF 0.363 (overfitting) |
 | Decision threshold | — | 0.2 (best F1 on out-of-fold predictions); test: precision 0.463, recall 0.452 |
 | Lesson | 83–84% accuracy hides the minority class | 88% accuracy is what "always no" gets |
 
@@ -47,7 +47,7 @@ The steps follow the notebook headings, identical in the lecture and the practic
 - Reporting accuracy without an "always the majority class" baseline.
 
 ## This week's files
-- Lecture: `raw/Lectures/honeyg_ai-practitioner-wk2-Data_Preparation_FeatureEngineering_Modelling.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK2**.
+- Lecture: `raw/Lectures/honeyg_ai-practitioner-wk2-Data_Preparation_FeatureEngineering_Modelling.ipynb`; a copy that runs on this machine (patched like the combined notebook, original cell numbers, with outputs): `lectures/wk2.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK2**.
 - Practice: `practice/wk2.ipynb`; in the combined `practice/Practices.ipynb`, heading **WK2**.
 - Line-by-line walkthrough: tabs L2 and A2 of the "AI Solutions Mastery" artifact (link on [[overview|the home page]]).
 

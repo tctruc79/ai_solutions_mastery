@@ -3,7 +3,7 @@ type: week
 title: "WK4 — Chọn model, giải thích, công bằng và triển khai"
 tags: [week, wk4]
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-10
 status: complete
 ---
 
@@ -37,10 +37,10 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
 
 | | Bài giảng (UCI Adult) | Thực hành (Bank Marketing) |
 |---|---|---|
-| Lưới | 54 tổ hợp | 9 model × 6 chiến lược + class weight = 61 tổ hợp, CV đúng |
-| Rò rỉ lộ ra | XGBoost + CTGAN: CV 0.9639, test 0.7951 < 0.8024 không resample | CTGAN: CV rò rỉ 0.71–0.93, đúng 0.29–0.33; SMOTE: rò rỉ 0.76–0.98 |
-| Model triển khai | XGBoost (.pkl, chỉ model) | Extra Trees thắng CV, tuned, cả Pipeline + ngưỡng 0.18: test 0.4237 |
-| Fairness | đo trên train | đo trên test; chênh TPR 0.458 → 0.031 (ThresholdOptimizer học out-of-fold) |
+| Lưới | 54 tổ hợp | 9 model × 6 chiến lược = 54 tổ hợp như bài giảng, CV đúng; thắng: Gradient Boosting + ORIGINAL 0.4200 |
+| Rò rỉ lộ ra | XGBoost + CTGAN: CV 0.9639, test 0.7951 < 0.8024 không resample | CTGAN: CV rò rỉ 0.70–0.93, đúng 0.16–0.33; SMOTE: rò rỉ 0.76–0.98, đúng 0.16–0.40 |
+| Model triển khai | XGBoost (.pkl, chỉ model) | Gradient Boosting thắng CV, tune bằng Hyperopt, cả Pipeline + ngưỡng 0.2: test 0.4312 |
+| Fairness | đo trên train | đo trên test; chênh TPR 0.498 → 0.068 (ThresholdOptimizer học out-of-fold) |
 
 ## Lỗi cần nhớ - <span class="en">Pitfalls to remember</span>
 - `max(results, key=lambda x: x[1])` trên dict chọn theo ký tự thứ hai của tên model.
@@ -51,7 +51,7 @@ Các bước đi đúng heading của notebook, giống nhau ở bài giảng v�
   <br><span class="en">Saving the model without the feature step: the app cannot turn raw input into features.</span>
 
 ## File của tuần - <span class="en">This week's files</span>
-- Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai-practitioner-wk4-model selection-ai explainability-Deployment-updatedv2.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK4**.
+- Bài giảng · <span class="en">Lecture</span>: `raw/Lectures/honeyg_ai-practitioner-wk4-model selection-ai explainability-Deployment-updatedv2.ipynb`; bản chạy được trên máy (vá như notebook gộp, giữ số ô gốc, có output): `lectures/wk4.ipynb`; trong notebook gộp `lectures/Lectures.ipynb`, heading **WK4**.
 - Thực hành · <span class="en">Practice</span>: `practice/wk4.ipynb`, `practice/app.py`, `practice/models/`; trong notebook gộp `practice/Practices.ipynb`, heading **WK4**.
 - Giải thích code từng dòng · <span class="en">Line-by-line walkthrough</span>: tab L4 và A4 của artifact "AI Solutions Mastery" (link ở [[overview]]).
 

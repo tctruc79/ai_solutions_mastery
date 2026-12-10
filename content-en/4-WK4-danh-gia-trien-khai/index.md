@@ -3,7 +3,7 @@ type: week
 title: "WK4 — Model Selection, Explainability, Fairness and Deployment"
 tags: [week, wk4]
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-10
 status: complete
 ---
 
@@ -35,10 +35,10 @@ The steps follow the notebook headings, identical in the lecture and the practic
 
 | | Lecture (UCI Adult) | Practice (Bank Marketing) |
 |---|---|---|
-| Grid | 54 combinations | 9 models × 6 strategies + class weight = 61 combinations, correct CV |
-| Leakage exposed | XGBoost + CTGAN: CV 0.9639, test 0.7951 < 0.8024 without resampling | CTGAN: leaky CV 0.71–0.93, correct 0.29–0.33; SMOTE: leaky 0.76–0.98 |
-| Deployed model | XGBoost (.pkl, model only) | Extra Trees (CV winner), tuned, whole Pipeline + threshold 0.18: test 0.4237 |
-| Fairness | measured on train | measured on test; TPR gap 0.458 → 0.031 (ThresholdOptimizer learned out-of-fold) |
+| Grid | 54 combinations | 9 models × 6 strategies = 54 combinations as in the lecture, correct CV; winner: Gradient Boosting + ORIGINAL 0.4200 |
+| Leakage exposed | XGBoost + CTGAN: CV 0.9639, test 0.7951 < 0.8024 without resampling | CTGAN: leaky CV 0.70–0.93, correct 0.16–0.33; SMOTE: leaky 0.76–0.98, correct 0.16–0.40 |
+| Deployed model | XGBoost (.pkl, model only) | Gradient Boosting (CV winner), tuned with Hyperopt, whole Pipeline + threshold 0.2: test 0.4312 |
+| Fairness | measured on train | measured on test; TPR gap 0.498 → 0.068 (ThresholdOptimizer learned out-of-fold) |
 
 ## Pitfalls to remember
 - `max(results, key=lambda x: x[1])` on a dict picks by the model name's second character.
@@ -46,7 +46,7 @@ The steps follow the notebook headings, identical in the lecture and the practic
 - Saving the model without the feature step: the app cannot turn raw input into features.
 
 ## This week's files
-- Lecture: `raw/Lectures/honeyg_ai-practitioner-wk4-model selection-ai explainability-Deployment-updatedv2.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK4**.
+- Lecture: `raw/Lectures/honeyg_ai-practitioner-wk4-model selection-ai explainability-Deployment-updatedv2.ipynb`; a copy that runs on this machine (patched like the combined notebook, original cell numbers, with outputs): `lectures/wk4.ipynb`; in the combined `lectures/Lectures.ipynb`, heading **WK4**.
 - Practice: `practice/wk4.ipynb`, `practice/app.py`, `practice/models/`; in the combined `practice/Practices.ipynb`, heading **WK4**.
 - Line-by-line walkthrough: tabs L4 and A4 of the "AI Solutions Mastery" artifact (link on [[overview|the home page]]).
 

@@ -2,8 +2,8 @@
 type: synthesis
 title: "Tổng hợp xuyên tuần — Bốn tuần thành một quy trình"
 tags: [synthesis]
-created: 2026-12-09
-updated: 2026-12-09
+created: 2026-12-10
+updated: 2026-12-10
 status: complete
 source_file: "artifact/content/09-all.txt"
 ---
@@ -89,13 +89,13 @@ Gần như mọi con số "quá đẹp" trong môn học đều do một dạng 
 
 | Kỹ thuật<br><span class="en">Technique</span> | Cơ chế<br><span class="en">Mechanism</span> | Adult (bài giảng<br><span class="en">lecture)</span> | Bank (thực hành, đo đúng<br><span class="en">practice, leak-free)</span> |
 |---|---|---|---|
-| không làm gì<br><span class="en">nothing</span> | — | 0.7976 (XGBoost CV) | 0.3902 (XGB), 0.4228 (RF), 0.4230 (Extra Trees, đứng đầu lưới<br><span class="en">grid top)</span> |
-| `scale_pos_weight` / `class_weight` | phạt sai ở lớp dương nặng hơn<br><span class="en">heavier penalty on positive errors</span> | dùng sẵn trong lưới<br><span class="en">in the grid by default</span> | 0.3804 (XGB), 0.4205 (RF) |
-| SMOTE | nội suy giữa láng giềng dương<br><span class="en">interpolate between positive neighbours</span> | 0.959 CV rò rỉ<br><span class="en">leaky</span> | 0.3793 (XGB), 0.3994 (RF); rò rỉ<br><span class="en">leaky 0.978</span> |
-| ADASYN | như SMOTE, tập trung chỗ khó<br><span class="en">like SMOTE, focused on hard spots</span> | 0.951 CV rò rỉ<br><span class="en">leaky</span> | 0.3826 (XGB), 0.3896 (RF) |
-| undersampling | bỏ bớt lớp âm<br><span class="en">drop negatives</span> | 0.907 CV rò rỉ<br><span class="en">leaky</span> | 0.3747 (XGB), 0.4151 (RF) |
-| CTGAN | GAN học phân bố cả bảng<br><span class="en">a GAN learns the table's distribution</span> | 0.9639 CV rò rỉ → 0.7951 test | 0.29–0.33 (trừ Decision Tree<br><span class="en">except the Decision Tree); rò rỉ</span> |
-| hạ ngưỡng<br><span class="en">lower the threshold</span> | đổi điểm cắt, không đổi model<br><span class="en">move the cut-off, keep the model</span> | — | ngưỡng 0.18 chọn out-of-fold: recall 0.207 → 0.526 (model triển khai)<br><span class="en">threshold 0.18 chosen out-of-fold: recall 0.207 → 0.526 (deployed model)</span> |
+| không làm gì<br><span class="en">nothing</span> | — | 0.7976 (XGBoost CV) | 0.3902 (XGB), 0.4200 (Gradient Boosting, đứng đầu lưới<br><span class="en">grid top)</span> |
+| `scale_pos_weight` / `class_weight` | phạt sai ở lớp dương nặng hơn<br><span class="en">heavier penalty on positive errors</span> | dùng sẵn trong lưới<br><span class="en">in the grid by default</span> | 0.3804 (XGB), 0.4022 (LR) |
+| SMOTE | nội suy giữa láng giềng dương<br><span class="en">interpolate between positive neighbours</span> | 0.959 CV rò rỉ<br><span class="en">leaky</span> | 0.3793 (XGB), 0.3953 (GB); rò rỉ<br><span class="en">leaky 0.978</span> |
+| ADASYN | như SMOTE, tập trung chỗ khó<br><span class="en">like SMOTE, focused on hard spots</span> | 0.951 CV rò rỉ<br><span class="en">leaky</span> | 0.3826 (XGB), 0.3880 (GB) |
+| undersampling | bỏ bớt lớp âm<br><span class="en">drop negatives</span> | 0.907 CV rò rỉ<br><span class="en">leaky</span> | 0.3747 (XGB), 0.4119 (GB) |
+| CTGAN | GAN học phân bố cả bảng<br><span class="en">a GAN learns the table's distribution</span> | 0.9639 CV rò rỉ → 0.7951 test | 0.27–0.33, thấp nhất ở 7/9 model<br><span class="en">lowest for 7 of 9 models; rò rỉ</span> |
+| hạ ngưỡng<br><span class="en">lower the threshold</span> | đổi điểm cắt, không đổi model<br><span class="en">move the cut-off, keep the model</span> | — | ngưỡng 0.2 chọn out-of-fold: recall 0.226 → 0.495 (model triển khai)<br><span class="en">threshold 0.2 chosen out-of-fold: recall 0.226 → 0.495 (deployed model)</span> |
 
 Kết luận của hai bộ dữ liệu giống nhau: đo đúng thì resampling không thắng model gốc. Cách rẻ và hiệu quả nhất là giữ dữ liệu thật, dùng thước đo không phụ thuộc ngưỡng (AUPRC) để chọn model, rồi chọn ngưỡng theo chi phí của bài toán.
 <br><span class="en">Both datasets agree: measured correctly, resampling does not beat the original model. The cheapest, most effective path is to keep the real data, pick the model with a threshold-free metric (AUPRC), then choose the threshold by the problem's costs.</span>
@@ -106,10 +106,10 @@ Kết luận của hai bộ dữ liệu giống nhau: đo đúng thì resampling
 |---|---|---|---|
 | tuyến tính<br><span class="en">linear</span> | Logistic Regression | nhanh, xác suất ổn định, dễ giải thích<br><span class="en">fast, stable probabilities, interpretable</span> | cần tự tạo tương tác, cần scale<br><span class="en">needs hand-made interactions and scaling</span> |
 | một cây<br><span class="en">single tree</span> | Decision Tree | dễ vẽ, dễ đọc<br><span class="en">easy to draw and read</span> | overfit, xác suất 0/1 (AUPRC 0.16 ở A3)<br><span class="en">overfits, 0/1 probabilities (0.16 AUPRC in A3)</span> |
-| bagging | Random Forest, Extra Trees | ổn định, ít cần tune<br><span class="en">stable, little tuning</span> | file lớn, chậm khi dự đoán<br><span class="en">large files, slower prediction</span> |
+| bagging | Random Forest, Extra Trees | ổn định, ít cần tune<br><span class="en">stable, little tuning</span> | cây mọc hết cỡ học thuộc tín hiệu yếu (A3: 0.345 và 0.308 CV, so với 0.422 của Gradient Boosting); file lớn<br><span class="en">fully grown trees memorise a weak signal (A3: 0.345 and 0.308 CV, against 0.422 for Gradient Boosting); large files</span> |
 | boosting | Gradient Boosting, XGBoost, AdaBoost | thường mạnh nhất trên dữ liệu bảng<br><span class="en">usually strongest on tabular data</span> | cần tune; mặc định có thể quá phức tạp (A3)<br><span class="en">needs tuning; defaults can be too complex (A3)</span> |
 | xác suất<br><span class="en">probabilistic</span> | Naive Bayes | rất nhanh<br><span class="en">very fast</span> | giả định độc lập<br><span class="en">independence assumption</span> |
-| mạng nơ-ron<br><span class="en">neural net</span> | Keras MLP | linh hoạt<br><span class="en">flexible</span> | trên dữ liệu bảng cỡ vừa không hơn cây (0.743 so với 0.798; 0.425 so với 0.434)<br><span class="en">on mid-size tabular data no better than trees</span> |
+| mạng nơ-ron<br><span class="en">neural net</span> | Keras MLP | linh hoạt<br><span class="en">flexible</span> | trên dữ liệu bảng cỡ vừa không hơn cây (0.743 so với 0.798; 0.429 so với 0.434)<br><span class="en">on mid-size tabular data no better than trees</span> |
 
 ## Số liệu bài giảng và thực hành cạnh nhau - <span class="en">Lecture and practice numbers side by side</span>
 
@@ -117,12 +117,12 @@ Kết luận của hai bộ dữ liệu giống nhau: đo đúng thì resampling
 |---|---|---|
 | tỉ lệ lớp dương<br><span class="en">positive rate</span> | 23.9% | 11.7% |
 | accuracy của "luôn lớp đông"<br><span class="en">"always majority" accuracy</span> | ~76% | 88.3% |
-| baseline WK2 | F1 >50K 0.64 | F1 yes 0.28–0.30, AUPRC 0.40–0.42 |
-| model tốt nhất WK3<br><span class="en">best WK3 model</span> | XGBoost 0.798 CV | Extra Trees 0.423 CV; Gradient Boosting và XGBoost tuned 0.434 test<br><span class="en">Gradient Boosting and tuned XGBoost 0.434 test</span> |
+| baseline WK2 | F1 >50K 0.64 | F1 yes 0.28–0.33, AUPRC 0.36–0.41 (CV) |
+| model tốt nhất WK3<br><span class="en">best WK3 model</span> | XGBoost 0.798 CV | Gradient Boosting 0.422 CV, 0.434 test; XGBoost tuned 0.431 test<br><span class="en">tuned XGBoost 0.431 test</span> |
 | CV rò rỉ cao nhất<br><span class="en">highest leaky CV</span> | 0.9653 (XGB + CTGAN, tuned) | 0.9778 (XGB + SMOTE) |
-| test cuối<br><span class="en">final test</span> | 0.8024 (XGB gốc<br><span class="en">original)</span> | 0.4237 (Extra Trees tuned, thắng CV của lưới<br><span class="en">CV winner of the grid), ngưỡng</span> |
+| test cuối<br><span class="en">final test</span> | 0.8024 (XGB gốc<br><span class="en">original)</span> | 0.4312 (Gradient Boosting tuned, thắng CV của lưới<br><span class="en">CV winner of the grid), ngưỡng</span> |
 | PCA cho 95% phương sai<br><span class="en">PCA for 95% variance</span> | 10 / 19 | 18 / 37 |
-| dị thường tốt nhất<br><span class="en">best anomaly detector</span> | Isolation Forest 0.616 | Isolation Forest 0.219 |
+| dị thường tốt nhất<br><span class="en">best anomaly detector</span> | Isolation Forest 0.616 | Autoencoder 0.261 |
 
 > [!note]
 > AUPRC giữa hai bộ dữ liệu không so trực tiếp được vì mức sàn khác nhau (0.24 so với 0.117). So "bao nhiêu lần mức sàn": Adult 0.80/0.24 ≈ 3.3 lần, Bank 0.43/0.117 ≈ 3.7 lần.
